@@ -56,12 +56,12 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
 
         <div className="home-hero-buttons">
 
-            <a
-                href="#explora"
+            <Link
+                to="/mascotas"
                 className="home-button-primary"
             >
-                Explorar la plataforma
-            </a>
+                Ver mascotas en adopción
+            </Link>
 
             <Link
                 to={rutaCuenta}
@@ -321,9 +321,9 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                                 una familia responsable.
                             </p>
 
-                            <a href="#como-funciona">
-                                Saber cómo adoptar →
-                            </a>
+                            <Link to="/mascotas?especie=Perro">
+                                Ver perros en adopción →
+                            </Link>
 
                         </div>
 
@@ -356,9 +356,9 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                                 hogar seguro y responsable.
                             </p>
 
-                            <a href="#como-funciona">
-                                Saber cómo adoptar →
-                            </a>
+                            <Link to="/mascotas?especie=Gato">
+                                Ver gatos en adopción →
+                            </Link>
 
                         </div>
 
@@ -544,6 +544,10 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                         </div>
 
                     </div>
+
+                    <Link to="/servicios" className="home-button-primary">
+                        Ver directorio y mapa
+                    </Link>
 
                 </div>
 

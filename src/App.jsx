@@ -1,3 +1,4 @@
+import VerificacionesPendientes from "./pages/admin/VerificacionesPendientes";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -63,9 +64,18 @@ function App() {
     return (
         <BrowserRouter>
         <Navbar />
+            {import.meta.env.VITE_MODO_DEMO === "true" && (
+                <aside className="aviso-demostracion">
+                    Demostración académica · Organizaciones, animales y contactos ficticios. No ofrece atención real.
+                </aside>
+            )}
             <Routes>
 
                 <Route path="/" element={<Home />} />
+
+                <Route path="/admin/verificaciones" element={
+                    <AdminRoute><VerificacionesPendientes /></AdminRoute>
+                } />
 
                 <Route path="/registro" element={<Registro />} />
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { obtenerSolicitudesAdmin } from "../../services/solicitudService";
 import { obtenerMascota } from "../../services/mascotaService";
@@ -26,11 +26,12 @@ const ESTADOS = ["Pendiente", "Aprobada", "Concretada", "Rechazada", "Cancelada"
 // tarjeta, cuando hace falta revisarlos.
 function SolicitudesAdopcionAdmin() {
 
+    const [parametros] = useSearchParams();
     const [solicitudes, setSolicitudes] = useState([]);
     const [refugios, setRefugios] = useState({});
 
     const [busqueda, setBusqueda] = useState("");
-    const [filtroEstado, setFiltroEstado] = useState("Pendiente");
+    const [filtroEstado, setFiltroEstado] = useState(ESTADOS.includes(parametros.get("estado")) ? parametros.get("estado") : "Pendiente");
     const [filtroRefugio, setFiltroRefugio] = useState("");
 
     const [expandida, setExpandida] = useState("");

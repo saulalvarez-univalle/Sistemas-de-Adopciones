@@ -13,7 +13,7 @@
 // Mostrar una mascota como disponible cuando ya fue adoptada sería peor que
 // no mostrar nada.
 
-const VERSION = "red-huella-v1";
+const VERSION = "red-huella-v2-patita";
 
 const CASCARON = [
     "/",

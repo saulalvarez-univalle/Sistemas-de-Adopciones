@@ -328,7 +328,7 @@ function GestionAlbergues() {
             setMensajes({
                 ...mensajes,
                 [id]:
-                    "Albergue verificado correctamente."
+                    "Refugio verificado correctamente."
             });
 
             await cargarDatos();
@@ -343,7 +343,7 @@ function GestionAlbergues() {
             setMensajes({
                 ...mensajes,
                 [id]:
-                    "No se pudo verificar el albergue."
+                    "No se pudo verificar el refugio."
             });
         }
     }
@@ -422,7 +422,7 @@ function GestionAlbergues() {
                     anterior &&
                     anterior.estadoVerificacion === "Verificado"
                         ? "Se retiró la verificación. El refugio dejó de aparecer en el listado público y sus mascotas salieron del catálogo."
-                        : "Albergue rechazado correctamente."
+                        : "Refugio rechazado correctamente."
             });
 
             await cargarDatos();
@@ -437,7 +437,7 @@ function GestionAlbergues() {
             setMensajes({
                 ...mensajes,
                 [id]:
-                    "No se pudo rechazar el albergue."
+                    "No se pudo rechazar el refugio."
             });
         }
     }
@@ -486,7 +486,7 @@ function GestionAlbergues() {
 
                         <p>
                             Solo un administrador puede verificar
-                            los albergues.
+                            los refugios.
                         </p>
 
                     </div>
@@ -767,7 +767,7 @@ function GestionAlbergues() {
                                                 <section className="shelter-admin-block">
 
                                                     <h3>
-                                                        Sobre el albergue
+                                                        Sobre el refugio
                                                     </h3>
 
                                                     <p className="shelter-admin-description">
@@ -1175,7 +1175,7 @@ function GestionAlbergues() {
                                                             )
                                                         }
                                                     >
-                                                        ✓ Verificar albergue
+                                                        ✓ Verificar refugio
                                                     </button>
                                                 )}
 

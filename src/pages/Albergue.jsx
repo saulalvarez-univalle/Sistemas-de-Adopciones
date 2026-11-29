@@ -183,12 +183,12 @@ function Albergue() {
             } catch (error) {
 
                 console.error(
-                    "Error al cargar el albergue:",
+                    "Error al cargar el refugio:",
                     error
                 );
 
                 setError(
-                    "No se pudo cargar la información del albergue."
+                    "No se pudo cargar la información del refugio."
                 );
 
             } finally {
@@ -411,7 +411,7 @@ function Albergue() {
     }
 
     setMensaje(
-        "La información del albergue se actualizó correctamente."
+        "La información del refugio se actualizó correctamente."
     );
 
 }else {
@@ -432,14 +432,14 @@ function Albergue() {
                 setMotivoRechazo("");
 
                 setMensaje(
-                    "La solicitud del albergue fue registrada y quedó pendiente de verificación."
+                    "La solicitud del refugio fue registrada y quedó pendiente de verificación."
                 );
             }
 
         } catch (error) {
 
             console.error(
-                "Error al guardar el albergue:",
+                "Error al guardar el refugio:",
                 error
             );
 
@@ -502,7 +502,7 @@ function Albergue() {
                     <div>
 
                         <strong>
-                            Albergue verificado
+                            Refugio verificado
                         </strong>
 
                         <p>
@@ -564,7 +564,7 @@ function Albergue() {
     if (cargando) {
 
         return (
-            <Cargando texto="Cargando información del albergue" />
+            <Cargando texto="Cargando información del refugio" />
         );
     }
 
@@ -583,7 +583,7 @@ function Albergue() {
                         </span>
 
                         <h1>
-                            Mi albergue
+                            Mi refugio
                         </h1>
 
                         <p>

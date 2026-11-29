@@ -56,6 +56,7 @@ function Mascotas() {
     const [parametros, setParametros] = useSearchParams();
 
     const albergueId = parametros.get("albergue") || "";
+    const nombreEspecieEnlace = parametros.get("especie") || "";
 
     const [favoritos, setFavoritos] = useState([]);
 
@@ -88,6 +89,16 @@ function Mascotas() {
             setDepartamentos(listaDepartamentos);
             setEspecies(listaEspecies);
 
+            if (nombreEspecieEnlace) {
+                const especieEnlace = listaEspecies.find((especie) =>
+                    especie.nombre.toLowerCase() === nombreEspecieEnlace.toLowerCase()
+                );
+
+                if (especieEnlace) {
+                    setEspecieId(especieEnlace.id);
+                }
+            }
+
             // Se usa para poner el nombre del refugio cuando se llega
             // desde el listado con ?albergue=<id>.
             setAlbergues(listaAlbergues);
@@ -118,7 +129,7 @@ function Mascotas() {
             setCargando(false);
         }
 
-    }, [usuarioFirebase]);
+    }, [usuarioFirebase, nombreEspecieEnlace]);
 
 
     useEffect(() => {

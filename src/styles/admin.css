@@ -561,3 +561,8 @@
 
     cursor: not-allowed;
 }
+
+/* Los indicadores son accesos directos utilizables con teclado. */
+a.admin-overview-card { color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+a.admin-overview-card:hover { border-color: #176b73; box-shadow: 0 4px 16px #176b7314; }
+a.admin-overview-card:focus-visible { outline: 3px solid #176b73; outline-offset: 4px; }

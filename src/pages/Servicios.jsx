@@ -4,7 +4,8 @@ import {
     MapContainer,
     TileLayer,
     Marker,
-    Popup
+    Popup,
+    useMap
 } from "react-leaflet";
 
 import "leaflet/dist/leaflet.css";
@@ -52,6 +53,33 @@ function crearIcono(categoria) {
         iconSize: [22, 22],
         iconAnchor: [11, 11]
     });
+}
+
+// MapContainer solo usa center al crearse. Este componente actualiza el
+// encuadre al filtrar, para no dejar fuera servicios de otros municipios.
+function AjustarMapaServicios({ ubicaciones }) {
+    const mapa = useMap();
+
+    useEffect(() => {
+        if (ubicaciones.length === 0) {
+            return;
+        }
+
+        const puntos = ubicaciones.map((servicio) => [servicio.latitud, servicio.longitud]);
+
+        if (puntos.length === 1) {
+            mapa.setView(puntos[0], 14, { animate: false });
+            return;
+        }
+
+        mapa.fitBounds(L.latLngBounds(puntos), {
+            padding: [32, 32],
+            maxZoom: 14,
+            animate: false
+        });
+    }, [mapa, ubicaciones]);
+
+    return null;
 }
 
 function Servicios() {
@@ -419,6 +447,8 @@ function Servicios() {
                             style={{ width: "100%", height: "440px" }}
                         >
 
+                            <AjustarMapaServicios ubicaciones={conUbicacion} />
+
                             <TileLayer
                                 attribution='&copy; OpenStreetMap contributors'
                                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -427,6 +457,7 @@ function Servicios() {
                             {conUbicacion.map((servicio) => (
 
                                 <Marker
+                                    title={servicio.nombreComercio}
                                     key={servicio.id}
                                     position={[
                                         servicio.latitud,

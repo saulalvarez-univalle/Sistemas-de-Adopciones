@@ -317,7 +317,7 @@ private fun CatalogScreen(modifier: Modifier, onPetSelected: (Pet) -> Unit) {
         val term = search.trim().lowercase()
         if (term.isBlank()) pets else pets.filter {
             it.nombre.lowercase().contains(term) ||
-                it.especieId.lowercase().contains(term) ||
+                it.especieNombre.lowercase().contains(term) ||
                 it.raza.lowercase().contains(term)
         }
     }
@@ -365,7 +365,7 @@ private fun PetCard(pet: Pet, onClick: () -> Unit) {
                     Text(pet.nombre, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = HuellaBlue)
                     StatusPill(pet.estadoAdopcion)
                 }
-                Text(listOf(pet.especieId, pet.edadCategoria, pet.sexo).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted)
+                Text(listOf(pet.especieNombre, pet.edadCategoria, pet.sexo).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted)
                 if (pet.descripcion.isNotBlank()) Text(pet.descripcion, maxLines = 2, color = MaterialTheme.colorScheme.onSurface)
                 Text("Ver perfil y requisitos  →", color = HuellaGreen, fontWeight = FontWeight.SemiBold)
             }
@@ -389,7 +389,7 @@ private fun PetDetailScreen(pet: Pet, onBack: () -> Unit, onRequest: () -> Unit)
                 Text(pet.nombre, style = MaterialTheme.typography.headlineMedium, color = HuellaBlue, fontWeight = FontWeight.Bold)
                 StatusPill(pet.estadoAdopcion)
             }
-            Text(listOf(pet.especieId, pet.raza, pet.edadAproximada, pet.tamano, pet.sexo).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted)
+            Text(listOf(pet.especieNombre, pet.raza, pet.edadAproximada, pet.tamano, pet.sexo).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted)
             if (pet.descripcion.isNotBlank()) {
                 Text("Sobre ${pet.nombre}", style = MaterialTheme.typography.titleMedium, color = HuellaBlue, fontWeight = FontWeight.Bold)
                 Text(pet.descripcion)

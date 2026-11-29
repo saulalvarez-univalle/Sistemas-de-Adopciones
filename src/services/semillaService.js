@@ -6,6 +6,7 @@ import {
 } from "firebase/firestore";
 
 import { db } from "./firebase";
+import { normalizarNombreEspecie } from "./especieService";
 
 import departamentos from "../../datos-semilla/departamentos.json";
 import municipios from "../../datos-semilla/municipios.json";
@@ -68,7 +69,7 @@ async function nombresYaUsados(nombreColeccion) {
         const nombre = documento.data().nombre;
 
         if (nombre) {
-            usados[nombre.trim().toLowerCase()] = documento.id;
+            usados[normalizarNombreEspecie(nombre)] = documento.id;
         }
     });
 
@@ -99,9 +100,7 @@ export async function cargarCatalogo(nombreColeccion) {
 
     for (const identificador of Object.keys(registros)) {
 
-        const nombre = (registros[identificador].nombre || "")
-            .trim()
-            .toLowerCase();
+        const nombre = normalizarNombreEspecie(registros[identificador].nombre);
 
         const duenoDelNombre = usados[nombre];
 
