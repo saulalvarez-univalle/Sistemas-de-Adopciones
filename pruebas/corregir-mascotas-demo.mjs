@@ -1,17 +1,22 @@
-// Completa la raza de las mascotas de demostración que se publicaron con
-// "Sin especificar" (pruebas/razas-demo.json).
+// Corrige las fotos y la raza de las mascotas de demostración publicadas,
+// según pruebas/correcciones-demo.json.
 //
-// Escribe en el sistema HOSTEADO, así que no se salta las reglas: inicia
-// sesión con la cuenta de administración, que según firestore.rules puede
-// editar cualquier mascota. Así alcanza también a las del refugio
-// suspendido (Montero), cuya cuenta ya no puede escribir.
+// Por qué existe: muchas mascotas del primer lote mezclaban fotos de
+// animales distintos (o compartían fotos con otras mascotas) y tenían raza
+// "Sin especificar". El plan deja en cada una solo las fotos del mismo
+// animal y una raza simple: el nombre de la raza si se ve claramente, o
+// Mestizo / Mestiza.
+//
+// Escribe en el sistema HOSTEADO sin saltarse las reglas: inicia sesión con
+// la cuenta de administración, que según firestore.rules puede editar
+// cualquier mascota (también las del refugio suspendido de Montero).
 //
 // Uso (desde la carpeta del proyecto):
-//   npm run razas:demo -- --probar   solo muestra qué cambiaría
-//   npm run razas:demo               aplica los cambios
+//   npm run corregir:demo -- --probar   solo muestra qué cambiaría
+//   npm run corregir:demo               aplica los cambios
 //
-// Solo cambia el campo raza, y solo si está vacío o dice "Sin especificar":
-// no pisa una raza que alguien haya corregido a mano, y se puede repetir.
+// Solo toca raza, fotosUrls y (si el plan lo indica) sexo, y solo si
+// difieren del plan: se puede repetir sin efecto.
 
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
@@ -25,8 +30,6 @@ const SOLO_PROBAR = process.argv.includes("--probar");
 const CORREO_ADMIN = process.argv
     .find((argumento) => argumento.startsWith("--correo="))
     ?.slice("--correo=".length) || "admin@redhuella.test";
-
-const SIN_RAZA = ["", "sin especificar", "no especificada"];
 
 // Misma lectura de la configuración pública que publicar-mascotas-demo.mjs.
 function leerValor(clave) {
@@ -74,10 +77,14 @@ function pedirClave() {
     });
 }
 
+function mismasFotos(a = [], b = []) {
+    return a.length === b.length && a.every((url, i) => url === b[i]);
+}
+
 async function principal() {
 
-    const { razas } = JSON.parse(
-        readFileSync(new URL("./razas-demo.json", import.meta.url), "utf8")
+    const { mascotas } = JSON.parse(
+        readFileSync(new URL("./correcciones-demo.json", import.meta.url), "utf8")
     );
 
     const app = initializeApp({
@@ -94,8 +101,6 @@ async function principal() {
 
     const clave = await pedirClave();
 
-    const resumen = { cambiadas: 0, saltadas: [], errores: [] };
-
     try {
 
         await signInWithEmailAndPassword(auth, CORREO_ADMIN, clave);
@@ -110,7 +115,9 @@ async function principal() {
         process.exit(1);
     }
 
-    for (const [id, raza] of Object.entries(razas)) {
+    const resumen = { cambiadas: 0, sinCambios: 0, errores: [] };
+
+    for (const [id, plan] of Object.entries(mascotas)) {
 
         try {
 
@@ -122,36 +129,52 @@ async function principal() {
             }
 
             const datos = actual.data();
-            const razaActual = String(datos.raza || "").trim().toLowerCase();
+            const cambios = {};
+            const detalle = [];
 
-            if (!SIN_RAZA.includes(razaActual)) {
-                console.log("  " + datos.nombre + ": ya tiene \"" + datos.raza + "\", se salta");
-                resumen.saltadas.push(datos.nombre);
+            if (datos.raza !== plan.raza) {
+                cambios.raza = plan.raza;
+                detalle.push("raza \"" + (datos.raza || "") + "\" → \"" + plan.raza + "\"");
+            }
+
+            // Solo Pipa: el pelaje tricolor es casi siempre de hembra.
+            if (plan.sexo && datos.sexo !== plan.sexo) {
+                cambios.sexo = plan.sexo;
+                detalle.push("sexo " + datos.sexo + " → " + plan.sexo);
+            }
+
+            if (!mismasFotos(datos.fotosUrls, plan.fotosUrls)) {
+                cambios.fotosUrls = plan.fotosUrls;
+                detalle.push(
+                    "fotos " + (datos.fotosUrls || []).length +
+                    " → " + plan.fotosUrls.length
+                );
+            }
+
+            if (detalle.length === 0) {
+                resumen.sinCambios++;
                 continue;
             }
 
-            if (SOLO_PROBAR) {
-                console.log("  " + datos.nombre + ": \"" + datos.raza + "\" → \"" + raza + "\"");
-                continue;
+            console.log("  " + plan.nombre + ": " + detalle.join(", "));
+
+            if (!SOLO_PROBAR) {
+                await updateDoc(referencia, cambios);
+                resumen.cambiadas++;
             }
-
-            await updateDoc(referencia, { raza });
-
-            console.log("  " + datos.nombre + ": " + raza);
-            resumen.cambiadas++;
 
         } catch (error) {
 
-            console.error("  " + id + ": " + error.message);
-            resumen.errores.push(id);
+            console.error("  " + plan.nombre + " (" + id + "): " + error.message);
+            resumen.errores.push(plan.nombre);
         }
     }
 
     await signOut(auth);
 
-    console.log("\nResumen");
+    console.log("\nResumen" + (SOLO_PROBAR ? " (solo prueba, no se cambió nada)" : ""));
     console.log("  Cambiadas: " + resumen.cambiadas);
-    console.log("  Ya tenían raza: " + (resumen.saltadas.join(", ") || "ninguna"));
+    console.log("  Ya estaban bien: " + resumen.sinCambios);
 
     if (resumen.errores.length > 0) {
         console.log("  Con error: " + resumen.errores.join(", "));

@@ -60,7 +60,7 @@
      Galleta), Hámster (Maní, Bolita), Ave doméstica (Pico, Lima) y
      Reptiles (Jade, Draco);
    - mostrar el contador "coinciden con tu búsqueda".
-3. **Ficha de una mascota:** galería de fotos, datos, refugio, estado
+3. **Ficha de una mascota** (Nieve, que tiene dos fotos): galería de fotos, datos, refugio, estado
    (Disponible o En proceso) y botón "Reportar contenido".
 4. **Refugios:** filtro por zona, tarjeta con teléfono (se puede tocar
    para llamar), horario, "Ver ubicación" y mascotas del refugio.
