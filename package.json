@@ -11,7 +11,8 @@
     "emuladores": "npx firebase-tools emulators:start --only auth,firestore --project demo-redhuella",
     "dev:emuladores": "vite --mode emuladores",
     "sembrar": "node pruebas/sembrar-emulador.mjs",
-    "probar:reglas": "node pruebas/reglas.test.mjs"
+    "probar:reglas": "node pruebas/reglas.test.mjs",
+    "publicar:demo": "node pruebas/publicar-mascotas-demo.mjs"
   },
   "dependencies": {
     "firebase": "^12.19.0",
