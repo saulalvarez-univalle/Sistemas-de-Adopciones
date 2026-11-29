@@ -24,10 +24,13 @@ import {
     obtenerMunicipios
 } from "../services/territorioService";
 
+import { Link } from "react-router-dom";
+
 import BotonDenunciar from "../components/BotonDenunciar";
 
 import "../styles/servicios.css";
 import "../styles/notificaciones.css";
+import "../styles/refugios.css";
 import "../styles/cargando.css";
 
 // HU-22: marcadores categorizados por color. Se dibujan con un divIcon
@@ -578,7 +581,9 @@ function Servicios() {
                                     <div>
                                         <span>Teléfono</span>
                                         <strong>
-                                            {servicio.telefono}
+                                            <a href={"tel:" + servicio.telefono}>
+                                                {servicio.telefono}
+                                            </a>
                                         </strong>
                                     </div>
 
@@ -586,7 +591,9 @@ function Servicios() {
                                         <div>
                                             <span>Emergencias</span>
                                             <strong>
-                                                {servicio.telefonoEmergencias}
+                                                <a href={"tel:" + servicio.telefonoEmergencias}>
+                                                    {servicio.telefonoEmergencias}
+                                                </a>
                                             </strong>
                                         </div>
                                     )}
@@ -618,6 +625,18 @@ function Servicios() {
                                 )}
 
                                 <div className="servicio-reporte">
+
+                                    {/* Acción administrativa sobre el registro que se
+                                        está viendo: abre su ficha completa. */}
+                                    {(perfil?.rol === "Admin" ||
+                                        perfil?.rol === "Superusuario") && (
+                                        <Link
+                                            to={"/gestion-servicios?id=" + servicio.id}
+                                            className="refugio-gestionar"
+                                        >
+                                            Gestionar
+                                        </Link>
+                                    )}
 
                                     <BotonDenunciar
                                         tipoContenido="Servicio"

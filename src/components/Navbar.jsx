@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { cerrarSesion } from "../services/authService";
 import { useAuth } from "../context/AuthContext";
@@ -17,8 +17,12 @@ function Navbar() {
     const {
         usuarioFirebase,
         perfil,
-        cargando
+        cargando,
+        avisoSesion,
+        limpiarAvisoSesion
     } = useAuth();
+
+    const location = useLocation();
 
     const [menuAbierto, setMenuAbierto] = useState(false);
 
@@ -190,6 +194,24 @@ function Navbar() {
                 </nav>
 
             </div>
+
+            {/* Si la sesión se cerró por una suspensión mientras la persona
+                estaba en una página pública, se le explica aquí; en el
+                inicio de sesión ya lo explica el propio formulario. */}
+            {avisoSesion !== "" &&
+                !usuarioFirebase &&
+                location.pathname !== "/login" && (
+                <div className="navbar-aviso" role="alert">
+                    <span>{avisoSesion}</span>
+                    <button
+                        type="button"
+                        onClick={limpiarAvisoSesion}
+                        aria-label="Cerrar aviso"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
 
         </header>
     );

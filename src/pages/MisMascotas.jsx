@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -43,6 +43,10 @@ const FORMULARIO_VACIO = {
     tamano: "",
     sexo: ""
 };
+
+// El refugio alterna a mano solo entre estos dos estados. "En proceso" y
+// "Adoptada" se alcanzan aprobando y concretando una solicitud.
+const ESTADOS_EDITABLES = ["Disponible", "No disponible"];
 
 function MisMascotas() {
 
@@ -448,6 +452,15 @@ function MisMascotas() {
 
 
     async function darDeBaja(mascota) {
+
+        const aceptado = window.confirm(
+            "¿Dar de baja a " + mascota.nombre + "? Dejará de verse en el " +
+            "catálogo. El registro y sus solicitudes se conservan."
+        );
+
+        if (!aceptado) {
+            return;
+        }
 
         try {
 
@@ -1180,26 +1193,44 @@ function MisMascotas() {
 
                                     <div className="mascotas-admin-card-actions">
 
-                                        <select
-                                            value={mascota.estadoAdopcion}
-                                            onChange={(evento) =>
-                                                cambiarEstado(
-                                                    mascota,
-                                                    evento.target.value
-                                                )
-                                            }
-                                        >
-                                            {ESTADOS_ADOPCION.map((estado) => (
+                                        {/* "En proceso" y "Adoptada" los define la
+                                            solicitud (aprobar y concretar). Si se
+                                            cambiaran a mano, la mascota quedaría sin
+                                            correspondencia con su solicitud. */}
+                                        {mascota.estadoAdopcion === "En proceso" ||
+                                        mascota.estadoAdopcion === "Adoptada" ? (
 
-                                                <option
-                                                    key={estado}
-                                                    value={estado}
-                                                >
-                                                    {estado}
-                                                </option>
+                                            <Link
+                                                to="/solicitudes-albergue"
+                                                className="mascotas-estado-solicitud"
+                                            >
+                                                {mascota.estadoAdopcion} · ver solicitud
+                                            </Link>
 
-                                            ))}
-                                        </select>
+                                        ) : (
+
+                                            <select
+                                                aria-label={"Estado de " + mascota.nombre}
+                                                value={mascota.estadoAdopcion}
+                                                onChange={(evento) =>
+                                                    cambiarEstado(
+                                                        mascota,
+                                                        evento.target.value
+                                                    )
+                                                }
+                                            >
+                                                {ESTADOS_EDITABLES.map((estado) => (
+
+                                                    <option
+                                                        key={estado}
+                                                        value={estado}
+                                                    >
+                                                        {estado}
+                                                    </option>
+
+                                                ))}
+                                            </select>
+                                        )}
 
                                         <button
                                             type="button"

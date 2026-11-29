@@ -1,0 +1,209 @@
+/* =========================================================
+   ACCIÓN SOBRE LA CUENTA RESPONSABLE
+   Estados separados (cuenta, verificación, visibilidad) y
+   suspensión con motivo. Gestión de refugios y de servicios.
+========================================================= */
+
+.accion-cuenta {
+    grid-column: 1 / -1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--color-border-light);
+}
+
+.accion-cuenta-estados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    list-style: none;
+}
+
+.accion-cuenta-estados li {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    padding: 10px 12px;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-surface-soft);
+}
+
+.accion-cuenta-estados span {
+    font-size: 12px;
+
+    color: var(--color-text-secondary);
+}
+
+.accion-cuenta-estados strong {
+    font-size: 14px;
+
+    color: var(--color-text);
+}
+
+.accion-cuenta-estados strong.accion-cuenta-ok {
+    color: var(--color-success);
+}
+
+.accion-cuenta-estados strong.accion-cuenta-alerta {
+    color: var(--color-danger);
+}
+
+.accion-cuenta-estados strong.accion-cuenta-neutro {
+    color: var(--color-warning);
+}
+
+.accion-cuenta-motivo {
+    padding: 10px 12px;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-danger-light);
+
+    font-size: 13px;
+
+    color: var(--color-text);
+}
+
+.accion-cuenta-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 14px;
+
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-md);
+
+    background: var(--color-danger-light);
+}
+
+.accion-cuenta-panel p {
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: var(--color-text);
+}
+
+.accion-cuenta-panel label {
+    margin-top: 4px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--color-text);
+}
+
+.accion-cuenta-panel textarea {
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    background: var(--color-surface);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    resize: vertical;
+}
+
+.accion-cuenta-botones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.accion-cuenta-suspender,
+.accion-cuenta-reactivar,
+.accion-cuenta-cancelar,
+.accion-cuenta-confirmar {
+    align-self: flex-end;
+
+    padding: 10px 16px;
+
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.accion-cuenta-suspender {
+    border: 1px solid var(--color-danger);
+
+    background: none;
+
+    color: var(--color-danger);
+}
+
+.accion-cuenta-reactivar {
+    border: 1px solid var(--color-success);
+
+    background: none;
+
+    color: var(--color-success);
+}
+
+.accion-cuenta-cancelar {
+    border: 1px solid var(--color-border);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+}
+
+.accion-cuenta-confirmar {
+    border: 1px solid var(--color-danger);
+
+    background: var(--color-danger);
+
+    color: #ffffff;
+}
+
+.accion-cuenta button:disabled {
+    opacity: 0.6;
+
+    cursor: wait;
+}
+
+.accion-cuenta button:focus-visible,
+.accion-cuenta textarea:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.accion-cuenta-error {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--color-danger);
+}
+
+@media (max-width: 680px) {
+
+    .accion-cuenta-estados {
+        grid-template-columns: 1fr;
+    }
+
+    .accion-cuenta-suspender,
+    .accion-cuenta-reactivar,
+    .accion-cuenta-cancelar,
+    .accion-cuenta-confirmar {
+        align-self: stretch;
+
+        width: 100%;
+    }
+}
