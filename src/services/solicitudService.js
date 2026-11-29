@@ -7,13 +7,13 @@ import {
     where,
     updateDoc,
     doc,
-    serverTimestamp
+    serverTimestamp,
+    runTransaction
 } from "firebase/firestore";
 
 import { db } from "./firebase";
 
-import { actualizarEstadoMascota, obtenerMascota } from "./mascotaService";
-import { crearNotificacion } from "./notificacionService";
+import { obtenerMascota } from "./mascotaService";
 
 export const ESTADOS_SOLICITUD = [
     "Pendiente",
@@ -168,197 +168,161 @@ export async function cancelarSolicitud(id) {
     });
 }
 
-export async function evaluarSolicitud(
-    id,
-    estado,
-    observacionesAlbergue
-) {
+// La solicitud, la mascota y el aviso se guardan juntos. Firestore vuelve
+// a leer y reintenta si otra sesión cambia la mascota mientras se decide.
+// Así dos pestañas no pueden aprobar dos hogares para el mismo animal.
+async function cambiarSolicitudConMascota(id, estado, observaciones, otrasSolicitudes = []) {
 
-    if (estado !== "Aprobada" && estado !== "Rechazada") {
+    const referencia = doc(db, "solicitudes_adopcion", id);
+    const aviso = doc(collection(db, "notificaciones"));
+
+    return runTransaction(db, async (transaccion) => {
+
+        const documento = await transaccion.get(referencia);
+
+        if (!documento.exists()) {
+            throw new Error("No se encontró la solicitud.");
+        }
+
+        const solicitud = documento.data();
+        const referenciaMascota = doc(db, "mascotas", solicitud.mascotaId);
+        const documentoMascota = await transaccion.get(referenciaMascota);
+
+        if (!documentoMascota.exists()) {
+            throw new Error("No se encontró la mascota.");
+        }
+
+        const mascota = documentoMascota.data();
+        const cambiaMascota = estado !== "Rechazada" || solicitud.estado === "Aprobada";
+
+        if (solicitud.estado === "Aprobada" && mascota.solicitudAprobadaId !== id) {
+            throw new Error("Esta solicitud no coincide con la adopción en proceso. Actualiza la pantalla.");
+        }
+
+        if (estado === "Aprobada") {
+            if (solicitud.estado !== "Pendiente" || mascota.estadoAdopcion !== "Disponible" || mascota.activo === false) {
+                throw new Error("La mascota ya tiene una adopción en proceso o la solicitud ya fue evaluada. Actualiza la pantalla.");
+            }
+        } else if (estado === "Concretada") {
+            if (solicitud.estado !== "Aprobada" || mascota.solicitudAprobadaId !== id) {
+                throw new Error("Solo se puede concretar la solicitud aprobada de esta mascota.");
+            }
+        } else if (!["Pendiente", "Aprobada"].includes(solicitud.estado)) {
+            throw new Error("La solicitud ya fue resuelta. Actualiza la pantalla.");
+        }
+
+        const pendientes = [];
+
+        // Todas las lecturas ocurren antes de escribir. Si alguien evalúa
+        // otra solicitud durante el cierre, la transacción vuelve a leerla.
+        for (const otra of otrasSolicitudes) {
+            const actual = await transaccion.get(otra.referencia);
+
+            if (actual.exists() && actual.data().estado === "Pendiente") {
+                pendientes.push({ ...otra, datos: actual.data() });
+            }
+        }
+
+        const cambios = {
+            estado: estado,
+            observacionesAlbergue: observaciones,
+            fechaRespuesta: serverTimestamp()
+        };
+
+        if (estado === "Concretada") {
+            cambios.fechaAdopcion = serverTimestamp();
+        }
+
+        transaccion.update(referencia, cambios);
+
+        if (cambiaMascota) {
+            let estadoMascota = "Disponible";
+            let solicitudAprobadaId = "";
+
+            if (estado === "Aprobada") {
+                estadoMascota = "En proceso";
+                solicitudAprobadaId = id;
+            }
+
+            if (estado === "Concretada") {
+                estadoMascota = "Adoptada";
+                solicitudAprobadaId = id;
+            }
+
+            transaccion.update(referenciaMascota, {
+                estadoAdopcion: estadoMascota,
+                solicitudAprobadaId: solicitudAprobadaId
+            });
+        }
+
+        transaccion.set(aviso, {
+            userId: solicitud.adoptanteUserId,
+            titulo: "Solicitud " + estado.toLowerCase(),
+            mensaje: mascota.nombre + ": " + (observaciones || "El refugio actualizó tu solicitud."),
+            tipo: estado === "Concretada" ? "Adopcion" : "Solicitud",
+            leido: false,
+            fechaCreacion: serverTimestamp()
+        });
+
+        for (const pendiente of pendientes) {
+            transaccion.update(pendiente.referencia, {
+                estado: "Rechazada",
+                observacionesAlbergue: "La mascota fue adoptada por otro solicitante.",
+                fechaRespuesta: serverTimestamp()
+            });
+
+            transaccion.set(pendiente.aviso, {
+                userId: pendiente.datos.adoptanteUserId,
+                titulo: "Tu solicitud se cerró",
+                mensaje: mascota.nombre + " fue adoptada por otra persona. Puedes revisar las demás mascotas disponibles.",
+                tipo: "Solicitud",
+                leido: false,
+                fechaCreacion: serverTimestamp()
+            });
+        }
+
+        return solicitud;
+    });
+}
+
+export async function evaluarSolicitud(id, estado, observacionesAlbergue) {
+
+    if (!["Aprobada", "Rechazada"].includes(estado)) {
         throw new Error("El estado indicado no es válido.");
     }
 
-    // RN-08: el rechazo exige un motivo registrado.
-    if (
-        estado === "Rechazada" &&
-        observacionesAlbergue.trim() === ""
-    ) {
-        throw new Error(
-            "Debes registrar el motivo del rechazo."
-        );
+    const observaciones = (observacionesAlbergue || "").trim();
+
+    if (estado === "Rechazada" && observaciones === "") {
+        throw new Error("Debes registrar el motivo del rechazo.");
     }
 
-    const referencia = doc(db, "solicitudes_adopcion", id);
-
-    const documento = await getDoc(referencia);
-
-    if (!documento.exists()) {
-        throw new Error("No se encontró la solicitud.");
-    }
-
-    const solicitud = documento.data();
-
-    // Solo se evalúa lo que está pendiente. Sin esta comprobación, un
-    // segundo clic sobre una tarjeta vieja podía reabrir una decisión.
-    if (solicitud.estado !== "Pendiente") {
-        throw new Error(
-            "Esta solicitud ya fue evaluada. Actualiza la pantalla."
-        );
-    }
-
-    // Una mascota no puede tener dos solicitudes aprobadas a la vez: la
-    // primera la deja En proceso y las demás esperan. Si la adopción no
-    // se concreta, la mascota vuelve a Disponible (ver desistirAdopcion).
-    if (estado === "Aprobada") {
-
-        const mascotaActual = await obtenerMascota(solicitud.mascotaId);
-
-        if (
-            !mascotaActual ||
-            mascotaActual.estadoAdopcion !== "Disponible"
-        ) {
-            throw new Error(
-                "Ya hay otra solicitud aprobada para esta mascota. " +
-                "Concreta o descarta esa adopción antes de aprobar otra."
-            );
-        }
-    }
-
-    await updateDoc(referencia, {
-        estado: estado,
-        observacionesAlbergue: observacionesAlbergue,
-        fechaRespuesta: serverTimestamp()
-    });
-
-    if (estado === "Aprobada") {
-
-        await actualizarEstadoMascota(
-            solicitud.mascotaId,
-            "En proceso"
-        );
-    }
-
-    const mascota = await obtenerMascota(solicitud.mascotaId);
-
-    await crearNotificacion({
-        userId: solicitud.adoptanteUserId,
-        titulo:
-            estado === "Aprobada"
-                ? "Tu solicitud fue aprobada"
-                : "Tu solicitud fue rechazada",
-        mensaje:
-            (mascota ? mascota.nombre : "La mascota") +
-            ": " +
-            (observacionesAlbergue.trim() !== ""
-                ? observacionesAlbergue.trim()
-                : "El refugio revisó tu solicitud."),
-        tipo: "Solicitud"
-    });
+    await cambiarSolicitudConMascota(id, estado, observaciones);
 }
 
-// HU-16: el albergue registra que la adopción se concretó.
-//
-// Cerrar una adopción toca tres cosas a la vez: la solicitud ganadora, la
-// mascota, y las demás solicitudes que quedaron abiertas sobre ese mismo
-// animal. Dejar esas últimas en Pendiente seria dejar a sus adoptantes
-// esperando una respuesta que nunca llegaria.
 export async function concretarAdopcion(id) {
 
-    const referencia = doc(db, "solicitudes_adopcion", id);
-
-    const documento = await getDoc(referencia);
+    const documento = await getDoc(doc(db, "solicitudes_adopcion", id));
 
     if (!documento.exists()) {
         throw new Error("No se encontró la solicitud.");
     }
 
     const solicitud = documento.data();
-
-    if (solicitud.estado !== "Aprobada") {
-        throw new Error(
-            "Solo se puede concretar una adopción a partir de una solicitud aprobada."
-        );
-    }
-
-    await updateDoc(referencia, {
-        estado: "Concretada",
-        fechaAdopcion: serverTimestamp()
-    });
-
-    // RN-04: la mascota pasa a Adoptada y deja el catálogo público.
-    await actualizarEstadoMascota(
-        solicitud.mascotaId,
-        "Adoptada"
-    );
-
-    await cerrarSolicitudesPendientes(
-        solicitud.mascotaId,
-        solicitud.albergueId,
-        id
-    );
-
-    const mascota = await obtenerMascota(solicitud.mascotaId);
-
-    await crearNotificacion({
-        userId: solicitud.adoptanteUserId,
-        titulo: "Adopción concretada",
-        mensaje:
-            "La adopción de " +
-            (mascota ? mascota.nombre : "tu mascota") +
-            " quedó registrada. Puedes verla en Mis mascotas adoptadas.",
-        tipo: "Adopcion"
-    });
-}
-
-// La consulta filtra por albergueId y no por mascotaId: las reglas solo
-// dejan al refugio listar solicitudes filtrando por su propio albergue.
-// La mascota se filtra en memoria.
-async function cerrarSolicitudesPendientes(
-    mascotaId,
-    albergueId,
-    solicitudGanadoraId
-) {
-
-    const consulta = query(
+    const resultado = await getDocs(query(
         collection(db, "solicitudes_adopcion"),
-        where("albergueId", "==", albergueId)
-    );
+        where("albergueId", "==", solicitud.albergueId)
+    ));
 
-    const resultado = await getDocs(consulta);
+    const otras = resultado.docs
+        .filter((otra) => otra.id !== id && otra.data().mascotaId === solicitud.mascotaId && otra.data().estado === "Pendiente")
+        .map((otra) => ({ referencia: otra.ref, aviso: doc(collection(db, "notificaciones")) }));
 
-    for (const documento of resultado.docs) {
-
-        if (documento.id === solicitudGanadoraId) {
-            continue;
-        }
-
-        if (documento.data().mascotaId !== mascotaId) {
-            continue;
-        }
-
-        if (documento.data().estado !== "Pendiente") {
-            continue;
-        }
-
-        await updateDoc(
-            doc(db, "solicitudes_adopcion", documento.id),
-            {
-                estado: "Rechazada",
-                observacionesAlbergue:
-                    "La mascota fue adoptada por otro solicitante. " +
-                    "Te invitamos a revisar las demás mascotas disponibles."
-            }
-        );
-
-        await crearNotificacion({
-            userId: documento.data().adoptanteUserId,
-            titulo: "Tu solicitud se cerró",
-            mensaje:
-                "La mascota que solicitaste fue adoptada por otra persona. " +
-                "Hay más animales esperando un hogar en el catálogo.",
-            tipo: "Solicitud"
-        });
+    if (otras.length > 240) {
+        throw new Error("Esta adopción requiere un cierre administrativo por el volumen de solicitudes.");
     }
+
+    await cambiarSolicitudConMascota(id, "Concretada", "La adopción quedó registrada por el refugio.", otras);
 }
 
 // Una solicitud aprobada puede no terminar en adopción: el adoptante
@@ -368,48 +332,16 @@ async function cerrarSolicitudesPendientes(
 export async function desistirAdopcion(id, motivo) {
 
     if (!motivo || motivo.trim() === "") {
-        throw new Error(
-            "Registra el motivo por el que la adopción no se concretó."
-        );
+        throw new Error("Registra el motivo por el que la adopción no se concretó.");
     }
 
-    const referencia = doc(db, "solicitudes_adopcion", id);
+    const solicitud = await getDoc(doc(db, "solicitudes_adopcion", id));
 
-    const documento = await getDoc(referencia);
-
-    if (!documento.exists()) {
-        throw new Error("No se encontró la solicitud.");
+    if (!solicitud.exists() || solicitud.data().estado !== "Aprobada") {
+        throw new Error("Solo se puede cerrar así una solicitud aprobada.");
     }
 
-    const solicitud = documento.data();
-
-    if (solicitud.estado !== "Aprobada") {
-        throw new Error(
-            "Solo se puede cerrar así una solicitud aprobada."
-        );
-    }
-
-    await updateDoc(referencia, {
-        estado: "Rechazada",
-        observacionesAlbergue: motivo.trim(),
-        fechaRespuesta: serverTimestamp()
-    });
-
-    await actualizarEstadoMascota(
-        solicitud.mascotaId,
-        "Disponible"
-    );
-
-    const mascota = await obtenerMascota(solicitud.mascotaId);
-
-    await crearNotificacion({
-        userId: solicitud.adoptanteUserId,
-        titulo: "La adopción no se concretó",
-        mensaje:
-            (mascota ? mascota.nombre : "La mascota") +
-            ": " + motivo.trim(),
-        tipo: "Solicitud"
-    });
+    await cambiarSolicitudConMascota(id, "Rechazada", motivo.trim());
 }
 
 export async function obtenerAdopcionesConcretadas(adoptanteUserId) {

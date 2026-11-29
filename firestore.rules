@@ -109,6 +109,38 @@ service cloud.firestore {
       ).data;
     }
 
+    function mascotaDespues(mascotaId) {
+      return getAfter(/databases/$(database)/documents/mascotas/$(mascotaId)).data;
+    }
+
+    function solicitudDespues(solicitudId) {
+      return getAfter(/databases/$(database)/documents/solicitudes_adopcion/$(solicitudId)).data;
+    }
+
+    // La mascota conserva el ID de su solicitud ganadora. Las reglas
+    // comprueban ambos documentos después del lote, no solo la pantalla.
+    function estadoMascotaConsistente(mascotaId) {
+      let estado = request.resource.data.estadoAdopcion;
+      let ganadora = request.resource.data.get("solicitudAprobadaId", "");
+      let anterior = resource.data.get("solicitudAprobadaId", "");
+      return (
+        estado in ["En proceso", "Adoptada"] && ganadora is string && ganadora != "" &&
+        solicitudDespues(ganadora).mascotaId == mascotaId &&
+        solicitudDespues(ganadora).albergueId == request.resource.data.albergueId &&
+        (
+          (estado == "En proceso" && solicitudDespues(ganadora).estado == "Aprobada") ||
+          (estado == "Adoptada" && solicitudDespues(ganadora).estado == "Concretada")
+        )
+      ) || (
+        estado in ["Disponible", "No disponible"] && ganadora == "" &&
+        (
+          !(resource.data.estadoAdopcion in ["En proceso", "Adoptada"]) ||
+          (resource.data.estadoAdopcion == "En proceso" && anterior != "" &&
+            solicitudDespues(anterior).estado == "Rechazada")
+        )
+      );
+    }
+
     // Campos administrativos de un refugio o establecimiento. El dueño no
     // los toca: si pudiera cambiar "activo", se devolvería solo al listado
     // público después de una suspensión.
@@ -261,14 +293,15 @@ service cloud.firestore {
         albergueDelUsuario(request.resource.data.albergueId) &&
         albergueVisible(request.resource.data.albergueId) &&
         request.resource.data.estadoAdopcion == "Disponible" &&
-        request.resource.data.activo == true;
+        request.resource.data.activo == true &&
+        request.resource.data.get("solicitudAprobadaId", "") == "";
 
-      allow update: if esAdmin() ||
+      allow update: if estadoMascotaConsistente(mascotaId) && (esAdmin() ||
         (
           esAlbergue() &&
           albergueDelUsuario(resource.data.albergueId) &&
           request.resource.data.albergueId == resource.data.albergueId
-        );
+        ));
 
       // RNF-08: baja lógica mediante el campo activo.
       allow delete: if false;
@@ -334,7 +367,9 @@ service cloud.firestore {
           (
             resource.data.estado == "Pendiente" &&
             request.resource.data.estado == "Aprobada" &&
-            mascota(resource.data.mascotaId).estadoAdopcion == "Disponible"
+            mascota(resource.data.mascotaId).estadoAdopcion == "Disponible" &&
+            mascotaDespues(resource.data.mascotaId).estadoAdopcion == "En proceso" &&
+            mascotaDespues(resource.data.mascotaId).solicitudAprobadaId == solicitudId
           ) ||
           (
             resource.data.estado == "Pendiente" &&
@@ -342,7 +377,15 @@ service cloud.firestore {
           ) ||
           (
             resource.data.estado == "Aprobada" &&
-            request.resource.data.estado in ["Concretada", "Rechazada"]
+            mascota(resource.data.mascotaId).solicitudAprobadaId == solicitudId &&
+            (
+              (request.resource.data.estado == "Concretada" &&
+                mascotaDespues(resource.data.mascotaId).estadoAdopcion == "Adoptada" &&
+                mascotaDespues(resource.data.mascotaId).solicitudAprobadaId == solicitudId) ||
+              (request.resource.data.estado == "Rechazada" &&
+                mascotaDespues(resource.data.mascotaId).estadoAdopcion == "Disponible" &&
+                mascotaDespues(resource.data.mascotaId).get("solicitudAprobadaId", "") == "")
+            )
           )
         );
 
@@ -365,7 +408,7 @@ service cloud.firestore {
 
       allow update: if false;
 
-      allow delete: if esDueno(resource.data.userId);
+      allow delete: if esDueno(resource.data.userId) && cuentaActiva();
     }
 
 
@@ -443,7 +486,7 @@ service cloud.firestore {
       allow create: if cuentaActiva() &&
         request.resource.data.leido == false;
 
-      allow update: if esDueno(resource.data.userId) &&
+      allow update: if esDueno(resource.data.userId) && cuentaActiva() &&
         cambios().hasOnly(["leido"]);
 
       allow delete: if false;

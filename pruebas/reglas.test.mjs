@@ -28,7 +28,8 @@ import {
     updateDoc,
     query,
     where,
-    serverTimestamp
+    serverTimestamp,
+    writeBatch
 } from "firebase/firestore";
 
 import { sembrar, CUENTAS, CLAVE_PRUEBA } from "./sembrar-emulador.mjs";
@@ -100,11 +101,20 @@ async function main() {
 
     const solicitudes = (db) => collection(db, "solicitudes_adopcion");
 
-    // El refugio marca a Michi como adoptada para probar solicitudes sobre
-    // una mascota que ya no está disponible.
+    // Se retira a Michi para comprobar que no recibe solicitudes.
     await updateDoc(doc(refugio.db, "mascotas", "mas-michi"), {
-        estadoAdopcion: "Adoptada"
+        estadoAdopcion: "No disponible"
     });
+
+    async function decidirConMascota(db, solicitudId, mascotaId, estado) {
+        const lote = writeBatch(db);
+        lote.update(doc(db, "solicitudes_adopcion", solicitudId), { estado: estado, observacionesAlbergue: "Prueba de consistencia" });
+        lote.update(doc(db, "mascotas", mascotaId), {
+            estadoAdopcion: estado === "Concretada" ? "Adoptada" : "En proceso",
+            solicitudAprobadaId: solicitudId
+        });
+        await lote.commit();
+    }
 
     function nuevaSolicitud(cuenta, mascotaId, albergueId, cambios = {}) {
         return addDoc(solicitudes(cuenta.db), {
@@ -190,7 +200,7 @@ async function main() {
     await caso("crea una solicitud ya Aprobada", "denegado", () =>
         nuevaSolicitud(adoptante, "mas-nube", "alb-colitas", { estado: "Aprobada" }));
 
-    await caso("solicita una mascota ya adoptada", "denegado", () =>
+    await caso("solicita una mascota no disponible", "denegado", () =>
         nuevaSolicitud(adoptante, "mas-michi", "alb-patitas"));
 
     await caso("solicita indicando un refugio que no es el de la mascota", "denegado", () =>
@@ -217,14 +227,19 @@ async function main() {
         updateDoc(doc(refugio.db, "solicitudes_adopcion", "sol-bruno-toby"), { estado: "Concretada" }));
 
     await caso("aprueba una solicitud Pendiente", "permitido", () =>
-        updateDoc(doc(refugio.db, "solicitudes_adopcion", "sol-bruno-toby"), { estado: "Aprobada", observacionesAlbergue: "Coordinemos una visita." }));
+        decidirConMascota(refugio.db, "sol-bruno-toby", "mas-toby", "Aprobada"));
 
     await caso("concreta una solicitud Aprobada", "permitido", () =>
-        updateDoc(doc(refugio.db, "solicitudes_adopcion", "sol-bruno-toby"), { estado: "Concretada", fechaAdopcion: serverTimestamp() }));
+        decidirConMascota(refugio.db, "sol-bruno-toby", "mas-toby", "Concretada"));
+
+    await caso("no aprueba una solicitud sin reservar la mascota en el mismo lote", "denegado", () =>
+        updateDoc(doc(refugio.db, "solicitudes_adopcion", solicitudAna.id), { estado: "Aprobada" }));
+
+    await caso("no marca Adoptada a mano sin una solicitud concretada", "denegado", () =>
+        updateDoc(doc(refugio.db, "mascotas", "mas-luna"), { estadoAdopcion: "Adoptada" }));
 
     await caso("aprueba a Ana para Luna", "permitido", async () => {
-        await updateDoc(doc(refugio.db, "solicitudes_adopcion", solicitudAna.id), { estado: "Aprobada", observacionesAlbergue: "" });
-        await updateDoc(doc(refugio.db, "mascotas", "mas-luna"), { estadoAdopcion: "En proceso" });
+        await decidirConMascota(refugio.db, solicitudAna.id, "mas-luna", "Aprobada");
     });
 
     await caso("aprueba también a Bruno para Luna (ya En proceso)", "denegado", () =>

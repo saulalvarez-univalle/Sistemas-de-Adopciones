@@ -63,6 +63,11 @@ function App() {
     return (
         <BrowserRouter>
         <Navbar />
+            {import.meta.env.VITE_MODO_DEMO === "true" && (
+                <aside className="aviso-demostracion">
+                    Demostración académica · Organizaciones, animales y contactos ficticios. No ofrece atención real.
+                </aside>
+            )}
             <Routes>
 
                 <Route path="/" element={<Home />} />
