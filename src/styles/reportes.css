@@ -717,3 +717,18 @@
         width: 100%;
     }
 }
+
+
+/* En pantallas angostas la tabla se desplaza dentro de su espacio en vez
+   de ensanchar toda la página. */
+
+@media (max-width: 700px) {
+
+    .reportes-tabla {
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+    }
+}

@@ -19,6 +19,8 @@ import Cargando from "../components/Cargando";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import Volver from "../components/Volver";
+
 function Favoritos() {
 
     const { usuarioFirebase } = useAuth();
@@ -150,6 +152,9 @@ function Favoritos() {
         <main className="mascotas-page">
 
             <section className="mascotas-content mascotas-content-simple">
+
+                <Volver />
+
 
                 <div className="mascotas-heading">
 

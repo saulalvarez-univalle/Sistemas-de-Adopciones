@@ -16,6 +16,8 @@ import Cargando from "../components/Cargando";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import Volver from "../components/Volver";
+
 function MisSolicitudes() {
 
     const location = useLocation();
@@ -165,6 +167,9 @@ function MisSolicitudes() {
         <main className="solicitud-page">
 
             <div className="solicitud-container">
+
+                <Volver />
+
 
                 <header className="solicitud-header">
 

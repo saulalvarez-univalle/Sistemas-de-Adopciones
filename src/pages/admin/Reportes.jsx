@@ -17,6 +17,8 @@ import "../../styles/reportes.css";
 
 import Cargando from "../../components/Cargando";
 
+import Volver from "../../components/Volver";
+
 function Reportes() {
 
     const anioActual = new Date().getFullYear();
@@ -349,6 +351,9 @@ function Reportes() {
         <main className="reportes-page">
 
             <div className="reportes-container">
+
+                <Volver />
+
 
                 <header className="reportes-header">
 
