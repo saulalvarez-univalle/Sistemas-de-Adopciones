@@ -420,7 +420,7 @@ function Reportes() {
                     <article className="reportes-kpi">
 
                         <span>
-                            MASCOTAS PUBLICADAS
+                            MASCOTAS REGISTRADAS
                         </span>
 
                         <strong>
@@ -428,7 +428,9 @@ function Reportes() {
                         </strong>
 
                         <p>
-                            Registros activos en el catálogo.
+                            Publicaciones no retiradas, en cualquier estado
+                            ({indicadores.mascotasEnCatalogo} visibles en el
+                            catálogo público).
                         </p>
 
                     </article>

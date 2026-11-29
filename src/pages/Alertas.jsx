@@ -213,7 +213,12 @@ function Alertas() {
 
         if (!usuarioFirebase) {
 
-            navigate("/login");
+            navigate("/login", {
+                state: {
+                    volverA: window.location.pathname + window.location.search,
+                    mensaje: "Inicia sesión para publicar una alerta."
+                }
+            });
 
             return;
         }

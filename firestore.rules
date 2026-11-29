@@ -2,12 +2,30 @@ rules_version = '2';
 
 // =========================================================
 // RED HUELLA - Reglas de seguridad de Cloud Firestore
-// Sprint 3
 //
 // Principio general: la base de datos NO es pública (RNF-04).
 // Solo se expone en lectura abierta la información destinada a
-// consulta ciudadana: albergues verificados, mascotas publicadas,
-// especies y la división territorial.
+// consulta ciudadana: refugios, establecimientos, mascotas,
+// alertas, especies y la división territorial. La pantalla
+// decide qué de eso se muestra (verificado y activo).
+//
+// Tres ideas recorren todo el archivo:
+//
+// 1. Una cuenta suspendida no escribe nada. Bloquear el formulario de
+//    inicio de sesión no basta: una sesión que ya estaba abierta sigue
+//    teniendo un token válido. Por eso cada escritura protegida exige
+//    cuentaActiva(), que lee el estado actual en "users".
+//
+// 2. Las listas privadas (solicitudes, notificaciones, favoritos,
+//    denuncias) solo se pueden consultar filtrando por el dueño. Firestore
+//    rechaza una consulta si no puede garantizar que todo lo que devuelve
+//    cumple la regla, así que "dame todas" falla para quien no es admin.
+//
+// 3. Los campos administrativos (rol, estado de cuenta, verificación,
+//    activo) los cambia la administración, nunca el dueño del registro.
+//    Un Admin tampoco puede tocar cuentas de su mismo nivel o superior.
+//
+// Las pruebas de este archivo están en pruebas/reglas.test.mjs.
 // =========================================================
 
 service cloud.firestore {
@@ -31,61 +49,103 @@ service cloud.firestore {
       ).data;
     }
 
+    // Un documento sin el campo se considera activo, igual que en la
+    // aplicación, para no tener que migrar cuentas antiguas.
+    function cuentaActiva() {
+      return autenticado() &&
+        perfil().get("estadoCuenta", "Activo") == "Activo";
+    }
+
     function rol() {
-      return autenticado() ? perfil().rol : "";
+      return perfil().rol;
     }
 
     function esAdmin() {
-      return rol() == "Admin" || rol() == "Superusuario";
+      return cuentaActiva() && rol() in ["Admin", "Superusuario"];
     }
 
     function esSuperusuario() {
-      return rol() == "Superusuario";
+      return cuentaActiva() && rol() == "Superusuario";
+    }
+
+    function esAdoptante() {
+      return cuentaActiva() && rol() == "Adoptante";
     }
 
     function esAlbergue() {
-      return rol() == "Albergue/Refugio";
+      return cuentaActiva() && rol() == "Albergue/Refugio";
     }
 
     function esServicio() {
-      return rol() == "Servicio";
+      return cuentaActiva() && rol() == "Servicio";
+    }
+
+    // Campos que cambian en esta escritura.
+    function cambios() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function albergue(albergueId) {
+      return get(
+        /databases/$(database)/documents/albergues/$(albergueId)
+      ).data;
     }
 
     // El albergue indicado pertenece al usuario autenticado.
     function albergueDelUsuario(albergueId) {
       return autenticado() &&
-        get(
-          /databases/$(database)/documents/albergues/$(albergueId)
-        ).data.userId == request.auth.uid;
+        albergue(albergueId).userId == request.auth.uid;
     }
 
-    function albergueVerificado(albergueId) {
+    // Visible en público: verificado y con el responsable no suspendido.
+    function albergueVisible(albergueId) {
+      return albergue(albergueId).estadoVerificacion == "Verificado" &&
+        albergue(albergueId).get("activo", true) == true;
+    }
+
+    function mascota(mascotaId) {
       return get(
-        /databases/$(database)/documents/albergues/$(albergueId)
-      ).data.estadoVerificacion == "Verificado";
+        /databases/$(database)/documents/mascotas/$(mascotaId)
+      ).data;
     }
 
-    // Impide que el usuario se auto-asigne un rol administrativo
-    // o reactive una cuenta suspendida.
-    function conservaCamposCriticos() {
-      return request.resource.data.rol == resource.data.rol &&
-        request.resource.data.estadoCuenta == resource.data.estadoCuenta &&
-        request.resource.data.uid == resource.data.uid &&
-        request.resource.data.email == resource.data.email;
+    // Campos administrativos de un refugio o establecimiento. El dueño no
+    // los toca: si pudiera cambiar "activo", se devolvería solo al listado
+    // público después de una suspensión.
+    function camposAdministrativos() {
+      return [
+        "userId",
+        "activo",
+        "motivoSuspension",
+        "fechaSuspension"
+      ];
+    }
+
+    // El dueño conserva el estado de verificación, salvo un caso: corregir
+    // un registro rechazado lo devuelve a la cola de revisión.
+    function verificacionValidaParaDueno() {
+      return request.resource.data.estadoVerificacion ==
+          resource.data.estadoVerificacion ||
+        (
+          resource.data.estadoVerificacion == "Rechazado" &&
+          request.resource.data.estadoVerificacion == "Pendiente_Verificacion"
+        );
     }
 
 
     // -----------------------------------------------------
     // users
-    // Cada usuario lee y edita únicamente su propio perfil.
-    // El rol y el estado de cuenta solo los cambia un administrador.
+    // Cada usuario lee y edita únicamente sus datos personales.
     // -----------------------------------------------------
 
     match /users/{userId} {
 
+      // El dueño puede leer su perfil aunque esté suspendido: así la
+      // aplicación sabe que tiene que cerrar su sesión y por qué.
       allow get: if esDueno(userId) || esAdmin();
       allow list: if esAdmin();
 
+      // Nadie se registra como Admin ni como Superusuario.
       allow create: if esDueno(userId) &&
         request.resource.data.uid == userId &&
         request.resource.data.estadoCuenta == "Activo" &&
@@ -95,8 +155,34 @@ service cloud.firestore {
           "Servicio"
         ];
 
-      allow update: if (esDueno(userId) && conservaCamposCriticos()) ||
-        esAdmin();
+      // El dueño solo cambia sus datos de contacto.
+      allow update: if esDueno(userId) &&
+        cuentaActiva() &&
+        cambios().hasOnly([
+          "nombreCompleto",
+          "telefono",
+          "departamentoId",
+          "municipioId",
+          "fotoPerfilUrl"
+        ]);
+
+      // Un Admin modera cuentas de usuarios comunes: suspender o
+      // reactivar, con su motivo. No cambia roles ni toca a otros Admin
+      // o al Superusuario.
+      allow update: if esAdmin() &&
+        resource.data.rol in ["Adoptante", "Albergue/Refugio", "Servicio"] &&
+        cambios().hasOnly([
+          "estadoCuenta",
+          "motivoSuspension",
+          "fechaSuspension",
+          "fechaReactivacion"
+        ]) &&
+        request.resource.data.estadoCuenta in ["Activo", "Suspendido"];
+
+      // El Superusuario administra roles y también puede moderar a un
+      // Admin. No puede suspenderse a sí mismo por accidente.
+      allow update: if esSuperusuario() &&
+        !(esDueno(userId) && request.resource.data.estadoCuenta != "Activo");
 
       // RNF-08: las cuentas se suspenden, no se eliminan.
       allow delete: if false;
@@ -133,9 +219,9 @@ service cloud.firestore {
 
     // -----------------------------------------------------
     // albergues
-    // RN-01: solo los verificados son visibles públicamente.
-    // El albergue administra su propio registro; el estado de
-    // verificación únicamente lo cambia un administrador.
+    // RN-01: solo los verificados y activos son visibles en público.
+    // La lectura es abierta porque el listado la necesita; el filtro por
+    // estado lo aplica la aplicación.
     // -----------------------------------------------------
 
     match /albergues/{albergueId} {
@@ -144,23 +230,18 @@ service cloud.firestore {
 
       allow create: if esAlbergue() &&
         request.resource.data.userId == request.auth.uid &&
-        request.resource.data.estadoVerificacion == "Pendiente_Verificacion";
+        request.resource.data.estadoVerificacion == "Pendiente_Verificacion" &&
+        request.resource.data.get("activo", true) == true;
 
-      // El campo activo refleja si la cuenta responsable esta suspendida
-      // y solo lo escribe un administrador: si el dueno pudiera tocarlo,
-      // podria devolverse al listado publico tras una suspension.
       allow update: if esAdmin() ||
         (
+          esAlbergue() &&
           esDueno(resource.data.userId) &&
-          request.resource.data.userId == resource.data.userId &&
-          request.resource.data.estadoVerificacion in [
-            resource.data.estadoVerificacion,
-            "Pendiente_Verificacion"
-          ] &&
-          request.resource.data.get("activo", true) ==
-            resource.data.get("activo", true)
+          !cambios().hasAny(camposAdministrativos()) &&
+          verificacionValidaParaDueno()
         );
 
+      // Reservado: la aplicación nunca borra refugios (RNF-08).
       allow delete: if esSuperusuario();
     }
 
@@ -169,23 +250,22 @@ service cloud.firestore {
     // mascotas
     // RN-03: el catálogo público muestra Disponible y En proceso.
     // RN-05: cada albergue administra solo sus propias mascotas.
-    // RN-01: solo un albergue verificado puede publicar.
+    // RN-01: solo un albergue verificado y activo puede publicar.
     // -----------------------------------------------------
 
     match /mascotas/{mascotaId} {
 
-      allow get: if true;
-
-      allow list: if true;
+      allow read: if true;
 
       allow create: if esAlbergue() &&
         albergueDelUsuario(request.resource.data.albergueId) &&
-        albergueVerificado(request.resource.data.albergueId) &&
+        albergueVisible(request.resource.data.albergueId) &&
         request.resource.data.estadoAdopcion == "Disponible" &&
         request.resource.data.activo == true;
 
       allow update: if esAdmin() ||
         (
+          esAlbergue() &&
           albergueDelUsuario(resource.data.albergueId) &&
           request.resource.data.albergueId == resource.data.albergueId
         );
@@ -199,6 +279,13 @@ service cloud.firestore {
     // solicitudes_adopcion
     // Visible solo para el adoptante que la emitió, el albergue
     // destinatario y la administración. Nunca es pública.
+    //
+    // Ciclo de vida:
+    //   Pendiente -> Aprobada | Rechazada   (refugio)
+    //   Pendiente -> Cancelada              (adoptante)
+    //   Aprobada  -> Concretada | Rechazada (refugio)
+    // La administración supervisa, pero no evalúa en nombre del refugio:
+    // es el refugio quien entrega al animal.
     // -----------------------------------------------------
 
     match /solicitudes_adopcion/{solicitudId} {
@@ -207,27 +294,56 @@ service cloud.firestore {
         esDueno(resource.data.adoptanteUserId) ||
         albergueDelUsuario(resource.data.albergueId);
 
-      allow list: if autenticado();
+      // Las consultas deben filtrar por adoptanteUserId o por albergueId.
+      allow list: if esAdmin() ||
+        esDueno(resource.data.adoptanteUserId) ||
+        albergueDelUsuario(resource.data.albergueId);
 
-      allow create: if autenticado() &&
+      // RN-02 y RN-03: solo un adoptante, solo sobre una mascota
+      // disponible de un refugio visible, y el refugio indicado tiene que
+      // ser el de la mascota (si no, la solicitud le llegaría a otro).
+      allow create: if esAdoptante() &&
         request.resource.data.adoptanteUserId == request.auth.uid &&
         request.resource.data.estado == "Pendiente" &&
-        request.resource.data.observacionesAlbergue == "";
+        request.resource.data.observacionesAlbergue == "" &&
+        mascota(request.resource.data.mascotaId).albergueId ==
+          request.resource.data.albergueId &&
+        mascota(request.resource.data.mascotaId).get("activo", true) == true &&
+        mascota(request.resource.data.mascotaId).estadoAdopcion == "Disponible" &&
+        albergueVisible(request.resource.data.albergueId);
 
-      // El adoptante solo puede cancelar; el albergue evalúa.
-      allow update: if esAdmin() ||
+      // El adoptante solo puede cancelar una solicitud pendiente.
+      allow update: if esDueno(resource.data.adoptanteUserId) &&
+        cuentaActiva() &&
+        resource.data.estado == "Pendiente" &&
+        request.resource.data.estado == "Cancelada" &&
+        cambios().hasOnly(["estado"]);
+
+      // El refugio evalúa con transiciones válidas. Aprobar exige que la
+      // mascota siga Disponible: así no hay dos solicitudes aprobadas
+      // sobre el mismo animal.
+      allow update: if esAlbergue() &&
+        albergueDelUsuario(resource.data.albergueId) &&
+        cambios().hasOnly([
+          "estado",
+          "observacionesAlbergue",
+          "fechaAdopcion",
+          "fechaRespuesta"
+        ]) &&
         (
-          esDueno(resource.data.adoptanteUserId) &&
-          request.resource.data.estado == "Cancelada" &&
-          resource.data.estado == "Pendiente"
-        ) ||
-        (
-          albergueDelUsuario(resource.data.albergueId) &&
-          request.resource.data.estado in [
-            "Aprobada",
-            "Rechazada",
-            "Concretada"
-          ]
+          (
+            resource.data.estado == "Pendiente" &&
+            request.resource.data.estado == "Aprobada" &&
+            mascota(resource.data.mascotaId).estadoAdopcion == "Disponible"
+          ) ||
+          (
+            resource.data.estado == "Pendiente" &&
+            request.resource.data.estado == "Rechazada"
+          ) ||
+          (
+            resource.data.estado == "Aprobada" &&
+            request.resource.data.estado in ["Concretada", "Rechazada"]
+          )
         );
 
       // RNF-08: las adopciones no se eliminan físicamente.
@@ -242,10 +358,9 @@ service cloud.firestore {
 
     match /favoritos/{favoritoId} {
 
-      allow get: if esDueno(resource.data.userId);
-      allow list: if autenticado();
+      allow get, list: if esDueno(resource.data.userId);
 
-      allow create: if autenticado() &&
+      allow create: if cuentaActiva() &&
         request.resource.data.userId == request.auth.uid;
 
       allow update: if false;
@@ -258,8 +373,7 @@ service cloud.firestore {
     // servicios
     // RN-06: los establecimientos requieren validación del
     // Administrador antes de publicarse en el directorio y en el mapa.
-    // Mismo patrón que albergues: el dueño administra su registro, el
-    // estado de verificación solo lo cambia un administrador.
+    // Mismo patrón que albergues.
     // -----------------------------------------------------
 
     match /servicios/{servicioId} {
@@ -268,21 +382,15 @@ service cloud.firestore {
 
       allow create: if esServicio() &&
         request.resource.data.userId == request.auth.uid &&
-        request.resource.data.estadoVerificacion == "Pendiente_Verificacion";
+        request.resource.data.estadoVerificacion == "Pendiente_Verificacion" &&
+        request.resource.data.get("activo", true) == true;
 
-      // El campo activo refleja si la cuenta responsable esta suspendida
-      // y solo lo escribe un administrador: si el dueno pudiera tocarlo,
-      // podria devolverse al listado publico tras una suspension.
       allow update: if esAdmin() ||
         (
+          esServicio() &&
           esDueno(resource.data.userId) &&
-          request.resource.data.userId == resource.data.userId &&
-          request.resource.data.estadoVerificacion in [
-            resource.data.estadoVerificacion,
-            "Pendiente_Verificacion"
-          ] &&
-          request.resource.data.get("activo", true) ==
-            resource.data.get("activo", true)
+          !cambios().hasAny(camposAdministrativos()) &&
+          verificacionValidaParaDueno()
         );
 
       allow delete: if esSuperusuario();
@@ -300,7 +408,7 @@ service cloud.firestore {
 
       allow read: if true;
 
-      allow create: if autenticado() &&
+      allow create: if cuentaActiva() &&
         request.resource.data.userId == request.auth.uid &&
         request.resource.data.estadoAlerta == "Activa" &&
         request.resource.data.tipoAlerta in ["Perdida", "Encontrada"];
@@ -308,8 +416,8 @@ service cloud.firestore {
       allow update: if esAdmin() ||
         (
           esDueno(resource.data.userId) &&
-          request.resource.data.userId == resource.data.userId &&
-          request.resource.data.tipoAlerta == resource.data.tipoAlerta &&
+          cuentaActiva() &&
+          cambios().hasOnly(["estadoAlerta", "fechaResolucion"]) &&
           request.resource.data.estadoAlerta == "Resuelta"
         );
 
@@ -321,49 +429,45 @@ service cloud.firestore {
     // Cada usuario lee solo las suyas y lo único que puede cambiar es
     // marcarlas como leídas.
     //
-    // La creación queda abierta a cualquier usuario autenticado porque
-    // las notificaciones se generan desde el cliente que realiza la
-    // acción: el albergue que aprueba una solicitud escribe el aviso
-    // dirigido al adoptante. Lo correcto sería generarlas con una Cloud
-    // Function; el plan Spark no las incluye. Deuda técnica declarada.
+    // La creación queda abierta a cualquier cuenta activa porque las
+    // notificaciones se generan desde el cliente que realiza la acción:
+    // el albergue que aprueba una solicitud escribe el aviso dirigido al
+    // adoptante. Lo correcto sería generarlas con una Cloud Function; el
+    // plan Spark no las incluye. Deuda técnica declarada.
     // -----------------------------------------------------
 
     match /notificaciones/{notificacionId} {
 
-      allow get: if esDueno(resource.data.userId) || esAdmin();
-      allow list: if autenticado();
+      allow get, list: if esDueno(resource.data.userId) || esAdmin();
 
-      allow create: if autenticado() &&
+      allow create: if cuentaActiva() &&
         request.resource.data.leido == false;
 
       allow update: if esDueno(resource.data.userId) &&
-        request.resource.data.userId == resource.data.userId &&
-        request.resource.data.titulo == resource.data.titulo &&
-        request.resource.data.mensaje == resource.data.mensaje;
+        cambios().hasOnly(["leido"]);
 
       allow delete: if false;
     }
 
     // -----------------------------------------------------
     // denuncias
-    // Solo la administración las lee: una denuncia expone a quien la
-    // hace. Cualquier usuario autenticado puede crear la suya, y nadie
-    // puede editarla después, para que el reporte original quede como
-    // evidencia de lo que se dijo.
+    // Solo la administración las lee todas: una denuncia expone a quien
+    // la hace. Cada persona puede consultar las suyas (así se evita que
+    // repita la misma). Nadie la edita después, salvo la administración
+    // al resolverla, para que el reporte original quede como evidencia.
     // -----------------------------------------------------
 
     match /denuncias/{denunciaId} {
 
-      allow get: if esAdmin() ||
+      allow get, list: if esAdmin() ||
         esDueno(resource.data.denuncianteUserId);
 
-      allow list: if autenticado();
-
-      allow create: if autenticado() &&
+      allow create: if cuentaActiva() &&
         request.resource.data.denuncianteUserId == request.auth.uid &&
         request.resource.data.estadoDenuncia == "Pendiente";
 
-      allow update: if esAdmin();
+      allow update: if esAdmin() &&
+        cambios().hasOnly(["estadoDenuncia", "resolucion", "fechaResolucion"]);
 
       allow delete: if false;
     }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { Link, useSearchParams } from "react-router-dom";
+
 import {
     MapContainer,
     TileLayer,
@@ -20,12 +22,23 @@ import "../styles/admin-dueno.css";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import AccionCuenta from "../components/AccionCuenta";
+
+import {
+    OPCIONES_VISIBILIDAD,
+    cumpleFiltroVisibilidad,
+    visibilidadPublica
+} from "../utils/estados";
+
 import {
     obtenerTodosLosAlbergues,
-    actualizarEstadoAlbergue,
-    suspenderRefugio,
-    reactivarRefugio
+    actualizarEstadoAlbergue
 } from "../services/albergueService";
+
+import {
+    suspenderResponsable,
+    reactivarResponsable
+} from "../services/moderacionService";
 
 import { obtenerPerfil } from "../services/userService";
 
@@ -49,12 +62,23 @@ function GestionAlbergues() {
 
     const { perfil } = useAuth();
 
+    // Se puede llegar con un enlace directo desde el listado público
+    // (/gestion-albergues?id=...). En ese caso se muestra solo ese registro,
+    // con cualquier estado, para actuar sin tener que buscarlo otra vez.
+    const [parametros, setParametros] = useSearchParams();
+
+    const idEnfocado = parametros.get("id") || "";
+
     const [albergues, setAlbergues] = useState([]);
     const [duenos, setDuenos] = useState({});
 
     const [busqueda, setBusqueda] = useState("");
     const [filtroDepartamento, setFiltroDepartamento] = useState("");
-    const [filtroEstado, setFiltroEstado] = useState("Pendiente_Verificacion");
+    const [filtroEstado, setFiltroEstado] = useState(
+        idEnfocado ? "" : "Pendiente_Verificacion"
+    );
+
+    const [filtroVisibilidad, setFiltroVisibilidad] = useState("");
 
     const [departamentos, setDepartamentos] =
         useState([]);
@@ -73,6 +97,12 @@ function GestionAlbergues() {
 
     const [mensajes, setMensajes] =
         useState({});
+
+    // Resultado de suspender o reactivar. Va arriba de la lista y no solo
+    // en la tarjeta: con un filtro activo, la tarjeta puede desaparecer
+    // justo después de la acción y el mensaje se perdería con ella.
+    const [mensajeCuenta, setMensajeCuenta] =
+        useState("");
 
 
     async function cargarDatos() {
@@ -240,79 +270,38 @@ function GestionAlbergues() {
 
 
     // Bloquear al responsable es distinto de retirar la verificación:
-    // una cuenta suspendida no puede ni siquiera iniciar sesión. No se
-    // borra nada, solo cambia estadoCuenta, así la medida es reversible
-    // y queda rastro (RNF-08).
-    async function cambiarCuenta(albergue, suspender) {
+    // una cuenta suspendida no puede iniciar sesión ni escribir nada, y su
+    // refugio sale del público. No se borra nada, así la medida es
+    // reversible y queda rastro (RNF-08). Los errores se devuelven a
+    // AccionCuenta, que los muestra junto al botón.
+    async function cambiarCuenta(albergue, suspender, motivo) {
 
-        setErrores({
-            ...errores,
-            [albergue.id]: ""
-        });
-
-        setMensajes({
-            ...mensajes,
-            [albergue.id]: ""
-        });
+        setMensajeCuenta("");
 
         if (!albergue.userId) {
-
-            setErrores({
-                ...errores,
-                [albergue.id]:
-                    "Este refugio no tiene una cuenta asociada."
-            });
-
-            return;
+            throw new Error("Este refugio no tiene una cuenta asociada.");
         }
 
-        try {
+        if (suspender) {
 
-            if (suspender) {
+            await suspenderResponsable(albergue.userId, motivo);
 
-                await suspenderRefugio(
-                    albergue.id,
-                    albergue.userId
-                );
+        } else {
 
-                setMensajes({
-                    ...mensajes,
-                    [albergue.id]:
-                        "Cuenta suspendida. El responsable ya no puede " +
-                        "iniciar sesión, el refugio salió del listado " +
-                        "público y sus mascotas salieron del catálogo."
-                });
-
-            } else {
-
-                await reactivarRefugio(
-                    albergue.id,
-                    albergue.userId
-                );
-
-                setMensajes({
-                    ...mensajes,
-                    [albergue.id]:
-                        "Cuenta reactivada. Si el refugio está verificado, " +
-                        "volvió al listado público junto con sus mascotas."
-                });
-            }
-
-            await cargarDatos();
-
-        } catch (error) {
-
-            console.error(
-                "ERROR AL CAMBIAR EL ESTADO DE LA CUENTA:",
-                error
-            );
-
-            setErrores({
-                ...errores,
-                [albergue.id]:
-                    "No se pudo cambiar el estado de la cuenta."
-            });
+            await reactivarResponsable(albergue.userId);
         }
+
+        await cargarDatos();
+
+        setMensajeCuenta(
+            (suspender ? "Cuenta suspendida: " : "Cuenta reactivada: ") +
+            albergue.nombreRefugio + ". " +
+            (suspender
+                ? "Su sesión se cerró, el refugio salió del listado " +
+                  "público y sus mascotas salieron del catálogo."
+                : "Si el refugio está verificado, volvió al listado " +
+                  "público junto con sus mascotas.")
+        );
     }
 
 
@@ -514,6 +503,14 @@ function GestionAlbergues() {
 
     const filtrados = albergues.filter((albergue) => {
 
+        if (idEnfocado !== "" && albergue.id !== idEnfocado) {
+            return false;
+        }
+
+        if (!cumpleFiltroVisibilidad(albergue, filtroVisibilidad)) {
+            return false;
+        }
+
         if (
             filtroEstado !== "" &&
             albergue.estadoVerificacion !== filtroEstado
@@ -607,6 +604,28 @@ function GestionAlbergues() {
                 </div>
 
 
+                {idEnfocado !== "" && (
+
+                    <div className="admin-enfoque">
+
+                        <span>
+                            Mostrando el refugio que abriste desde el
+                            listado público.
+                        </span>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setParametros({});
+                                setFiltroEstado("Pendiente_Verificacion");
+                            }}
+                        >
+                            Ver todos los refugios
+                        </button>
+
+                    </div>
+                )}
+
                 {albergues.length > 0 && (
 
                     <BarraFiltros
@@ -627,6 +646,13 @@ function GestionAlbergues() {
                                 ]
                             },
                             {
+                                id: "visibilidad",
+                                etiqueta: "Visibilidad",
+                                valor: filtroVisibilidad,
+                                alCambiar: setFiltroVisibilidad,
+                                opciones: OPCIONES_VISIBILIDAD
+                            },
+                            {
                                 id: "departamento",
                                 etiqueta: "Departamento",
                                 valor: filtroDepartamento,
@@ -643,6 +669,15 @@ function GestionAlbergues() {
                     />
                 )}
 
+
+                {mensajeCuenta !== "" && (
+                    <div
+                        className="shelter-admin-message shelter-admin-success"
+                        role="status"
+                    >
+                        <p>{mensajeCuenta}</p>
+                    </div>
+                )}
 
                 {filtrados.length === 0 ? (
 
@@ -707,9 +742,7 @@ function GestionAlbergues() {
                                                     </h2>
 
                                                     <p>
-                                                        {albergue.estadoVerificacion === "Verificado"
-                                                            ? "Refugio activo en la plataforma"
-                                                            : "Solicitud de registro"}
+                                                        {visibilidadPublica(albergue).motivo}
                                                     </p>
 
                                                 </div>
@@ -913,6 +946,27 @@ function GestionAlbergues() {
                                                 Datos del registro
                                             </h3>
 
+                                            {/* Los datos institucionales los corrige el propio
+                                                refugio: la administración no los edita, retira la
+                                                verificación con un motivo y el refugio vuelve a la
+                                                cola de revisión al corregirlos. Así cada cambio
+                                                queda a nombre de quien responde por él. */}
+                                            <div className="admin-ficha-enlaces">
+
+                                                <Link
+                                                    to={"/gestion-mascotas?albergue=" + albergue.id}
+                                                >
+                                                    Ver sus mascotas en supervisión
+                                                </Link>
+
+                                                {visibilidadPublica(albergue).visible && (
+                                                    <Link to={"/refugios?refugio=" + albergue.id}>
+                                                        Ver como lo ve el público
+                                                    </Link>
+                                                )}
+
+                                            </div>
+
                                             <div className="admin-ficha-datos">
 
                                                 <div>
@@ -1038,45 +1092,27 @@ function GestionAlbergues() {
                                                     </strong>
                                                 </div>
 
-                                                <div>
-                                                    <span>
-                                                        Estado de la cuenta
-                                                    </span>
-                                                    <strong
-                                                        className={
-                                                            estadoCuentaDe(albergue.userId) === "Activo"
-                                                                ? "admin-dueno-activo"
-                                                                : "admin-dueno-suspendido"
-                                                        }
-                                                    >
-                                                        {estadoCuentaDe(albergue.userId)}
-                                                    </strong>
-                                                </div>
-
-                                                {estadoCuentaDe(albergue.userId) === "Activo" ? (
-
-                                                    <button
-                                                        type="button"
-                                                        className="admin-dueno-suspender"
-                                                        onClick={() =>
-                                                            cambiarCuenta(albergue, true)
-                                                        }
-                                                    >
-                                                        Suspender cuenta
-                                                    </button>
-
-                                                ) : (
-
-                                                    <button
-                                                        type="button"
-                                                        className="admin-dueno-reactivar"
-                                                        onClick={() =>
-                                                            cambiarCuenta(albergue, false)
-                                                        }
-                                                    >
-                                                        Reactivar cuenta
-                                                    </button>
-                                                )}
+                                                <AccionCuenta
+                                                    idCampo={albergue.id}
+                                                    registro={albergue}
+                                                    estadoCuenta={estadoCuentaDe(albergue.userId)}
+                                                    motivoSuspension={duenos[albergue.userId].motivoSuspension}
+                                                    fechaSuspension={duenos[albergue.userId].fechaSuspension}
+                                                    sustantivo="refugio"
+                                                    efectoSuspension={
+                                                        "La persona responsable no podrá iniciar " +
+                                                        "sesión y, si está conectada, su sesión se " +
+                                                        "cerrará. El refugio saldrá del listado " +
+                                                        "público, sus mascotas saldrán del catálogo " +
+                                                        "y sus enlaces directos dejarán de abrirse."
+                                                    }
+                                                    alSuspender={(motivo) =>
+                                                        cambiarCuenta(albergue, true, motivo)
+                                                    }
+                                                    alReactivar={() =>
+                                                        cambiarCuenta(albergue, false)
+                                                    }
+                                                />
 
                                             </div>
 
@@ -1146,9 +1182,9 @@ function GestionAlbergues() {
                                                 {albergue.estadoVerificacion === "Verificado" && (
 
                                                     <p className="shelter-admin-verificado">
-                                                        Este refugio está verificado: aparece
-                                                        en el listado público y puede publicar
-                                                        mascotas.
+                                                        {albergue.activo === false
+                                                            ? "Este refugio está verificado, pero no se ve en público ni puede publicar mientras la cuenta responsable esté suspendida."
+                                                            : "Este refugio está verificado: aparece en el listado público y puede publicar mascotas."}
                                                     </p>
                                                 )}
 

@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getAuth, connectAuthEmulator } from "firebase/auth";
+import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 // Los valores por defecto permiten que el proyecto funcione al clonarlo,
@@ -32,3 +32,17 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
+
+// Pruebas locales: con VITE_USAR_EMULADORES=true la aplicación se conecta
+// a los emuladores de Firebase (npm run emuladores) en lugar del proyecto
+// real. Así se prueban las reglas y los flujos con datos ficticios sin
+// tocar la base de producción. En el build normal la variable no existe y
+// este bloque no hace nada.
+if (import.meta.env.VITE_USAR_EMULADORES === "true") {
+
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", {
+    disableWarnings: true
+  });
+
+  connectFirestoreEmulator(db, "127.0.0.1", 8085);
+}

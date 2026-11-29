@@ -6,11 +6,14 @@ import {
     resolverDenuncia
 } from "../../services/denunciaService";
 
+import { obtenerPerfil } from "../../services/userService";
+
 import {
-    obtenerPerfil,
-    suspenderCuenta,
-    reactivarCuenta
-} from "../../services/userService";
+    suspenderResponsable,
+    reactivarResponsable
+} from "../../services/moderacionService";
+
+import AccionCuenta from "../../components/AccionCuenta";
 
 import "../../styles/notificaciones.css";
 
@@ -158,48 +161,36 @@ function Moderacion() {
     }
 
 
-    async function cambiarEstadoCuenta(denuncia, suspender) {
+    // Misma medida que en Gestión de refugios y de establecimientos: se
+    // suspende la cuenta y se oculta todo lo que tiene publicado. Antes,
+    // desde aquí solo cambiaba estadoCuenta y el refugio denunciado seguía
+    // visible. Los errores vuelven a AccionCuenta, que los muestra.
+    async function cambiarEstadoCuenta(denuncia, suspender, motivo) {
 
         setError("");
         setMensaje("");
 
         if (!denuncia.contenidoUserId) {
-
-            setError(
+            throw new Error(
                 "Esta denuncia no tiene registrado el autor del contenido."
             );
-
-            return;
         }
 
-        try {
-
-            if (suspender) {
-
-                await suspenderCuenta(denuncia.contenidoUserId);
-
-                setMensaje(
-                    "Cuenta suspendida. El usuario ya no puede iniciar sesión."
-                );
-
-            } else {
-
-                await reactivarCuenta(denuncia.contenidoUserId);
-
-                setMensaje("Cuenta reactivada.");
-            }
-
-            await cargar();
-
-        } catch (error) {
-
-            console.error(
-                "Error al cambiar el estado de la cuenta:",
-                error
-            );
-
-            setError("No se pudo cambiar el estado de la cuenta.");
+        if (suspender) {
+            await suspenderResponsable(denuncia.contenidoUserId, motivo);
+        } else {
+            await reactivarResponsable(denuncia.contenidoUserId);
         }
+
+        await cargar();
+
+        setMensaje(
+            suspender
+                ? "Cuenta suspendida. Su sesión se cerró y lo que tenía " +
+                  "publicado dejó de verse en público. Recuerda registrar " +
+                  "la resolución de la denuncia."
+                : "Cuenta reactivada."
+        );
     }
 
 
@@ -395,46 +386,34 @@ function Moderacion() {
                                     </strong>
                                 </div>
 
-                                <div>
-                                    <span>Estado de la cuenta</span>
-                                    <strong
-                                        className={
-                                            autores[denuncia.contenidoUserId]
-                                                .estadoCuenta === "Activo"
-                                                ? "moderacion-activo"
-                                                : "moderacion-suspendido"
-                                        }
-                                    >
-                                        {autores[denuncia.contenidoUserId]
-                                            .estadoCuenta}
-                                    </strong>
-                                </div>
-
-                                {autores[denuncia.contenidoUserId]
-                                    .estadoCuenta === "Activo" ? (
-
-                                    <button
-                                        type="button"
-                                        className="moderacion-suspender"
-                                        onClick={() =>
-                                            cambiarEstadoCuenta(denuncia, true)
-                                        }
-                                    >
-                                        Suspender cuenta
-                                    </button>
-
-                                ) : (
-
-                                    <button
-                                        type="button"
-                                        className="moderacion-reactivar"
-                                        onClick={() =>
-                                            cambiarEstadoCuenta(denuncia, false)
-                                        }
-                                    >
-                                        Reactivar cuenta
-                                    </button>
-                                )}
+                                <AccionCuenta
+                                    idCampo={denuncia.id}
+                                    estadoCuenta={
+                                        autores[denuncia.contenidoUserId]
+                                            .estadoCuenta || "Activo"
+                                    }
+                                    motivoSuspension={
+                                        autores[denuncia.contenidoUserId]
+                                            .motivoSuspension
+                                    }
+                                    fechaSuspension={
+                                        autores[denuncia.contenidoUserId]
+                                            .fechaSuspension
+                                    }
+                                    sustantivo="registro"
+                                    efectoSuspension={
+                                        "La persona no podrá iniciar sesión y, si " +
+                                        "está conectada, su sesión se cerrará. Su " +
+                                        "refugio, establecimiento o alertas dejarán " +
+                                        "de verse en público."
+                                    }
+                                    alSuspender={(motivo) =>
+                                        cambiarEstadoCuenta(denuncia, true, motivo)
+                                    }
+                                    alReactivar={() =>
+                                        cambiarEstadoCuenta(denuncia, false)
+                                    }
+                                />
 
                             </div>
                         )}

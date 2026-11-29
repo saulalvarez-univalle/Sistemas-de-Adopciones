@@ -30,3 +30,11 @@ dist-ssr
 # Firebase
 .firebase
 firebase-debug.log
+
+# Nota técnica de trabajo local; no forma parte del entregable.
+CLAUDE.md
+
+# Archivos locales de herramientas y de las pruebas con emuladores.
+.claude/
+firestore-debug.log
+ui-debug.log

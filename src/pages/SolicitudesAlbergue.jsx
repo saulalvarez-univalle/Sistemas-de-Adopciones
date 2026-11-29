@@ -8,7 +8,8 @@ import { obtenerAlberguePorUsuario } from "../services/albergueService";
 import {
     obtenerSolicitudesPorAlbergue,
     evaluarSolicitud,
-    concretarAdopcion
+    concretarAdopcion,
+    desistirAdopcion
 } from "../services/solicitudService";
 
 import { obtenerMascota } from "../services/mascotaService";
@@ -35,6 +36,10 @@ function SolicitudesAlbergue() {
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
     const [mensaje, setMensaje] = useState("");
+
+    // Id de la solicitud que se está guardando. Desactiva sus botones para
+    // que un doble clic no envíe la misma decisión dos veces.
+    const [procesando, setProcesando] = useState("");
 
 
     const cargarSolicitudes = useCallback(async () => {
@@ -137,6 +142,8 @@ function SolicitudesAlbergue() {
 
         const nota = observaciones[solicitud.id] || "";
 
+        setProcesando(solicitud.id);
+
         try {
 
             await evaluarSolicitud(
@@ -164,6 +171,10 @@ function SolicitudesAlbergue() {
                 error.message ||
                 "No se pudo registrar la evaluación."
             );
+
+        } finally {
+
+            setProcesando("");
         }
     }
 
@@ -172,6 +183,23 @@ function SolicitudesAlbergue() {
 
         setError("");
         setMensaje("");
+
+        // Concretar no tiene vuelta atrás: la mascota pasa a Adoptada y las
+        // demás solicitudes sobre ella se cierran.
+        const aceptado = window.confirm(
+            "¿Confirmas que " +
+            (solicitud.mascota ? solicitud.mascota.nombre : "la mascota") +
+            " ya fue entregada a " +
+            (solicitud.datosSolicitante?.nombreCompleto || "la persona adoptante") +
+            "? La mascota saldrá del catálogo y las demás solicitudes " +
+            "pendientes sobre ella se cerrarán."
+        );
+
+        if (!aceptado) {
+            return;
+        }
+
+        setProcesando(solicitud.id);
 
         try {
 
@@ -196,6 +224,54 @@ function SolicitudesAlbergue() {
                 error.message ||
                 "No se pudo registrar la adopción."
             );
+
+        } finally {
+
+            setProcesando("");
+        }
+    }
+
+
+    // La adopción aprobada no llegó a concretarse. La mascota vuelve a
+    // Disponible para que las demás solicitudes puedan evaluarse.
+    async function desistir(solicitud) {
+
+        setError("");
+        setMensaje("");
+
+        const motivo = (observaciones[solicitud.id] || "").trim();
+
+        if (motivo === "") {
+            setError(
+                "Escribe el motivo en el recuadro de la solicitud antes de " +
+                "cerrarla: se le enviará a la persona."
+            );
+            return;
+        }
+
+        setProcesando(solicitud.id);
+
+        try {
+
+            await desistirAdopcion(solicitud.id, motivo);
+
+            setMensaje(
+                "La solicitud se cerró. " +
+                (solicitud.mascota ? solicitud.mascota.nombre : "La mascota") +
+                " volvió a estar Disponible."
+            );
+
+            await cargarSolicitudes();
+
+        } catch (error) {
+
+            console.error("Error al cerrar la solicitud:", error);
+
+            setError(error.message || "No se pudo cerrar la solicitud.");
+
+        } finally {
+
+            setProcesando("");
         }
     }
 
@@ -583,16 +659,28 @@ function SolicitudesAlbergue() {
                                         <button
                                             type="button"
                                             className="solicitud-aprobar"
+                                            disabled={
+                                                procesando === solicitud.id ||
+                                                solicitud.mascota?.estadoAdopcion !== "Disponible"
+                                            }
+                                            title={
+                                                solicitud.mascota?.estadoAdopcion !== "Disponible"
+                                                    ? "Ya hay otra solicitud aprobada para esta mascota"
+                                                    : ""
+                                            }
                                             onClick={() =>
                                                 evaluar(solicitud, "Aprobada")
                                             }
                                         >
-                                            Aprobar solicitud
+                                            {procesando === solicitud.id
+                                                ? "Guardando…"
+                                                : "Aprobar solicitud"}
                                         </button>
 
                                         <button
                                             type="button"
                                             className="solicitud-rechazar"
+                                            disabled={procesando === solicitud.id}
                                             onClick={() =>
                                                 evaluar(solicitud, "Rechazada")
                                             }
@@ -601,6 +689,14 @@ function SolicitudesAlbergue() {
                                         </button>
 
                                     </div>
+
+                                    {solicitud.mascota?.estadoAdopcion === "En proceso" && (
+                                        <p className="solicitud-ayuda">
+                                            Ya aprobaste a otra persona para esta mascota.
+                                            Esta solicitud queda en espera: si esa adopción
+                                            no se concreta, podrás aprobarla.
+                                        </p>
+                                    )}
 
                                 </div>
 
@@ -677,16 +773,51 @@ function SolicitudesAlbergue() {
                                             {" "}· {solicitud.datosSolicitante?.telefono}
                                         </p>
 
+                                        <label
+                                            className="solicitud-ayuda"
+                                            htmlFor={"motivo-desistir-" + solicitud.id}
+                                        >
+                                            Si la adopción no se realiza, escribe el motivo:
+                                        </label>
+
+                                        <textarea
+                                            id={"motivo-desistir-" + solicitud.id}
+                                            className="solicitud-textarea"
+                                            value={observaciones[solicitud.id] || ""}
+                                            onChange={(evento) =>
+                                                cambiarObservacion(
+                                                    solicitud.id,
+                                                    evento.target.value
+                                                )
+                                            }
+                                            maxLength="400"
+                                            rows="2"
+                                        />
+
                                         <div className="solicitud-card-actions">
 
                                             <button
                                                 type="button"
                                                 className="solicitud-concretar"
+                                                disabled={procesando === solicitud.id}
                                                 onClick={() =>
                                                     concretar(solicitud)
                                                 }
                                             >
-                                                Registrar adopción concretada
+                                                {procesando === solicitud.id
+                                                    ? "Guardando…"
+                                                    : "Registrar adopción concretada"}
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                className="solicitud-rechazar"
+                                                disabled={procesando === solicitud.id}
+                                                onClick={() =>
+                                                    desistir(solicitud)
+                                                }
+                                            >
+                                                La adopción no se concretó
                                             </button>
 
                                         </div>

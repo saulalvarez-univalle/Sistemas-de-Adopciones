@@ -14,10 +14,6 @@ import { db } from "./firebase";
 
 import { crearNotificacion } from "./notificacionService";
 
-import {
-    suspenderCuenta,
-    reactivarCuenta
-} from "./userService";
 
 // RNF-10: los establecimientos se modelan en una sola colección con un
 // campo categoria. Incorporar una categoría nueva es agregar un valor a
@@ -363,49 +359,4 @@ export function filtrarServicios(servicios, filtros) {
     }
 
     return resultado;
-}
-
-
-// Igual que en los refugios: suspender la cuenta y sacar el
-// establecimiento del directorio son la misma medida, así que se aplican
-// juntas. Nada se borra; "activo" vuelve a true al reactivar (RNF-08).
-export async function suspenderServicio(servicioId, userId) {
-
-    await suspenderCuenta(userId);
-
-    await updateDoc(
-        doc(db, "servicios", servicioId),
-        { activo: false }
-    );
-
-    await crearNotificacion({
-        userId: userId,
-        titulo: "Tu cuenta fue suspendida",
-        mensaje:
-            "Un administrador suspendió tu cuenta. Tu establecimiento " +
-            "dejó de aparecer en el directorio y en el mapa. Comunícate " +
-            "con la administración de Red Huella para resolverlo.",
-        tipo: "Moderacion"
-    });
-}
-
-
-export async function reactivarServicio(servicioId, userId) {
-
-    await reactivarCuenta(userId);
-
-    await updateDoc(
-        doc(db, "servicios", servicioId),
-        { activo: true }
-    );
-
-    await crearNotificacion({
-        userId: userId,
-        titulo: "Tu cuenta fue reactivada",
-        mensaje:
-            "Ya puedes iniciar sesión otra vez. Si tu establecimiento " +
-            "está verificado, volvió a aparecer en el directorio y en " +
-            "el mapa.",
-        tipo: "Moderacion"
-    });
 }

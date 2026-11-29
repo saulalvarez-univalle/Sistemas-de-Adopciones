@@ -16,6 +16,17 @@ if (
 ) {
     rutaRefugios = "/gestion-albergues";
 }
+
+// Quien ya inició sesión no necesita "Crear mi cuenta": se le ofrece su
+// panel, el de administración o el de su rol.
+const esAdministracion =
+    perfil?.rol === "Admin" || perfil?.rol === "Superusuario";
+
+const rutaCuenta = usuarioFirebase
+    ? (esAdministracion ? "/admin" : "/panel")
+    : "/registro";
+
+const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
     return (
         <main className="home">
 
@@ -53,10 +64,10 @@ if (
             </a>
 
             <Link
-                to="/registro"
+                to={rutaCuenta}
                 className="home-button-secondary"
             >
-                Crear mi cuenta
+                {textoCuenta}
             </Link>
 
         </div>
@@ -380,8 +391,8 @@ if (
                                 cambiar dos vidas.
                             </p>
 
-                            <Link to="/registro">
-                                Crear mi cuenta →
+                            <Link to={rutaCuenta}>
+                                {textoCuenta} →
                             </Link>
 
                         </div>
@@ -771,10 +782,10 @@ if (
                 </div>
 
                 <Link
-                    to="/registro"
+                    to={rutaCuenta}
                     className="home-cta-button"
                 >
-                    Crear mi cuenta
+                    {textoCuenta}
                 </Link>
 
             </section>

@@ -13,9 +13,9 @@ const ACCESOS_POR_ROL = {
         { ruta: "/admin", texto: "Panel administrativo" },
         { ruta: "/gestion-albergues", texto: "Gestionar refugios" },
         { ruta: "/gestion-servicios", texto: "Gestionar establecimientos" },
-        { ruta: "/gestion-mascotas", texto: "Gestionar mascotas" },
+        { ruta: "/gestion-mascotas", texto: "Supervisar mascotas" },
         { ruta: "/gestion-especies", texto: "Especies" },
-        { ruta: "/admin/solicitudes", texto: "Solicitudes de adopción" },
+        { ruta: "/admin/solicitudes", texto: "Supervisar solicitudes" },
         { ruta: "/moderacion", texto: "Moderación" },
         { ruta: "/reportes", texto: "Reportes" }
     ],
@@ -23,9 +23,9 @@ const ACCESOS_POR_ROL = {
         { ruta: "/admin", texto: "Panel administrativo" },
         { ruta: "/gestion-albergues", texto: "Gestionar refugios" },
         { ruta: "/gestion-servicios", texto: "Gestionar establecimientos" },
-        { ruta: "/gestion-mascotas", texto: "Gestionar mascotas" },
+        { ruta: "/gestion-mascotas", texto: "Supervisar mascotas" },
         { ruta: "/gestion-especies", texto: "Especies" },
-        { ruta: "/admin/solicitudes", texto: "Solicitudes de adopción" },
+        { ruta: "/admin/solicitudes", texto: "Supervisar solicitudes" },
         { ruta: "/moderacion", texto: "Moderación" },
         { ruta: "/reportes", texto: "Reportes" },
         { ruta: "/cargar-datos", texto: "Catálogos base" }
