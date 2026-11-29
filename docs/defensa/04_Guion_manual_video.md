@@ -11,6 +11,13 @@
   (`https://sistema-de-adopciones-e8cf4.web.app`), con cuentas de demo y
   datos ficticios. No deben verse correos, teléfonos ni nombres reales.
   Las notificaciones personales del celular, desactivadas.
+- **Datos que se escriben:** los del documento 08, "Datos para llenar cada
+  formulario". Las fotos para subir están en `pruebas/fotos-demo/en-vivo/`.
+- **Diferencia con la defensa:** la defensa muestra cada función una vez y
+  en poco tiempo. El video recorre además lo que en la defensa solo se
+  menciona: recuperar contraseña, perfil, cancelar una solicitud, alerta de
+  mascota encontrada, registro completo de un refugio, rechazos y
+  desestimación de denuncias.
 
 ---
 
@@ -49,6 +56,9 @@
 2. **Adoptar:**
    - aplicar cada filtro (departamento, municipio, especie, edad, tamaño y
      sexo) y luego "Limpiar filtros";
+   - recorrer las siete especies: Perro, Gato, Conejo, Cobayo (Peluche,
+     Galleta), Hámster (Maní, Bolita), Ave doméstica (Pico, Lima) y
+     Reptiles (Jade, Draco);
    - mostrar el contador "coinciden con tu búsqueda".
 3. **Ficha de una mascota:** galería de fotos, datos, refugio, estado
    (Disponible o En proceso) y botón "Reportar contenido".
@@ -59,41 +69,51 @@
 6. **Perdidas:** muro de alertas y filtros.
 7. **Acción protegida:** tocar "Solicitar adopción" o "♡" sin cuenta.
    Debe verse el mensaje que pide iniciar sesión.
+8. **Página no encontrada:** escribir una dirección que no existe (por
+   ejemplo `/mascotas-perdidas`) y mostrar la página con el enlace de
+   regreso.
 
 ---
 
 ## Capítulo 2 · Cuenta (Yubidsa, 2 min)
 
-1. **Crear una cuenta de Adoptante:**
+1. **Crear una cuenta de Adoptante** (datos 1.a del documento 08, con el
+   sufijo `video`):
    - completar el formulario y mostrar las validaciones (correo inválido,
-     contraseña corta);
+     celular de 4 dígitos, contraseña corta);
    - el registro no pide ubicación: departamento y municipio se completan
      después en "Mi perfil" (mostrarlo en el punto 6 del capítulo 3).
 2. **Iniciar sesión:** mostrar el error de una contraseña incorrecta y
    luego el ingreso correcto.
-3. **Recuperar la contraseña:** mostrar la pantalla y el mensaje. No hace
-   falta abrir el correo.
+3. **Recuperar la contraseña:** con `ana@redhuella.test`, mostrar la
+   pantalla y el mensaje. El correo no llega porque el dominio `.test` no
+   recibe mensajes.
 4. **Menú de usuario:** accesos del rol, notificaciones y cerrar sesión.
 
 ---
 
 ## Capítulo 3 · Adoptante en la web (Yubidsa, 3 min)
 
-1. **Favoritos:** guardar dos mascotas, verlas en "Favoritos" y quitar una.
+1. **Favoritos:** guardar a Pico y a Nieve, verlas en "Favoritos" y quitar
+   una.
 2. **Solicitar adopción:**
    - completar la ficha de evaluación y mostrar el error si falta el
      compromiso de tenencia responsable;
    - enviar.
 3. **Mis solicitudes:**
    - estados posibles y respuesta del refugio;
-   - "Cancelar solicitud" mientras está Pendiente;
+   - "Cancelar solicitud" mientras está Pendiente (Ana solicita a Nieve y
+     la cancela);
    - intentar solicitar otra vez la misma mascota, con el aviso y el
      enlace a Mis solicitudes.
 4. **Notificaciones:** marcar como leída y "marcar todas".
 5. **Mis adopciones:** historial de las adopciones concretadas (grabar
    esto después del capítulo 5).
-6. **Perfil:** editar los datos de contacto y la foto.
-7. **Publicar una alerta de mascota perdida** y marcarla como resuelta.
+6. **Perfil:** editar el teléfono, el departamento y el municipio (datos
+   del punto 11) y la foto.
+7. **Alertas:** publicar la de Rayo (perdida) y marcarla como resuelta;
+   publicar la del gato naranja (encontrada). Datos 8.a y 8.b.
+8. **Reportar contenido** sobre un refugio (datos del punto 9).
 
 ---
 
@@ -105,9 +125,11 @@
    - abrirla a pantalla completa;
    - explicar que es el mismo sistema web, con todos sus roles.
 2. **App Android para adoptantes:**
-   - registro e inicio de sesión (solo para cuentas de adoptante);
-   - catálogo y refugios (la ficha de refugio con llamada, WhatsApp y mapa
-     solo está en la rama de Yubidsa; grabarla después de integrarla);
+   - registro e inicio de sesión (solo para cuentas de adoptante; mostrar
+     el mensaje que aparece si entra una cuenta de refugio);
+   - catálogo con búsqueda por nombre o especie, y lista de refugios (la
+     ficha de refugio con llamada, WhatsApp y mapa solo está en la rama de
+     Yubidsa; grabarla después de integrarla);
    - enviar una solicitud;
    - ver cómo cambia el estado en tiempo real cuando el refugio responde
      (coordinar con Saúl, que responde desde la web);
@@ -119,13 +141,14 @@
 
 ## Capítulo 5 · Refugio (Saúl, 4 min)
 
-1. **Registro del refugio:**
+1. **Registro del refugio** con una cuenta nueva de tipo Refugio
+   (Refugio Huellitas de Sacaba, datos del punto 3):
    - completar los datos y marcar la ubicación en el mapa;
-   - subir el logo (Cloudinary) o pegar un enlace.
+   - la imagen es opcional: se sube a Cloudinary o se pega un enlace.
    - Mostrar el estado "Pendiente de verificación" y que todavía no
      aparece en público.
 2. Después de la verificación (capítulo 7), **"Mis mascotas"**:
-   - registrar una mascota con fotos;
+   - registrar una mascota con fotos (Tobi o Michi, punto 4);
    - editarla;
    - cambiar entre Disponible y No disponible;
    - mostrar que "En proceso" y "Adoptada" aparecen como "ver solicitud";
@@ -145,8 +168,9 @@
 
 ## Capítulo 6 · Establecimiento de servicios (Saúl, 1 min 30 s)
 
-1. Registrar el establecimiento: categoría, servicios ofrecidos, horarios,
-   teléfono de emergencias y ubicación.
+1. Registrar el establecimiento (Veterinaria Huellitas Sacaba, puntos
+   1.b y 2): categoría, servicios ofrecidos, horarios, teléfono de
+   emergencias y ubicación.
 2. Estado "Pendiente".
 3. Una vez verificado, mostrarlo en el directorio y en el mapa.
 
@@ -166,7 +190,8 @@
    - filtros por estado, visibilidad y departamento;
    - ficha completa con el responsable;
    - verificar;
-   - rechazar o retirar la verificación con motivo;
+   - rechazar o retirar la verificación con motivo (textos del punto
+     10);
    - "Ver sus mascotas en supervisión".
 3. **Desde la tarjeta pública:** "Gestionar" abre la misma ficha.
 4. **Suspender:**
@@ -178,12 +203,13 @@
 5. **Reactivar:** filtro "Cuenta suspendida", luego "Reactivar" y
    confirmar.
 6. **Gestión de establecimientos:** mismo flujo, en breve.
-7. **Moderación:** resolver una denuncia con fundamento y suspender a su
-   autor desde la misma tarjeta.
+7. **Moderación:** atender una denuncia con su resolución y suspender al
+   responsable; desestimar otra con su fundamento (punto 10).
 8. **Supervisión de solicitudes:** filtros por estado y por refugio.
    Aclarar que es solo lectura.
 9. **Supervisión de mascotas:** retirar y devolver una publicación.
-10. **Especies:** agregar una especie y activarla o desactivarla.
+10. **Especies:** agregar "Pez", ver que aparece al registrar una
+    mascota, y deshabilitarla.
 11. **Reportes:** rango de fechas y descarga en CSV.
 
 ---
@@ -192,8 +218,9 @@
 
 1. **Catálogos base:** carga inicial de departamentos, municipios y
    especies.
-2. **Roles:** se asignan desde la consola de Firebase. Un Admin no puede
-   cambiar roles.
+2. **Roles:** no hay pantalla para cambiarlos. El superusuario los cambia
+   en la consola de Firebase, y las reglas impiden que un Admin lo haga.
+   Mostrar la consola solo si no se ve ningún dato personal real.
 3. **Cierre:**
    - resumen del ciclo;
    - enlace al sistema y al repositorio;

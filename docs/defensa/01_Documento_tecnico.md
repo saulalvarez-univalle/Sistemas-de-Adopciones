@@ -97,6 +97,7 @@ no lo necesita.
 | `npm run sembrar` | Carga datos ficticios en los emuladores |
 | `npm run probar:reglas` | 58 pruebas de las reglas de seguridad |
 | `npm run dev:emuladores` | La web conectada a los emuladores |
+| `npm run publicar:demo` | Publica en el sistema real las mascotas ficticias de `pruebas/mascotas-demo.json` (pide la contraseña de demostración; `-- --probar` solo comprueba) |
 
 **Pruebas locales sin datos reales**, en tres terminales:
 
@@ -243,21 +244,25 @@ desplegarse junto con el cliente, porque el cliente nuevo depende de ellas
 
 **Estado de las versiones (29-11-2026):**
 
-- **GitHub `main`:** `f39f30b`. Incluye las reglas y la suspensión de la
-  primera revisión, las transacciones de solicitudes y la carga de datos
-  de demostración.
-- **Hosting:** publica una versión con la pantalla de pendientes de
-  verificar y el aviso de demostración (archivo `index-xqYuJpeY.js`).
-- **Rama `coherencia-visual`:** armonización visual, enlace "volver" en
-  todas las pantallas internas, panel administrativo reorganizado, sin
-  aviso de demostración y corrección del filtro de Refugios. **Pendiente
-  de Pull Request y de despliegue.**
+- **GitHub `main`:** `b5e36c8`, que integra por Pull Request la rama
+  `coherencia-visual` (armonización visual, enlace "volver", panel
+  administrativo reorganizado, fotos por especie y corrección del filtro
+  de Refugios) sobre la primera revisión (reglas, suspensión y
+  transacciones de solicitudes).
+- **Hosting:** publica esa versión (archivo `index-D7sqWTBH.js`, comprobado
+  el 29-11-2026).
+- **Rama `guiones-completos`:** guion de defensa por rol, datos para los
+  formularios y script para publicar mascotas de todas las especies.
+  Pendiente de Pull Request.
 
 ### Datos de demostración en producción
 
 El proyecto publicado tiene un conjunto **ficticio**: 32 cuentas, 12
 refugios, 30 mascotas, 12 establecimientos, 8 solicitudes, 6 alertas y 1
-denuncia, en los nueve departamentos. Los teléfonos son aleatorios y no
+denuncia, en los nueve departamentos. Las 30 mascotas son perros, gatos y
+conejos. `npm run publicar:demo` agrega 10 más de las especies que
+faltaban (aves, cobayos, hámsters y reptiles), con fotos de Wikimedia
+Commons (créditos en `pruebas/fotos-demo/CREDITOS.md`). Los teléfonos son aleatorios y no
 deben contactarse; los correos usan el dominio reservado `.test`. Las
 contraseñas están en un archivo privado, fuera del repositorio. Las
 fotografías provienen de Pexels y Unsplash (detalle en
