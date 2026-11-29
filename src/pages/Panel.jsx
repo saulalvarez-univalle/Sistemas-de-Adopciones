@@ -48,7 +48,7 @@ function Panel() {
         }
 
         if (perfil.rol === "Albergue/Refugio") {
-            return "Albergue / Refugio";
+            return "Refugio";
         }
 
         return perfil.rol;
@@ -348,7 +348,7 @@ function Panel() {
                                 </span>
 
                                 <h2>
-                                    Administración del albergue
+                                    Administración del refugio
                                 </h2>
                             </div>
 
@@ -365,7 +365,7 @@ function Panel() {
                                 <div className="panel-card-content">
 
                                     <h3>
-                                        Mi albergue
+                                        Mi refugio
                                     </h3>
 
                                     <p>
@@ -380,7 +380,7 @@ function Panel() {
                                     className="panel-card-link"
                                     onClick={() => navigate("/albergue")}
                                 >
-                                    Gestionar albergue
+                                    Gestionar refugio
                                     <span>→</span>
                                 </button>
 
@@ -401,7 +401,7 @@ function Panel() {
                                     <p>
                                         Consulta el estado de revisión de
                                         la información registrada para tu
-                                        albergue.
+                                        refugio.
                                     </p>
 
                                 </div>

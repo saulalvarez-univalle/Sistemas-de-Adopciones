@@ -4,9 +4,9 @@
 
 Se contrastaron el código de main, los entregables previos, el chat de trabajo y el sitio publicado. La carga anterior se respaldó antes de sustituirla. Se retiraron 59 documentos operativos y 18 cuentas de acceso anteriores. Se conservaron los catálogos territoriales y de especies. La especie duplicada Hamster quedó inactiva, conservando Hámster y sus referencias.
 
-El nuevo conjunto contiene 32 cuentas, 12 refugios, 30 mascotas, 12 establecimientos, 8 solicitudes, 6 favoritos, 8 avisos, 6 alertas y 1 denuncia ficticia. Cubre 12 municipios de los nueve departamentos. Hay 48 fotografías distintas alojadas en Cloudinary, seleccionadas de Pexels y revisadas visualmente. Las 30 mascotas usan fotos individuales sin repetir una misma foto entre mascotas.
+El nuevo conjunto contiene 32 cuentas, 12 refugios, 30 mascotas, 12 establecimientos, 8 solicitudes, 6 favoritos, 8 avisos, 6 alertas y 1 denuncia ficticia. Cubre 12 municipios de los nueve departamentos. Hay 67 fotografías distintas alojadas en Cloudinary, seleccionadas de Pexels y Unsplash y revisadas visualmente. Las 30 mascotas tienen al menos dos fotografías distintas; se utilizan ejemplares parecidos cuando no se pudo confirmar el mismo animal. Algunas imágenes se comparten entre fichas ilustrativas.
 
-No son entidades reales. Los teléfonos son de demostración; los puntos representan ubicaciones municipales aproximadas. Los correos reservados redhuella.test no reciben mensajes. Los accesos y el respaldo están separados de los materiales entregables y del repositorio.
+No son entidades reales. Los teléfonos son aleatorios de ocho dígitos con prefijos 74, 75 o 76, sin titularidad verificada; no deben contactarse. Los puntos representan referencias públicas urbanas para la demostración. Los correos reservados redhuella.test no reciben mensajes. Los accesos y el respaldo están separados de los materiales entregables y del repositorio.
 
 ## Hallazgos adicionales y preparación de código
 

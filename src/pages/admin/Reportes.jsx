@@ -286,7 +286,7 @@ function Reportes() {
             convertirACsv(
                 [
                     "Departamento",
-                    "Albergues verificados",
+                    "Refugios verificados",
                     "Mascotas publicadas"
                 ],
                 filas
