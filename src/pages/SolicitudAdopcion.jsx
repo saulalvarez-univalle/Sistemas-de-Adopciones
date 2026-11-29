@@ -65,8 +65,17 @@ function SolicitudAdopcion() {
                     return;
                 }
 
-                setMascota(datos);
+                // Solo un adoptante solicita (las reglas lo exigen también).
+                if (perfil && perfil.rol !== "Adoptante") {
+                    setError(
+                        "Solo las cuentas de adoptante pueden enviar " +
+                        "solicitudes de adopción."
+                    );
+                    return;
+                }
 
+                // Se comprueba antes de mostrar el formulario: así nadie
+                // completa todas las preguntas para recibir el aviso al final.
                 if (usuarioFirebase) {
 
                     const yaExiste = await existeSolicitudActiva(
@@ -75,12 +84,15 @@ function SolicitudAdopcion() {
                     );
 
                     if (yaExiste) {
-
                         setError(
-                            "Ya tienes una solicitud activa para esta mascota."
+                            "Ya tienes una solicitud activa para esta " +
+                            "mascota. Puedes seguirla en Mis solicitudes."
                         );
+                        return;
                     }
                 }
+
+                setMascota(datos);
 
             } catch (error) {
 
@@ -99,7 +111,7 @@ function SolicitudAdopcion() {
 
         cargarMascota();
 
-    }, [mascotaId, usuarioFirebase]);
+    }, [mascotaId, usuarioFirebase, perfil]);
 
 
     function validarFormulario() {
@@ -246,6 +258,15 @@ function SolicitudAdopcion() {
                         >
                             Volver al catálogo
                         </Link>
+
+                        {error.includes("Mis solicitudes") && (
+                            <Link
+                                to="/mis-solicitudes"
+                                className="solicitud-volver"
+                            >
+                                Ir a Mis solicitudes
+                            </Link>
+                        )}
 
                     </div>
 

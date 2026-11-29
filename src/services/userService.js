@@ -1,7 +1,8 @@
 import {
     doc,
     getDoc,
-    updateDoc
+    updateDoc,
+    onSnapshot
 } from "firebase/firestore";
 
 import { db } from "./firebase";
@@ -18,24 +19,25 @@ export async function obtenerPerfil(uid) {
     return documento.data();
 }
 
-// HU-25. La suspensión no borra la cuenta ni su historial: solo cambia
-// estadoCuenta, y Login.jsx rechaza el acceso a cualquier cuenta que no
-// esté "Activo". Así una medida de moderación es reversible y queda
-// rastro de lo que pasó.
-export async function suspenderCuenta(uid) {
-    const referenciaUsuario = doc(db, "users", uid);
+// Escucha el perfil en tiempo real. AuthContext lo usa para cerrar una
+// sesión que ya estaba abierta cuando la administración suspende la
+// cuenta: sin esto, la persona suspendida seguía navegando hasta que
+// cerrara el navegador. Devuelve la función que detiene la escucha.
+export function escucharPerfil(uid, alCambiar, alFallar) {
 
-    await updateDoc(referenciaUsuario, {
-        estadoCuenta: "Suspendido"
-    });
+    return onSnapshot(
+        doc(db, "users", uid),
+        (documento) => {
+            alCambiar(documento.exists() ? documento.data() : null);
+        },
+        alFallar
+    );
 }
 
-export async function reactivarCuenta(uid) {
-    const referenciaUsuario = doc(db, "users", uid);
+// Un documento sin el campo se considera activo, igual que en las reglas.
+export function cuentaEstaActiva(perfil) {
 
-    await updateDoc(referenciaUsuario, {
-        estadoCuenta: "Activo"
-    });
+    return (perfil?.estadoCuenta || "Activo") === "Activo";
 }
 
 export async function actualizarPerfil(

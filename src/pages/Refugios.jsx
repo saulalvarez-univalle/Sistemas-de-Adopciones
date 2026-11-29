@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { obtenerAlberguesVerificados } from "../services/albergueService";
 import { obtenerMascotasPublicas } from "../services/mascotaService";
@@ -12,7 +12,17 @@ import "../styles/notificaciones.css";
 
 function Refugios() {
 
-    const { perfil } = useAuth();
+        const { perfil } = useAuth();
+
+    const esAdmin =
+        perfil?.rol === "Admin" || perfil?.rol === "Superusuario";
+
+    // Enlace directo a un refugio: /refugios?refugio=ID. Si el refugio no
+    // está visible (sin verificar o suspendido), simplemente no aparece,
+    // igual que en el listado.
+    const [parametros, setParametros] = useSearchParams();
+
+    const refugioEnfocado = parametros.get("refugio") || "";
 
     const [albergues, setAlbergues] = useState([]);
 
@@ -32,7 +42,7 @@ function Refugios() {
 
     useEffect(() => {
 
-        if (perfil) {
+        if (perfil && !refugioEnfocado) {
 
             if (perfil.departamentoId) {
                 setDepartamentoSeleccionado(perfil.departamentoId);
@@ -43,7 +53,7 @@ function Refugios() {
             }
         }
 
-    }, [perfil]);
+    }, [perfil, refugioEnfocado]);
 
     useEffect(() => {
 
@@ -52,7 +62,8 @@ function Refugios() {
     }, [
         albergues,
         departamentoSeleccionado,
-        municipioSeleccionado
+        municipioSeleccionado,
+        refugioEnfocado
     ]);
 
     async function cargarAlbergues() {
@@ -107,6 +118,10 @@ function Refugios() {
 
         for (const albergue of albergues) {
 
+            if (refugioEnfocado && albergue.id !== refugioEnfocado) {
+                continue;
+            }
+
             if (
                 departamentoSeleccionado &&
                 albergue.departamentoId !== departamentoSeleccionado
@@ -140,7 +155,10 @@ function Refugios() {
     function limpiarFiltros() {
 
         setDepartamentoSeleccionado("");
+
         setMunicipioSeleccionado("");
+
+        setParametros({});
     }
 
     function obtenerTextoZona() {
@@ -164,7 +182,7 @@ function Refugios() {
                 <div className="refugios-hero-content">
 
                     <span className="refugios-eyebrow">
-                        RED HUella / REFUGIOS
+                        RED HUELLA / REFUGIOS
                     </span>
 
                     <h1>
@@ -567,10 +585,13 @@ function Refugios() {
                                                         </span>
 
                                                         <strong>
-                                                            {
-                                                                albergue.telefonoContacto ||
+                                                            {albergue.telefonoContacto ? (
+                                                                <a href={"tel:" + albergue.telefonoContacto}>
+                                                                    {albergue.telefonoContacto}
+                                                                </a>
+                                                            ) : (
                                                                 "No disponible"
-                                                            }
+                                                            )}
                                                         </strong>
 
                                                     </div>
@@ -696,6 +717,18 @@ function Refugios() {
                                                     <span className="refugio-status">
                                                         Verificado
                                                     </span>
+
+                                                    {/* Acción administrativa en el mismo lugar donde
+                                                        se encuentra el registro: abre su ficha
+                                                        completa sin volver a buscarlo. */}
+                                                    {esAdmin && (
+                                                        <Link
+                                                            to={"/gestion-albergues?id=" + albergue.id}
+                                                            className="refugio-gestionar"
+                                                        >
+                                                            Gestionar
+                                                        </Link>
+                                                    )}
 
                                                 </div>
 

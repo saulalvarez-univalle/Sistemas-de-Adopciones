@@ -169,6 +169,25 @@ export function calcularIndicadores(datos) {
         ),
 
         mascotasTotal: mascotasActivas.length,
+
+        // Lo que de verdad ve el público: publicación activa, estado
+        // Disponible o En proceso, y refugio verificado y no suspendido.
+        // "mascotasTotal" incluye también las adoptadas y las de refugios
+        // ocultos, así que no sirve para decir "en el catálogo".
+        mascotasEnCatalogo: mascotasActivas.filter((mascota) => {
+
+            const refugio = datos.albergues.find(
+                (albergue) => albergue.id === mascota.albergueId
+            );
+
+            return (
+                (mascota.estadoAdopcion === "Disponible" ||
+                    mascota.estadoAdopcion === "En proceso") &&
+                refugio &&
+                refugio.estadoVerificacion === "Verificado" &&
+                refugio.activo !== false
+            );
+        }).length,
         mascotasPorEstado: agruparPor(
             mascotasActivas,
             "estadoAdopcion"

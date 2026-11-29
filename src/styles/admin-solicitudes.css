@@ -181,3 +181,18 @@
     .admin-solicitud-card-top { flex-direction: column; }
     .admin-solicitud-actions { flex-direction: column; }
 }
+
+
+/* Supervisión: respuesta del refugio dentro de la tarjeta. */
+
+.admin-solicitud-respuesta {
+    margin: 10px 0;
+    padding: 10px 12px;
+
+    border-radius: 8px;
+
+    background: #f1f8f7;
+
+    font-size: 14px;
+    line-height: 1.5;
+}

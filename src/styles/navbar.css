@@ -375,3 +375,33 @@
     }
 
 }
+
+/* Aviso de sesión cerrada por suspensión. */
+
+.navbar-aviso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 10px 16px;
+
+    background: var(--color-danger-light);
+
+    font-size: 14px;
+
+    color: var(--color-text);
+}
+
+.navbar-aviso button {
+    border: none;
+
+    background: none;
+
+    font-size: 20px;
+    line-height: 1;
+
+    color: var(--color-text);
+
+    cursor: pointer;
+}

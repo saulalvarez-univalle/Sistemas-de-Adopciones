@@ -520,3 +520,14 @@
     }
 
 }
+
+
+/* El acceso de supervisión usa el mismo aspecto que el botón de favoritos. */
+
+a.detalle-favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+}
