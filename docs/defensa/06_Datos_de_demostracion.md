@@ -53,11 +53,24 @@ defensa (Tobi, Michi, Rayo y un gato encontrado) están en
 `pruebas/fotos-demo/en-vivo/`, y los valores de cada formulario en el
 documento 08.
 
+## Razas
+
+Las 30 mascotas del primer lote se publicaron con raza "Sin
+especificar". `pruebas/razas-demo.json` asigna a cada una una raza
+elegida mirando su primera foto; casi todas son mestizas, con el cruce
+que se nota en la imagen (por ejemplo, "Mestiza (cruce de pastor
+alemán)" o "Mestizo siamés"), porque es lo habitual en un refugio.
+Se aplican con `npm run razas:demo`, que entra con la cuenta de
+administración: según las reglas, el administrador puede editar
+cualquier mascota, incluidas las del refugio suspendido de Montero. Solo
+cambia la raza, y solo si está vacía o dice "Sin especificar".
+
 ## Estado de publicación
 
 - El primer lote (30 mascotas) está en el proyecto publicado.
-- El segundo lote (10 mascotas) se publica con `npm run publicar:demo`
-  antes de la defensa.
+- El segundo lote (10 mascotas) se publicó con `npm run publicar:demo`
+  el 29-11-2026.
+- Las razas del primer lote se completan con `npm run razas:demo`.
 - El código de `main` (Pull Request #6) está desplegado.
 
 ## Referencias consultadas
