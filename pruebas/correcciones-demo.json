@@ -1,0 +1,299 @@
+{
+    "descripcion": "Corrección de las 40 mascotas de demostración publicadas. Fotos: cada mascota conserva solo las fotos que muestran al mismo animal (revisadas una por una; muchas mascotas mezclaban fotos de animales distintos o compartían fotos con otras). Raza: el nombre de la raza solo si se ve claramente; si no, Mestizo o Mestiza, sin detallar cruces. Se aplica con npm run corregir:demo.",
+    "mascotas": {
+        "demo-mascota-bambú": {
+            "nombre": "Bambú",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922913/redhuella-demostracion-2026/xy82mirohhijeqkrksqg.jpg"
+            ]
+        },
+        "uxQqpEV6hJEUYNKKg9Sn": {
+            "nombre": "Bolita",
+            "raza": "Ruso enano",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968322/pnps73go6r9togog1zoa.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968323/a8eso0bmgws4msvyub4c.jpg"
+            ]
+        },
+        "demo-mascota-brisa": {
+            "nombre": "Brisa",
+            "raza": "Bóxer",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922882/redhuella-demostracion-2026/ucyyw2xmqle4lwdpjemz.jpg"
+            ]
+        },
+        "demo-mascota-canela": {
+            "nombre": "Canela",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922944/redhuella-demostracion-2026/c0lmcguzfqmdmn8gy44m.jpg"
+            ]
+        },
+        "demo-mascota-canelo": {
+            "nombre": "Canelo",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922888/redhuella-demostracion-2026/hwzxpfzbur3beuulsgb7.jpg"
+            ]
+        },
+        "demo-mascota-chispa": {
+            "nombre": "Chispa",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922906/redhuella-demostracion-2026/pamlmcorwbc07f6fjc5f.jpg"
+            ]
+        },
+        "demo-mascota-choco": {
+            "nombre": "Choco",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922912/redhuella-demostracion-2026/se6oncuna2janpxg64it.jpg"
+            ]
+        },
+        "demo-mascota-cleo": {
+            "nombre": "Cleo",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922951/redhuella-demostracion-2026/vkblmbzsssvik8fm6usk.jpg"
+            ]
+        },
+        "demo-mascota-coco": {
+            "nombre": "Coco",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922944/redhuella-demostracion-2026/djd186kxhkt4uhtjtc2g.jpg"
+            ]
+        },
+        "demo-mascota-copito": {
+            "nombre": "Copito",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922888/redhuella-demostracion-2026/bqwekwxkjo1i149i1utp.jpg"
+            ]
+        },
+        "OM1G44bkA2RJWvV1FTBH": {
+            "nombre": "Draco",
+            "raza": "Dragón barbudo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968353/txwmyelg4ticjef8syrg.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968354/gdbogkmcnne913ndpyt8.jpg"
+            ]
+        },
+        "demo-mascota-duna": {
+            "nombre": "Duna",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922907/redhuella-demostracion-2026/mjxvkljxz8lzabszsenv.jpg"
+            ]
+        },
+        "Ii2qdhNQ5zKG6FSnaaii": {
+            "nombre": "Galleta",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968284/axrw5nqpw47vpeo4p2fp.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968285/gs8be5jpjgwdqwdiwnri.jpg"
+            ]
+        },
+        "ppfHAJ2uCQHpHiVHgA7n": {
+            "nombre": "Jade",
+            "raza": "Tortuga de orejas rojas",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968338/yxipds5hileajh9lwx3f.jpg"
+            ]
+        },
+        "demo-mascota-kira": {
+            "nombre": "Kira",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922907/redhuella-demostracion-2026/xvku4i5p5mq4yxyuiysz.jpg"
+            ]
+        },
+        "demo-mascota-kiwi": {
+            "nombre": "Kiwi",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926562/redhuella-demostracion-2026/ckmjtjr0j1nodlxmuaz7.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926562/redhuella-demostracion-2026/a22odbbmn7dmiyhnzhv0.jpg"
+            ]
+        },
+        "M6BvpSQvPDSWv4FGh0xp": {
+            "nombre": "Lima",
+            "raza": "Canario",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968252/ncssjeqrqqqizmtiuxqt.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968253/czabxejnlqqnt1dyytsv.jpg"
+            ]
+        },
+        "demo-mascota-lino": {
+            "nombre": "Lino",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922938/redhuella-demostracion-2026/l21a9sz2ytidhkg6vke0.jpg"
+            ]
+        },
+        "demo-mascota-luna": {
+            "nombre": "Luna",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922888/redhuella-demostracion-2026/km17yjjnjujblqh8ltfa.jpg"
+            ]
+        },
+        "eST08bwgv7IAAvIH5Ezb": {
+            "nombre": "Maní",
+            "raza": "Sirio",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968300/luu5fctkbuncvrvaplf6.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968301/hvcndexr9s26f9mxjcux.jpg"
+            ]
+        },
+        "demo-mascota-miel": {
+            "nombre": "Miel",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922951/redhuella-demostracion-2026/wisamzaxfdbf4hyjbu1v.jpg"
+            ]
+        },
+        "demo-mascota-milo": {
+            "nombre": "Milo",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922900/redhuella-demostracion-2026/evf7bszkungg1ies2xui.jpg"
+            ]
+        },
+        "demo-mascota-mochi": {
+            "nombre": "Mochi",
+            "raza": "Golden retriever",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926555/redhuella-demostracion-2026/mfi0v0uw09jjxg5mkukr.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926562/redhuella-demostracion-2026/xkqlgwijw3wvvhfthf5i.jpg"
+            ]
+        },
+        "demo-mascota-mora": {
+            "nombre": "Mora",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922882/redhuella-demostracion-2026/at7t2ic1kdsa278va0oq.jpg"
+            ]
+        },
+        "demo-mascota-nala": {
+            "nombre": "Nala",
+            "raza": "Labrador retriever",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926555/redhuella-demostracion-2026/ah8curcavxedc2qjdfek.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926555/redhuella-demostracion-2026/vn2eqoipxzw4jwujpzzu.jpg"
+            ]
+        },
+        "Y3EaG182b8mztuC0NDBJ": {
+            "nombre": "Nieve",
+            "raza": "Belier",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968217/gq2coc8crir4ryn7hfzc.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968219/dleghdibnq8xay9pkosl.jpg"
+            ]
+        },
+        "demo-mascota-nube": {
+            "nombre": "Nube",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922912/redhuella-demostracion-2026/mtn7ibzlipvyy0zn39hv.jpg"
+            ]
+        },
+        "demo-mascota-oliva": {
+            "nombre": "Oliva",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922918/redhuella-demostracion-2026/hhfozcaeumzyvwsogxkz.jpg"
+            ]
+        },
+        "qS1QmqJo3uHvihLXZXgx": {
+            "nombre": "Peluche",
+            "raza": "Abisinio",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968267/qrueniowq9j6krzradhx.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968268/w48zdv7w9gqppvumduto.jpg"
+            ]
+        },
+        "demo-mascota-pepita": {
+            "nombre": "Pepita",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922906/redhuella-demostracion-2026/rhmfay7ftfr1flggmhoy.jpg"
+            ]
+        },
+        "SH0OTGh7ZIDzAJGcd8vd": {
+            "nombre": "Pico",
+            "raza": "Periquito australiano",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968237/thzxde14b4ekd0bn7dbw.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968238/ukrv7l0zxcbpd7dmbanq.jpg"
+            ]
+        },
+        "RYVk8gGuZ152lvkmYwuH": {
+            "nombre": "Pimienta",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968221/me4shivxtqposrcpgqni.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795968223/gihuqxonxhi5scnhzeca.jpg"
+            ]
+        },
+        "demo-mascota-pipa": {
+            "nombre": "Pipa",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922882/redhuella-demostracion-2026/z9ouu5m7ognmyqdwjmgj.jpg"
+            ],
+            "sexo": "Hembra"
+        },
+        "demo-mascota-rocco": {
+            "nombre": "Rocco",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922944/redhuella-demostracion-2026/u04vmkbe2q8o2ysyf4yb.jpg"
+            ]
+        },
+        "demo-mascota-simba": {
+            "nombre": "Simba",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922925/redhuella-demostracion-2026/z8spqej3nqjeoyqqkl6o.jpg"
+            ]
+        },
+        "demo-mascota-sol": {
+            "nombre": "Sol",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922944/redhuella-demostracion-2026/regpjtlzq7wfevbxayrz.jpg",
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795926575/redhuella-demostracion-2026/nwbsfnyehjfb0j3nrd7e.jpg"
+            ]
+        },
+        "demo-mascota-tango": {
+            "nombre": "Tango",
+            "raza": "Mestiza",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922951/redhuella-demostracion-2026/b3yg5q2mmwrs82r427dh.jpg"
+            ]
+        },
+        "demo-mascota-toto": {
+            "nombre": "Toto",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922925/redhuella-demostracion-2026/txjuwpkdpus8kmgy9i5v.jpg"
+            ]
+        },
+        "demo-mascota-trufa": {
+            "nombre": "Trufa",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922918/redhuella-demostracion-2026/vun8ou5zmm0dwyra4rlw.jpg"
+            ]
+        },
+        "demo-mascota-uma": {
+            "nombre": "Uma",
+            "raza": "Mestizo",
+            "fotosUrls": [
+                "https://res.cloudinary.com/advd7nre/image/upload/v1795922882/redhuella-demostracion-2026/yw8tiq22awna5svohezq.jpg"
+            ]
+        }
+    }
+}

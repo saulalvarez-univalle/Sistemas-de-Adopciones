@@ -9,7 +9,7 @@
                 {
                     "nombre": "Nieve",
                     "especie": "Conejo",
-                    "raza": "Belier (orejas caídas)",
+                    "raza": "Belier",
                     "edadAproximada": 1,
                     "tamano": "Pequeño",
                     "sexo": "Hembra",
@@ -19,7 +19,7 @@
                 {
                     "nombre": "Pimienta",
                     "especie": "Gato",
-                    "raza": "Mestiza atigrada",
+                    "raza": "Mestiza",
                     "edadAproximada": 4,
                     "tamano": "Mediano",
                     "sexo": "Hembra",
@@ -83,7 +83,7 @@
                 {
                     "nombre": "Galleta",
                     "especie": "Cobayo",
-                    "raza": "Pelo corto",
+                    "raza": "Mestiza",
                     "edadAproximada": 2,
                     "tamano": "Pequeño",
                     "sexo": "Hembra",
@@ -99,7 +99,7 @@
                 {
                     "nombre": "Maní",
                     "especie": "Hámster",
-                    "raza": "Sirio dorado",
+                    "raza": "Sirio",
                     "edadAproximada": 1,
                     "tamano": "Pequeño",
                     "sexo": "Macho",
@@ -136,7 +136,7 @@
                     "tamano": "Pequeño",
                     "sexo": "Hembra",
                     "descripcion": "Caso ficticio de demostración. Fue entregada por una familia que ya no podía mantener su acuario. Necesita un acuaterrario con filtro, zona seca y lámpara. Nunca debe liberarse en ríos o lagunas.",
-                    "fotos": ["jade-1.jpg", "jade-2.jpg"]
+                    "fotos": ["jade-1.jpg"]
                 }
             ]
         },

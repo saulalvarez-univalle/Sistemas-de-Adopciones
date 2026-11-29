@@ -49,11 +49,11 @@ impreso o abierto en el celular de quien no está exponiendo.
    (archivo privado de accesos). Agrega 10 mascotas: aves, cobayos,
    hámsters, reptiles, una coneja y una gata. Si un correo de refugio no
    coincide, se corrige en `pruebas/mascotas-demo.json`. Ya hecho el 29-11.
-   **Completar las razas** de las 30 mascotas originales (decían "Sin
-   especificar"): `npm run razas:demo -- --probar` y luego
-   `npm run razas:demo`. Pide la contraseña de `admin@redhuella.test`.
-   Sirve para mostrar en vivo que el buscador de "Mis mascotas" filtra
-   por raza (por ejemplo, "pastor" o "mestiz").
+   **Corregir fotos y razas** de las mascotas publicadas (varias tenían
+   fotos de animales distintos y raza "Sin especificar"):
+   `npm run corregir:demo -- --probar` y luego `npm run corregir:demo`.
+   Pide la contraseña de `admin@redhuella.test`. Después, el buscador de
+   "Mis mascotas" filtra por raza (por ejemplo, "mestiz" o "belier").
 3. **Estado de los datos antes de la defensa:**
    - Luna está Disponible en el Refugio Colitas del Valle (Tiquipaya);
    - Bruno tiene una solicitud pendiente por Luna;
@@ -180,7 +180,7 @@ Sin marca = versión estándar y completa.
 |---|---|---|---|---|
 | A1 ★ | "Así lo ve cualquier persona, sin cuenta. El inicio explica qué es Red Huella y lleva a sus cuatro secciones." | **Inicio:** bajar por la portada, las cuatro tarjetas (Adoptar, Refugios, Servicios, Mascotas perdidas), "Nosotros" y el pie de página | Cada tarjeta lleva a su página real | 0:40 |
 | A2 ★ | "El catálogo reúne las mascotas de todos los refugios verificados del país, de siete especies." | **Adoptar:** filtrar por Especie = Ave doméstica (aparecen Pico y Lima), luego Reptiles. "Limpiar filtros". Después Cochabamba, Tiquipaya y Perro | El contador "coinciden con tu búsqueda" cambia con cada filtro | 1:00 |
-| A3 ★ | "La ficha muestra todo lo que el adoptante necesita para decidir." | Abrir la **ficha de Luna**: galería, datos (edad, tamaño, sexo, raza), refugio y estado | Ficha con fotos y el refugio que la publica | 0:30 |
+| A3 ★ | "La ficha muestra todo lo que el adoptante necesita para decidir." | Abrir la **ficha de Luna**: foto, datos (edad, tamaño, sexo, raza), refugio y estado. Para mostrar la galería con dos fotos, la ficha de Nieve (mismo refugio) | Ficha con fotos y el refugio que la publica | 0:30 |
 | A4 ★ | "Para adoptar hay que tener cuenta. El sistema lo pide y después devuelve a la misma mascota." | Tocar "Solicitar adopción" | Pantalla de inicio de sesión con el mensaje para adoptantes | 0:15 |
 | A5 | "Los refugios que se ven aquí están verificados. Cada tarjeta tiene sus datos de contacto y sus mascotas." | **Refugios:** filtrar por Cochabamba. En Colitas del Valle: teléfono, horario, "Ver ubicación" y "Ver todas" | Mapa del refugio y sus mascotas | 0:40 |
 | A6 | "El directorio de servicios muestra en el mapa veterinarias, tiendas y peluquerías verificadas." | **Servicios:** filtrar por Veterinaria, tocar un marcador y "Cómo llegar →" | Se abre la ruta en el mapa | 0:40 |

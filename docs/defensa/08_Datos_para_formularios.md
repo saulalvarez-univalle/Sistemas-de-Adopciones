@@ -309,17 +309,17 @@ correo no llega porque el dominio `.test` no recibe mensajes.
 ## Mascotas nuevas del catálogo (para mostrar todas las especies)
 
 Se publican con `npm run publicar:demo` (ver "Preparación" en el guion de
-defensa). Cada una tiene dos fotos propias.
+defensa). Cada una tiene fotos propias (dos, salvo Jade, que tiene una).
 
 | Nombre | Especie | Raza | Refugio (ciudad) |
 |---|---|---|---|
 | Nieve | Conejo | Belier | Colitas del Valle (Tiquipaya) |
-| Pimienta | Gato | Mestiza atigrada | Colitas del Valle (Tiquipaya) |
+| Pimienta | Gato | Mestiza | Colitas del Valle (Tiquipaya) |
 | Pico | Ave doméstica | Periquito australiano | Huellas del Illimani (La Paz) |
 | Lima | Ave doméstica | Canario | Bajo el Tajibo (Santa Cruz) |
 | Peluche | Cobayo | Abisinio | Patitas de la Llajta (Cochabamba) |
-| Galleta | Cobayo | Pelo corto | Abrigo de Plata (Potosí) |
-| Maní | Hámster | Sirio dorado | Huellas de la Ciudad Blanca (Sucre) |
+| Galleta | Cobayo | Mestiza | Abrigo de Plata (Potosí) |
+| Maní | Hámster | Sirio | Huellas de la Ciudad Blanca (Sucre) |
 | Bolita | Hámster | Ruso enano | Patitas del Sajama (Oruro) |
 | Jade | Reptiles | Tortuga de orejas rojas | Colitas del Guadalquivir (Tarija) |
 | Draco | Reptiles | Dragón barbudo | Huellas del Mamoré (Trinidad) |

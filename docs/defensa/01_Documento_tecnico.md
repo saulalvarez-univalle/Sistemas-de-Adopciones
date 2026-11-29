@@ -98,7 +98,7 @@ no lo necesita.
 | `npm run probar:reglas` | 58 pruebas de las reglas de seguridad |
 | `npm run dev:emuladores` | La web conectada a los emuladores |
 | `npm run publicar:demo` | Publica en el sistema real las mascotas ficticias de `pruebas/mascotas-demo.json` (pide la contraseña de demostración; `-- --probar` solo comprueba) |
-| `npm run razas:demo` | Completa la raza de las 30 mascotas de demostración originales según `pruebas/razas-demo.json` (entra con la cuenta de administración; `-- --probar` solo muestra los cambios) |
+| `npm run corregir:demo` | Corrige fotos y raza de las mascotas de demostración publicadas según `pruebas/correcciones-demo.json` (entra con la cuenta de administración; `-- --probar` solo muestra los cambios) |
 
 **Pruebas locales sin datos reales**, en tres terminales:
 
@@ -261,8 +261,10 @@ desplegarse junto con el cliente, porque el cliente nuevo depende de ellas
 El proyecto publicado tiene un conjunto **ficticio**: 32 cuentas, 12
 refugios, 30 mascotas, 12 establecimientos, 8 solicitudes, 6 alertas y 1
 denuncia, en los nueve departamentos. Las 30 mascotas son perros, gatos y
-conejos, y se publicaron con raza "Sin especificar"; `npm run razas:demo`
-les asigna una raza acorde a su foto. `npm run publicar:demo` agrega 10 más de las especies que
+conejos; varias mezclaban fotos de animales distintos y todas tenían raza
+"Sin especificar". `npm run corregir:demo` deja en cada una solo las
+fotos del mismo animal y una raza simple (la raza si se ve clara, si no
+Mestizo o Mestiza). `npm run publicar:demo` agrega 10 más de las especies que
 faltaban (aves, cobayos, hámsters y reptiles), con fotos de Wikimedia
 Commons (créditos en `pruebas/fotos-demo/CREDITOS.md`). Los teléfonos son aleatorios y no
 deben contactarse; los correos usan el dominio reservado `.test`. Las
