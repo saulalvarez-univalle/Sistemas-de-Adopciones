@@ -4,6 +4,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { obtenerAlberguesVerificados } from "../services/albergueService";
 import { obtenerMascotasPublicas } from "../services/mascotaService";
 import { useAuth } from "../context/AuthContext";
+import departamentos from "../../datos-semilla/departamentos.json";
+import municipios from "../../datos-semilla/municipios.json";
 
 import BotonDenunciar from "../components/BotonDenunciar";
 
@@ -12,7 +14,7 @@ import "../styles/notificaciones.css";
 
 function Refugios() {
 
-        const { perfil } = useAuth();
+    const { perfil } = useAuth();
 
     const esAdmin =
         perfil?.rol === "Admin" || perfil?.rol === "Superusuario";
@@ -328,10 +330,10 @@ function Refugios() {
                                         ].map((departamento) => (
 
                                             <option
-                                                key={departamento}
-                                                value={departamento}
+                                                key={departamentos[departamento]?.nombre || departamento}
+                                                value={departamentos[departamento]?.nombre || departamento}
                                             >
-                                                {departamento}
+                                                {departamentos[departamento]?.nombre || departamento}
                                             </option>
 
                                         ))
@@ -388,10 +390,10 @@ function Refugios() {
                                         ].map((municipio) => (
 
                                             <option
-                                                key={municipio}
-                                                value={municipio}
+                                                key={municipios[municipio]?.nombre || municipio}
+                                                value={municipios[municipio]?.nombre || municipio}
                                             >
-                                                {municipio}
+                                                {municipios[municipio]?.nombre || municipio}
                                             </option>
 
                                         ))

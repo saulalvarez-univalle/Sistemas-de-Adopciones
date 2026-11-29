@@ -2722,3 +2722,23 @@ img {
 
     line-height: 1.5;
 }
+
+
+.aviso-demostracion {
+    padding: 10px 20px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
