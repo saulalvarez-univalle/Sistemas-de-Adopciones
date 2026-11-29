@@ -330,8 +330,8 @@ function Refugios() {
                                         ].map((departamento) => (
 
                                             <option
-                                                key={departamentos[departamento]?.nombre || departamento}
-                                                value={departamentos[departamento]?.nombre || departamento}
+                                                key={departamento}
+                                                value={departamento}
                                             >
                                                 {departamentos[departamento]?.nombre || departamento}
                                             </option>
@@ -390,8 +390,8 @@ function Refugios() {
                                         ].map((municipio) => (
 
                                             <option
-                                                key={municipios[municipio]?.nombre || municipio}
-                                                value={municipios[municipio]?.nombre || municipio}
+                                                key={municipio}
+                                                value={municipio}
                                             >
                                                 {municipios[municipio]?.nombre || municipio}
                                             </option>
@@ -773,7 +773,7 @@ function Refugios() {
                 <div>
 
                     <span>
-                        RED HUella
+                        RED HUELLA
                     </span>
 
                     <h2>

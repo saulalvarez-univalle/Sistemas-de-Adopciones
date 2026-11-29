@@ -20,6 +20,8 @@ import Cargando from "../components/Cargando";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import Volver from "../components/Volver";
+
 function SolicitudesAlbergue() {
 
     const { usuarioFirebase } = useAuth();
@@ -400,6 +402,9 @@ function SolicitudesAlbergue() {
 
             <div className="solicitud-container">
 
+                <Volver />
+
+
                 <header className="solicitud-header">
 
                     <span className="solicitud-label">
@@ -446,26 +451,7 @@ function SolicitudesAlbergue() {
                         </span>
                     </div>
 
-                <BarraFiltros
-                    busqueda={busqueda}
-                    alBuscar={setBusqueda}
-                    marcador="Buscar por nombre, teléfono o mascota"
-                    campos={[
-                        {
-                            id: "mascota",
-                            etiqueta: "Mascota",
-                            valor: filtroMascota,
-                            alCambiar: setFiltroMascota,
-                            opciones: [
-                                { valor: "", texto: "Todas las mascotas" },
-                                ...mascotasConSolicitud
-                            ]
-                        }
-                    ]}
-                    total={solicitudes.length}
-                    mostrados={visibles.length}
-                    sustantivo="solicitudes"
-                />
+
 
 
                     <div>
@@ -489,6 +475,27 @@ function SolicitudesAlbergue() {
                     </div>
 
                 </div>
+
+                <BarraFiltros
+                    busqueda={busqueda}
+                    alBuscar={setBusqueda}
+                    marcador="Buscar por nombre, teléfono o mascota"
+                    campos={[
+                        {
+                            id: "mascota",
+                            etiqueta: "Mascota",
+                            valor: filtroMascota,
+                            alCambiar: setFiltroMascota,
+                            opciones: [
+                                { valor: "", texto: "Todas las mascotas" },
+                                ...mascotasConSolicitud
+                            ]
+                        }
+                    ]}
+                    total={solicitudes.length}
+                    mostrados={visibles.length}
+                    sustantivo="solicitudes"
+                />
 
 
                 {pendientes.length === 0 && (

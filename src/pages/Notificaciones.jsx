@@ -14,6 +14,8 @@ import Cargando from "../components/Cargando";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import Volver from "../components/Volver";
+
 const ICONOS = {
     Solicitud: "✉",
     Adopcion: "✓",
@@ -178,6 +180,9 @@ function Notificaciones() {
 
             <div className="notif-container">
 
+                <Volver />
+
+
                 <header className="notif-header">
 
                     <div>
@@ -293,6 +298,15 @@ function Notificaciones() {
                                         : "notif-card notif-card-nueva"
                                 }
                                 onClick={() => leer(notificacion)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(evento) => {
+                                    // Se abre también con el teclado, igual que un botón.
+                                    if (evento.key === "Enter" || evento.key === " ") {
+                                        evento.preventDefault();
+                                        leer(notificacion);
+                                    }
+                                }}
                             >
 
                                 <div

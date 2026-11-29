@@ -14,6 +14,8 @@ import "../styles/solicitudes.css";
 
 import Cargando from "../components/Cargando";
 
+import Volver from "../components/Volver";
+
 function SolicitudAdopcion() {
 
     const { mascotaId } = useParams();
@@ -282,12 +284,10 @@ function SolicitudAdopcion() {
 
             <div className="solicitud-container">
 
-                <Link
-                    to={"/mascotas/" + mascotaId}
-                    className="solicitud-volver"
-                >
-                    ← Volver a la ficha
-                </Link>
+                <Volver
+                    a={"/mascotas/" + mascotaId}
+                    texto={"Ficha de " + mascota.nombre}
+                />
 
 
                 <header className="solicitud-header">

@@ -1,6 +1,5 @@
 import { Navigate, useNavigate } from "react-router-dom";
 
-import { cerrarSesion } from "../services/authService";
 import { useAuth } from "../context/AuthContext";
 
 import "../styles/panel.css";
@@ -21,24 +20,6 @@ function Panel() {
         )
     ) {
         return <Navigate to="/admin" replace />;
-    }
-
-    async function manejarCerrarSesion() {
-
-        try {
-
-            await cerrarSesion();
-
-            navigate("/");
-
-        } catch (error) {
-
-            console.error(
-                "Error al cerrar sesión:",
-                error
-            );
-
-        }
     }
 
     function obtenerTextoRol() {
@@ -158,65 +139,8 @@ function Panel() {
 
                             <article className="panel-card">
 
-                                <div className="panel-card-icon panel-card-icon-green">
-                                    <span>02</span>
-                                </div>
-
-                                <div className="panel-card-content">
-
-                                    <h3>
-                                        Adopciones
-                                    </h3>
-
-                                    <p>
-                                        Encuentra mascotas que buscan un
-                                        nuevo hogar y conoce sus historias.
-                                    </p>
-
-                                </div>
-
-                                <button
-                                    className="panel-card-link"
-                                    onClick={() => navigate("/mascotas")}
-                                >
-                                    Explorar
-                                    <span>→</span>
-                                </button>
-
-                            </article>
-
-                            <article className="panel-card">
-
-                                <div className="panel-card-icon panel-card-icon-soft">
-                                    <span>03</span>
-                                </div>
-
-                                <div className="panel-card-content">
-
-                                    <h3>
-                                        Refugios
-                                    </h3>
-
-                                    <p>
-                                        Conoce los refugios y organizaciones
-                                        que forman parte de Red Huella.
-                                    </p>
-
-                                </div>
-
-                                <button
-    className="panel-card-link"
-    onClick={() => navigate("/refugios")}
->
-    Ver refugios
-    <span>→</span>
-</button>
-                            </article>
-
-                            <article className="panel-card">
-
                                 <div className="panel-card-icon">
-                                    <span>04</span>
+                                    <span>02</span>
                                 </div>
 
                                 <div className="panel-card-content">
@@ -245,7 +169,7 @@ function Panel() {
                             <article className="panel-card">
 
                                 <div className="panel-card-icon panel-card-icon-green">
-                                    <span>05</span>
+                                    <span>03</span>
                                 </div>
 
                                 <div className="panel-card-content">
@@ -274,7 +198,7 @@ function Panel() {
                             <article className="panel-card">
 
                                 <div className="panel-card-icon panel-card-icon-soft">
-                                    <span>06</span>
+                                    <span>04</span>
                                 </div>
 
                                 <div className="panel-card-content">
@@ -316,7 +240,7 @@ function Panel() {
                         <div className="panel-welcome-content">
 
                             <span className="panel-section-label">
-                                ESPACIO DEL ALBERGUE
+                                ESPACIO DEL REFUGIO
                             </span>
 
                             <h2>
@@ -370,8 +294,8 @@ function Panel() {
 
                                     <p>
                                         Administra el nombre, descripción,
-                                        ubicación, contacto y horarios
-                                        de atención.
+                                        ubicación, contacto y horarios, y
+                                        consulta su estado de verificación.
                                     </p>
 
                                 </div>
@@ -388,38 +312,8 @@ function Panel() {
 
                             <article className="panel-card">
 
-                                <div className="panel-card-icon panel-card-icon-soft">
-                                    <span>02</span>
-                                </div>
-
-                                <div className="panel-card-content">
-
-                                    <h3>
-                                        Verificación
-                                    </h3>
-
-                                    <p>
-                                        Consulta el estado de revisión de
-                                        la información registrada para tu
-                                        refugio.
-                                    </p>
-
-                                </div>
-
-                                <button
-                                    className="panel-card-link"
-                                    onClick={() => navigate("/albergue")}
-                                >
-                                    Consultar estado
-                                    <span>→</span>
-                                </button>
-
-                            </article>
-
-                            <article className="panel-card">
-
                                 <div className="panel-card-icon">
-                                    <span>03</span>
+                                    <span>02</span>
                                 </div>
 
                                 <div className="panel-card-content">
@@ -449,7 +343,7 @@ function Panel() {
                             <article className="panel-card panel-card-featured">
 
                                 <div className="panel-card-icon panel-card-icon-green">
-                                    <span>04</span>
+                                    <span>03</span>
                                 </div>
 
                                 <div className="panel-card-content">
@@ -479,7 +373,7 @@ function Panel() {
                             <article className="panel-card">
 
                                 <div className="panel-card-icon">
-                                    <span>05</span>
+                                    <span>04</span>
                                 </div>
 
                                 <div className="panel-card-content">
@@ -681,14 +575,6 @@ function Panel() {
 
                             </div>
                         )}
-
-                        <button
-                            className="panel-logout"
-                            onClick={manejarCerrarSesion}
-                        >
-                            Cerrar sesión
-                        </button>
-
                     </div>
 
                 </header>

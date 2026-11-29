@@ -1,92 +1,288 @@
-# Red Huella - Documento técnico
+# Red Huella — Documento técnico
 
-Saúl Álvarez Alanes y Yubidsa Gabriela Bueno Cocarico. Proyecto de Sistemas I, Universidad del Valle.
+**Sistema web de adopción de mascotas para Bolivia**
 
-## Estado de esta entrega
+- Proyecto de Sistemas I, Universidad Privada del Valle.
+- Equipo: Saúl Álvarez Alanes y Yubidsa Gabriela Bueno Cocarico.
+- Docente: Ing. Christian Max Montaño Salvatierra.
+- Versión del documento: 28 de noviembre de 2026.
 
-La web publicada y GitHub main tienen como base el commit 33e231a. El conjunto nuevo de demostración ya está en Firebase. Las mejoras de código de esta entrega están preparadas en la rama local revision-integrada-demo, pendientes de autorización para publicar. Este documento distingue ambos estados para evitar entregar una versión que no coincida con el código.
+---
 
-Sistema: https://sistema-de-adopciones-e8cf4.web.app
+## 1. Qué se entrega
 
-Repositorio: https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones
-
-## Archivos y función
-
-| Carpeta o archivo | Función |
+| Elemento | Ubicación |
 |---|---|
-| src/pages y src/components | Pantallas y componentes React |
-| src/services | Consultas, escrituras y reglas de negocio del cliente |
-| src/context/AuthContext.jsx | Sesión y perfil del usuario |
-| src/styles y src/index.css | Estilos y adaptación de la interfaz |
-| public | Imágenes de la interfaz, iconos, manifiesto y service worker |
-| datos-semilla | Departamentos, municipios y especies recomendadas |
-| firestore.rules | Autorización en el servidor |
-| firestore.indexes.json y firebase.json | Índices y configuración de publicación |
-| android | Aplicación Kotlin y Compose para adoptantes |
-| pruebas | Pruebas con emuladores y casos de verificación |
-| docs/defensa | Documentación actualizada |
+| Código fuente del sistema web | Repositorio GitHub (ver la sección 9) y carpeta `proyecto-mari/` |
+| Reglas de seguridad de Firestore | `firestore.rules` |
+| Índices de Firestore | `firestore.indexes.json` |
+| Configuración de hosting y caché | `firebase.json` |
+| Catálogos base (departamentos, municipios, especies) | `datos-semilla/*.json` |
+| PWA (instalación en el celular) | `public/manifest.webmanifest`, `public/sw.js`, `public/iconos/` |
+| App Android para adoptantes | `android/` (ver la sección 8) |
+| Pruebas de reglas y datos ficticios | `pruebas/` |
+| Documentación | Carpeta `Entrega final - Red Huella/` |
 
-No se entregan node_modules, dist, cachés, respaldos de cuentas ni contraseñas en el repositorio. Las fotografías de demostración están en Cloudinary. Las contraseñas las administra Firebase Authentication, no Firestore.
+La carpeta `dist/` no se entrega: se genera con `npm run build`.
 
-## Herramientas utilizadas
+---
 
-React 19 y Vite 8 para la web; React Router para la navegación; Firebase Authentication para acceso; Cloud Firestore para datos; Firebase Hosting para publicación; Cloudinary para fotografías; Leaflet y OpenStreetMap para mapas. La PWA es la web instalable. La aplicación Android es un cliente diferente, hecho con Kotlin y Jetpack Compose.
+## 2. Requisitos
 
-## Instalación y ejecución desde una copia limpia
+| Requisito | Versión | Para qué |
+|---|---|---|
+| Node.js | 20.19+ o 22.12+ (exigido por Vite 8; probado con 25.8) | Instalar, ejecutar y compilar |
+| npm | El que trae Node | Dependencias |
+| Navegador moderno | Chrome, Edge, Firefox o Safari actuales | Usar el sistema |
+| Firebase CLI (`npx firebase-tools`) | 15.x | Desplegar y usar los emuladores |
+| Java 21 | Por ejemplo, el que incluye Android Studio | Solo para los emuladores de prueba |
+| Android Studio | Con SDK 36 | Solo para la app Android |
 
-Se necesita Node compatible con Vite 8, npm y un navegador moderno. La compilación web se verificó con Node 25.8.1. Firebase CLI es necesaria para publicar. Java 21 y Android Studio son necesarios para las herramientas móviles y los emuladores.
+Dependencias del sistema web (`package.json`):
+
+- `react` y `react-dom` 19
+- `react-router-dom` 7
+- `firebase` 12
+- `leaflet` 1.9 y `react-leaflet` 5
+
+En desarrollo se usan `vite` 8 y `eslint` 10.
+
+---
+
+## 3. Instalación desde una copia limpia
 
 ```bash
 git clone https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones.git
 cd Sistemas-de-Adopciones
-npm ci
+npm install
 npm run dev
 ```
 
-Abrir la dirección que muestre Vite. La configuración pública de Firebase y Cloudinary tiene valores por defecto en src/services/firebase.js e imagenService.js. Un archivo .env.local puede sobrescribirlos. Nunca introducir claves privadas de servicio ni el secreto de Cloudinary en variables VITE_, porque se incluyen en el navegador.
+La aplicación queda en `http://localhost:5173`, conectada al proyecto de
+Firebase del sistema.
 
-Variables de configuración: VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_STORAGE_BUCKET, VITE_FIREBASE_MESSAGING_SENDER_ID, VITE_FIREBASE_APP_ID, VITE_CLOUDINARY_CLOUD_NAME y VITE_CLOUDINARY_UPLOAD_PRESET.
+> El servidor de desarrollo usa la **base de datos real**. Para probar sin
+> tocar datos reales, usar el modo de emuladores (sección 5).
 
-La configuración candidata .env.production contiene VITE_MODO_DEMO=true para mostrar que el sitio es académico. No es una credencial. .env.emuladores conecta únicamente los emuladores locales.
+---
 
-## Compilar y verificar
+## 4. Variables de entorno
+
+El proyecto funciona sin un archivo `.env`, porque los valores por defecto
+están en `src/services/firebase.js` y `src/services/imagenService.js`. Si se
+quiere apuntar a otro proyecto, se copia `.env.example` como `.env` y se
+completan sus valores. **El archivo `.env` no se sube al repositorio**
+(`.gitignore` lo excluye).
+
+| Variable | Uso | ¿Es secreta? |
+|---|---|---|
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` | Identifican el proyecto de Firebase | No. Son públicas por diseño: identifican el proyecto y no dan permisos. La seguridad la dan las reglas de Firestore |
+| `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | Subida de fotografías | No. Las dos aparecen en las URL públicas de las imágenes |
+| `VITE_USAR_EMULADORES` | Conecta a los emuladores locales | No. Solo la define `.env.emuladores` |
+
+**El API Secret de Cloudinary nunca va en el código.** La subida *unsigned*
+no lo necesita.
+
+---
+
+## 5. Ejecutar, compilar y verificar
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo contra el proyecto real |
+| `npm run build` | Compila la versión de producción en `dist/` |
+| `npm run preview` | Sirve `dist/` localmente |
+| `npm run lint` | Análisis estático (línea base: 28 problemas, casi todos del patrón `useEffect`) |
+| `npm run emuladores` | Emuladores de Auth (9099) y Firestore (8085) con el proyecto `demo-redhuella` |
+| `npm run sembrar` | Carga datos ficticios en los emuladores |
+| `npm run probar:reglas` | 58 pruebas de las reglas de seguridad |
+| `npm run dev:emuladores` | La web conectada a los emuladores |
+
+**Pruebas locales sin datos reales**, en tres terminales:
+
+1. Exportar Java 21 y levantar los emuladores:
+
+   ```bash
+   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+   npm run emuladores
+   ```
+
+2. Cargar los datos ficticios y correr las pruebas de reglas:
+
+   ```bash
+   npm run sembrar
+   npm run probar:reglas
+   ```
+
+3. Levantar la web contra los emuladores:
+
+   ```bash
+   npm run dev:emuladores
+   ```
+
+Las cuentas de prueba usan el dominio reservado `.test` (por ejemplo,
+`admin@redhuella.test`). La contraseña está definida en
+`pruebas/sembrar-emulador.mjs`. El proyecto `demo-redhuella` no existe en la
+nube, así que no hay forma de que estas pruebas escriban en producción.
+
+---
+
+## 6. Firebase
+
+### Servicios usados
+
+- **Authentication:** cuentas con correo y contraseña, y recuperación de
+  contraseña. Las contraseñas no se guardan en Firestore.
+- **Cloud Firestore:** base de datos (ver el documento de base de datos).
+- **Hosting:** publica `dist/`. Todas las rutas se reescriben a
+  `index.html` (aplicación de una sola página).
+
+El proyecto está en el **plan Spark** (gratuito), que no incluye Cloud
+Storage ni Cloud Functions. Por eso:
+
+- las fotografías van a Cloudinary;
+- las notificaciones las crea el navegador de quien realiza la acción
+  (deuda técnica documentada en `firestore.rules`).
+
+### Reglas de seguridad (`firestore.rules`)
+
+- Una **cuenta suspendida no escribe nada**, aunque tenga una sesión
+  abierta (`cuentaActiva()`).
+- Las **listas privadas** (solicitudes, notificaciones, favoritos,
+  denuncias) solo se consultan filtrando por el dueño. El refugio ve solo
+  las solicitudes de su albergue.
+- Los **campos administrativos** los cambia la administración, nunca el
+  dueño:
+  - rol, estado de cuenta, verificación y `activo`;
+  - un Admin no toca a otro Admin ni al Superusuario.
+- **Ciclo de una solicitud:**
+  - Pendiente → Aprobada, Rechazada o Cancelada;
+  - Aprobada → Concretada o Rechazada.
+  - Solo se solicita una mascota Disponible de un refugio visible.
+  - Aprobar, concretar o desistir se hace en una **transacción**: la
+    solicitud, la mascota (que guarda `solicitudAprobadaId`) y las demás
+    solicitudes pendientes cambian juntas o no cambian. Las reglas
+    comprueban con `getAfter` que la mascota y la solicitud coincidan.
+- **Borrado lógico:** `delete` está prohibido en mascotas, solicitudes,
+  usuarios, alertas, notificaciones y denuncias.
+
+### Caché (`firebase.json`)
+
+- Los `.js` y `.css` llevan un año de caché. Sus nombres cambian en cada
+  build.
+- `index.html`, `sw.js` y `manifest.webmanifest` van con `no-cache`, para
+  que una versión nueva se vea apenas se publica.
+
+---
+
+## 7. Cloudinary (fotografías)
+
+La subida es *unsigned* y directa desde el navegador
+(`src/services/imagenService.js`).
+
+- Usa el `cloud_name` y un `upload_preset` configurado como *Unsigned* en
+  la cuenta de Cloudinary del proyecto.
+- El nombre del preset (`vitrina_unsigned`) viene de esa cuenta y no afecta
+  al funcionamiento.
+- Si Cloudinary no está configurado, el formulario ofrece pegar el enlace
+  de una imagen ya publicada.
+
+### Fotos ilustrativas por especie
+
+Si una mascota no tiene fotos propias, la tarjeta y la ficha muestran fotos
+de su especie (`public/imagenes/especies/`, 3 por especie: perro, gato,
+conejo, cobayo, hámster, ave y reptil). Son de Wikimedia Commons con
+licencias CC0, dominio público, CC BY o CC BY-SA. El autor y la licencia de
+cada una están en `public/imagenes/especies/CREDITOS.md`, que la ficha
+enlaza junto al aviso "Fotos ilustrativas de la especie".
+
+---
+
+## 8. Publicación web y parte móvil
+
+### Publicar la web
+
+Requiere haber iniciado sesión en Firebase CLI con la cuenta propietaria
+del proyecto.
 
 ```bash
 npm run build
-npm run lint
+npx firebase-tools deploy --project sistema-de-adopciones-e8cf4
 ```
 
-La compilación web es correcta. Lint mantiene 27 errores y 1 advertencia existentes. No se presenta ese resultado como una ejecución de lint exitosa. El paquete JavaScript supera 500 kB, una advertencia de tamaño que no impide compilar.
+**No usar `--only hosting`:** las reglas nuevas también tienen que
+desplegarse junto con el cliente, porque el cliente nuevo depende de ellas
+(transacciones con `solicitudAprobadaId`).
 
-Pruebas locales disponibles:
+### Parte móvil: qué es realmente
 
-```bash
-npm run emuladores
-npm run probar:reglas
-npm run dev:emuladores
-```
+1. **PWA (la misma web instalada):** desde Chrome en Android o desde Safari
+   en iPhone, con la opción "Instalar aplicación" o "Agregar a inicio". Se
+   abre sin barra de direcciones y tiene todas las funciones y roles. No es
+   una aplicación distinta.
+2. **App Android nativa para adoptantes** (Kotlin y Jetpack Compose):
+   - Consulta el mismo Firestore: catálogo, refugios, registro de
+     adoptante, solicitudes y seguimiento.
+   - No incluye funciones de refugio ni de administración.
+   - Se abre la carpeta `android/` en Android Studio y se pulsa Run.
+   - **Estado:** la versión de `main` compila (`./gradlew assembleDebug`,
+     verificado el 29-11-2026) y ya filtra los refugios no visibles. No
+     se ejecutó en un dispositivo.
+   - La ficha de refugio con llamada, WhatsApp y mapa que preparó Yubidsa
+     está todavía solo en la rama `android-apk`. Para
+     mostrarla hay que integrar esa rama por Pull Request.
 
-El proyecto de emuladores es demo-redhuella. Su semilla y contraseñas de prueba no corresponden a las 32 cuentas del sitio publicado. La suite local se actualizó a 58 casos; no se volvió a ejecutar en esta revisión porque el entorno restringió el servidor local. Como comprobaciones adicionales se ejecutaron 43 casos de las reglas candidatas en el simulador oficial y 8 comprobaciones del servicio real sobre datos ficticios. Los resultados se entregan por separado.
+---
 
-## Qué cambia en la versión candidata
+## 9. Enlaces y versión
 
-Una transacción guarda la decisión del refugio, el estado de la mascota y los avisos. La mascota conserva solicitudAprobadaId. Al concretar, las demás solicitudes pendientes sobre el mismo animal se cierran en esa transacción. Las reglas candidatas comprueban con getAfter que ambos lados coincidan.
+| Recurso | Enlace | Comprobado |
+|---|---|---|
+| Sistema hosteado | https://sistema-de-adopciones-e8cf4.web.app | Responde (HTTP 200) el 28-11-2026 |
+| Repositorio | https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones | Responde (HTTP 200) el 28-11-2026 |
 
-También se prepararon nombres legibles en los filtros de refugios, accesos directos del inicio al catálogo, filtros por especie desde esas tarjetas, ajuste del encuadre del mapa al filtrar, respeto de movimiento reducido, protección de cambios manuales sobre animales con adopciones y normalización de nombres de especies.
+**Estado de las versiones (29-11-2026):**
 
-## Publicación, cuando se autorice
+- **GitHub `main`:** `f39f30b`. Incluye las reglas y la suspensión de la
+  primera revisión, las transacciones de solicitudes y la carga de datos
+  de demostración.
+- **Hosting:** publica una versión con la pantalla de pendientes de
+  verificar y el aviso de demostración (archivo `index-xqYuJpeY.js`).
+- **Rama `coherencia-visual`:** armonización visual, enlace "volver" en
+  todas las pantallas internas, panel administrativo reorganizado, sin
+  aviso de demostración y corrección del filtro de Refugios. **Pendiente
+  de Pull Request y de despliegue.**
 
-Integrar mediante Pull Request, actualizar main y publicar juntos el cliente y sus reglas:
+### Datos de demostración en producción
 
-```bash
-npm run build
-firebase deploy --project sistema-de-adopciones-e8cf4
-```
+El proyecto publicado tiene un conjunto **ficticio**: 32 cuentas, 12
+refugios, 30 mascotas, 12 establecimientos, 8 solicitudes, 6 alertas y 1
+denuncia, en los nueve departamentos. Los teléfonos son aleatorios y no
+deben contactarse; los correos usan el dominio reservado `.test`. Las
+contraseñas están en un archivo privado, fuera del repositorio. Las
+fotografías provienen de Pexels y Unsplash (detalle en
+`docs/defensa/06_Datos_de_demostracion.md`).
 
-Comprobar después acceso, catálogo, solicitudes, suspensión, reactivación y actualización de la PWA. La autorización de publicación de esta nueva revisión sigue pendiente. Los datos de demostración ya son visibles en la web existente.
+---
 
-## Móvil y límites comprobados
+## 10. Limitaciones concretas
 
-La PWA utiliza la misma web. Para Android, abrir la carpeta android en Android Studio. La copia candidata incorpora las versiones de dependencias de la rama que ya se había preparado para compilar y corrige el filtrado de refugios suspendidos y los nombres de especies. No se obtuvo un APK nuevo en esta revisión: Gradle no pudo iniciar su proceso local dentro del entorno restringido. No se afirma una prueba en dispositivo.
+1. **Plan Spark.** Sin Cloud Functions:
+   - las notificaciones se crean desde el cliente;
+   - no hay correos automáticos;
+   - no se puede deshabilitar un usuario de Firebase Auth desde el sistema.
 
-Las notificaciones ordinarias todavía las crea el cliente. Las colecciones públicas siguen siendo legibles mediante API aunque la interfaz oculte registros suspendidos. Eso es control de visibilidad, no confidencialidad. Los conteos se realizan en memoria. La prevención de solicitudes duplicadas depende de la comprobación del servicio y no es una garantía de unicidad frente a clientes modificados. No hay integración con SEDES ni verificación institucional real en estos datos.
+   La suspensión se aplica con las reglas y con el cierre de sesión en la
+   interfaz.
+2. **Lectura pública de colecciones.** Refugios, servicios y mascotas se
+   leen sin filtro en las reglas. Ocultar un refugio lo saca de toda la
+   interfaz, pero su documento sigue siendo legible por API.
+3. **Conteos en memoria.** El panel y los reportes leen las colecciones
+   completas y cuentan en el navegador. Firestore ofrece consultas de
+   agregación (`count()`), pero no se usaron porque el volumen actual es
+   pequeño. Con más datos convendría usar `getCountFromServer`.
+4. **Un usuario por refugio.** No hay miembros ni voluntarios dentro de un
+   refugio.
+5. **App Android solo para adoptantes**, y pendiente de integrar a `main`.
+6. **Sin integración institucional.** SEDES Zoonosis es el cliente
+   previsto. No hay conexión con sus sistemas ni datos oficiales.

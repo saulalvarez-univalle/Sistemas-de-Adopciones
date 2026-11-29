@@ -1,5 +1,4 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -23,9 +22,9 @@ import "../styles/servicios.css";
 
 import Cargando from "../components/Cargando";
 
-function MiServicio() {
+import Volver from "../components/Volver";
 
-    const navigate = useNavigate();
+function MiServicio() {
 
     const { usuarioFirebase, perfil } = useAuth();
 
@@ -328,6 +327,9 @@ function MiServicio() {
 
             <div className="servicio-container">
 
+                <Volver />
+
+
                 <header className="servicio-header">
 
                     <div>
@@ -350,14 +352,6 @@ function MiServicio() {
                         </p>
 
                     </div>
-
-                    <button
-                        type="button"
-                        className="servicio-back"
-                        onClick={() => navigate("/panel")}
-                    >
-                        Volver al panel
-                    </button>
 
                 </header>
 
@@ -524,7 +518,7 @@ function MiServicio() {
                                     }
                                 }}
                                 maxLength="8"
-                                placeholder="Ej. 44123456"
+                                placeholder="Ej. 71234567"
                             />
 
                         </div>

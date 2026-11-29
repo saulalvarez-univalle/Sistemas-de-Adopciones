@@ -20,6 +20,8 @@ import CampoImagen from "../components/CampoImagen";
 
 import Cargando from "../components/Cargando";
 
+import Volver from "../components/Volver";
+
 function Albergue() {
 
     const navigate = useNavigate();
@@ -574,6 +576,9 @@ function Albergue() {
 
             <section className="shelter-container">
 
+                <Volver />
+
+
                 <div className="shelter-header">
 
                     <div>
@@ -592,13 +597,6 @@ function Albergue() {
                         </p>
 
                     </div>
-
-                    <button
-                        className="shelter-back"
-                        onClick={() => navigate("/panel")}
-                    >
-                        Volver al panel
-                    </button>
 
                 </div>
 

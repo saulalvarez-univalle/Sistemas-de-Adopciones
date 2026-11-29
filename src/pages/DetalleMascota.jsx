@@ -19,10 +19,14 @@ import {
 
 import BotonDenunciar from "../components/BotonDenunciar";
 
+import { fotoPorEspecie, CREDITOS_FOTOS } from "../utils/fotosEspecies";
+
 import "../styles/detalle-mascota.css";
 import "../styles/notificaciones.css";
 
 import Cargando from "../components/Cargando";
+
+import Volver from "../components/Volver";
 
 function DetalleMascota() {
 
@@ -278,7 +282,14 @@ function DetalleMascota() {
     const fotos =
         mascota.fotosUrls && mascota.fotosUrls.length > 0
             ? mascota.fotosUrls
-            : ["/imagenes/hero-mascota.png"];
+            : [...new Set(
+                [0, 1, 2].map((indice) => fotoPorEspecie(nombreEspecie, indice))
+            )];
+
+    // Sin fotos propias se muestran fotos de la especie, no del animal. Se
+    // aclara en pantalla y se enlaza a los créditos que exigen sus licencias.
+    const fotosIlustrativas =
+        !mascota.fotosUrls || mascota.fotosUrls.length === 0;
 
     const puedeSolicitar =
         mascota.estadoAdopcion === "Disponible" &&
@@ -290,12 +301,7 @@ function DetalleMascota() {
 
             <div className="detalle-container">
 
-                <Link
-                    to="/mascotas"
-                    className="detalle-volver"
-                >
-                    ← Volver al catálogo
-                </Link>
+                <Volver a="/mascotas" texto="Catálogo de mascotas" />
 
 
                 <section className="detalle-principal">
@@ -306,10 +312,28 @@ function DetalleMascota() {
 
                             <img
                                 src={fotos[fotoActiva]}
-                                alt={mascota.nombre}
+                                alt={
+                                    fotosIlustrativas
+                                        ? "Foto ilustrativa de la especie"
+                                        : mascota.nombre
+                                }
                             />
 
                         </div>
+
+                        {fotosIlustrativas && (
+                            <p className="detalle-foto-ilustrativa">
+                                Fotos ilustrativas de la especie, no de{" "}
+                                {mascota.nombre}.{" "}
+                                <a
+                                    href={CREDITOS_FOTOS}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    Créditos de las fotos
+                                </a>
+                            </p>
+                        )}
 
                         {fotos.length > 1 && (
 

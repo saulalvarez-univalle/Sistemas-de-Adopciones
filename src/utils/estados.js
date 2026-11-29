@@ -60,3 +60,25 @@ export function cumpleFiltroVisibilidad(registro, filtro) {
 
     return filtro === "visible" ? visible : !visible;
 }
+
+
+// Nombres visibles. Los valores guardados ("Albergue/Refugio", "Servicio",
+// "Albergue") se conservan para no romper datos ni reglas; en pantalla se
+// usa siempre "Refugio" y "Establecimiento".
+const NOMBRES_ROL = {
+    "Albergue/Refugio": "Refugio",
+    Servicio: "Establecimiento"
+};
+
+export function nombreRol(rol) {
+    return NOMBRES_ROL[rol] || rol || "";
+}
+
+const NOMBRES_CONTENIDO = {
+    Albergue: "Refugio",
+    Servicio: "Establecimiento"
+};
+
+export function nombreTipoContenido(tipo) {
+    return NOMBRES_CONTENIDO[tipo] || tipo || "";
+}

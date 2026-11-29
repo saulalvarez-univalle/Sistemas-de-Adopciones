@@ -15,6 +15,8 @@ import {
 
 import "../../styles/gestion-especies.css";
 
+import Volver from "../../components/Volver";
+
 function GestionEspecies() {
 
     const { perfil } = useAuth();
@@ -389,12 +391,15 @@ function GestionEspecies() {
 
             <section className="species-container">
 
+                <Volver />
+
+
                 <header className="species-header">
 
                     <div>
 
                         <span className="species-label">
-                            RED HUELLA / CATÁLOGO
+                            RED HUELLA · CATÁLOGO
                         </span>
 
                         <h1>
@@ -438,7 +443,7 @@ function GestionEspecies() {
                             </p>
 
                             <span>
-                                Son las que se rehomean habitualmente en
+                                Son las que se dan en adopción habitualmente en
                                 Bolivia. Agregarlas no modifica las especies
                                 que ya tienes ni las mascotas publicadas.
                             </span>
