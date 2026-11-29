@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
     ESTADOS_ADOPCION,
@@ -22,7 +22,17 @@ import BarraFiltros from "../../components/BarraFiltros";
 // albergue. Lo que necesita es ver todo el catálogo de un vistazo y poder
 // intervenir cuando algo está mal publicado, por ejemplo tras resolver
 // una denuncia. Por eso aquí solo hay corrección de estado y baja lógica.
+// La administración solo alterna entre estos dos estados. "En proceso" y
+// "Adoptada" se alcanzan aprobando y concretando una solicitud.
+const ESTADOS_EDITABLES = ["Disponible", "No disponible"];
+
 function GestionMascotas() {
+
+    // Se llega con filtros desde otras pantallas: ?albergue=ID desde la
+    // ficha de un refugio, ?id=ID desde el detalle de una mascota.
+    const [parametros] = useSearchParams();
+
+    const idEnfocado = parametros.get("id") || "";
 
     const [mascotas, setMascotas] = useState([]);
     const [albergues, setAlbergues] = useState([]);
@@ -30,9 +40,13 @@ function GestionMascotas() {
 
     const [busqueda, setBusqueda] = useState("");
     const [filtroEstado, setFiltroEstado] = useState("");
-    const [filtroAlbergue, setFiltroAlbergue] = useState("");
+    const [filtroAlbergue, setFiltroAlbergue] = useState(
+        parametros.get("albergue") || ""
+    );
     const [filtroEspecie, setFiltroEspecie] = useState("");
-    const [filtroPublicacion, setFiltroPublicacion] = useState("activas");
+    const [filtroPublicacion, setFiltroPublicacion] = useState(
+        idEnfocado || parametros.get("albergue") ? "" : "activas"
+    );
 
     const [cargando, setCargando] = useState(true);
 
@@ -202,6 +216,10 @@ function GestionMascotas() {
     const filtradas = [];
 
     for (const mascota of mascotas) {
+
+        if (idEnfocado !== "" && mascota.id !== idEnfocado) {
+            continue;
+        }
 
         const retirada = mascota.activo === false;
 
@@ -465,8 +483,25 @@ function GestionMascotas() {
                                                 </span>
 
                                             ) : (
+                                                mascota.estadoAdopcion === "En proceso" ||
+                                                mascota.estadoAdopcion === "Adoptada"
+                                            ) ? (
+
+                                                // Estos dos estados los fija el ciclo de la
+                                                // solicitud (aprobar, concretar). Cambiarlos a
+                                                // mano dejaría una solicitud aprobada o una
+                                                // adopción sin correspondencia con la mascota.
+                                                <span
+                                                    className="gestion-detalle"
+                                                    title="Lo define la solicitud de adopción"
+                                                >
+                                                    {mascota.estadoAdopcion} · por solicitud
+                                                </span>
+
+                                            ) : (
 
                                                 <select
+                                                    aria-label={"Estado de " + mascota.nombre}
                                                     value={
                                                         mascota.estadoAdopcion
                                                     }
@@ -478,7 +513,7 @@ function GestionMascotas() {
                                                     }
                                                     className="gestion-select"
                                                 >
-                                                    {ESTADOS_ADOPCION.map(
+                                                    {ESTADOS_EDITABLES.map(
                                                         (estado) => (
 
                                                         <option

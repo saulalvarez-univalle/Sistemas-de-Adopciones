@@ -216,3 +216,56 @@
         width: 100%;
     }
 }
+
+
+/* Enlaces de la ficha administrativa y aviso de registro enfocado. */
+
+.admin-ficha-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+
+    margin-bottom: 14px;
+}
+
+.admin-ficha-enlaces a {
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--color-primary);
+}
+
+.admin-enfoque {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 16px;
+    padding: 12px 16px;
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-primary-light);
+
+    font-size: 14px;
+
+    color: var(--color-text);
+}
+
+.admin-enfoque button {
+    padding: 8px 14px;
+
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+
+    background: var(--color-surface);
+
+    font-family: inherit;
+    font-weight: 700;
+
+    color: var(--color-primary);
+
+    cursor: pointer;
+}

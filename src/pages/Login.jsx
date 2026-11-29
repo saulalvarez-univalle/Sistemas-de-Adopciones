@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { iniciarSesion } from "../services/authService";
+import { iniciarSesion, cerrarSesion } from "../services/authService";
+import { useAuth } from "../context/AuthContext";
 import "../styles/login.css";
 
 function Login() {
@@ -16,6 +17,8 @@ function Login() {
     const [cargando, setCargando] = useState(false);
 
     const mensajeRegistro = location.state?.mensaje || "";
+
+    const { avisoSesion, limpiarAvisoSesion } = useAuth();
 
     function validarFormulario() {
         const correo = email.trim();
@@ -46,6 +49,7 @@ function Login() {
         }
 
         setError("");
+        limpiarAvisoSesion();
 
         const errorFormulario = validarFormulario();
 
@@ -62,15 +66,6 @@ function Login() {
                 password
             );
 
-            if (perfil.estadoCuenta !== "Activo") {
-                setError(
-                    "Tu cuenta no se encuentra activa. Comunícate con la administración."
-                );
-
-                setCargando(false);
-                return;
-            }
-
             if (
                 perfil.rol !== "Adoptante" &&
                 perfil.rol !== "Albergue/Refugio" &&
@@ -82,11 +77,19 @@ function Login() {
                     "Tu cuenta tiene un rol no válido. Comunícate con la administración."
                 );
 
+                await cerrarSesion();
+
                 setCargando(false);
                 return;
             }
 
-            if (
+            const volverA = location.state?.volverA || "";
+
+            // Si llegó desde una acción protegida (solicitar, favoritos,
+            // un enlace directo), vuelve ahí. Si no, a su panel.
+            if (volverA.startsWith("/") && !volverA.startsWith("//")) {
+                navigate(volverA, { replace: true });
+            } else if (
                 perfil.rol === "Admin" ||
                 perfil.rol === "Superusuario"
             ) {
@@ -97,7 +100,9 @@ function Login() {
 
         } catch (error) {
 
-            if (
+            if (error.code === "cuenta-suspendida") {
+                setError(error.message);
+            } else if (
                 error.code === "auth/invalid-credential" ||
                 error.code === "auth/wrong-password" ||
                 error.code === "auth/user-not-found"
@@ -192,9 +197,18 @@ function Login() {
 
                     </div>
 
-                    {mensajeRegistro !== "" && (
+                    {mensajeRegistro !== "" && avisoSesion === "" && (
                         <div className="form-success">
                             {mensajeRegistro}
+                        </div>
+                    )}
+
+                    {/* Si el propio intento de entrar ya explica el problema,
+                        no se repite el aviso de la sesión anterior. */}
+                    {avisoSesion !== "" && error === "" && (
+                        <div className="form-error" role="alert">
+                            <strong>Sesión cerrada</strong>
+                            <span>{avisoSesion}</span>
                         </div>
                     )}
 

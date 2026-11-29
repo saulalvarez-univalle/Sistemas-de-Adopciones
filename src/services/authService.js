@@ -1,7 +1,8 @@
 import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
-    signOut
+    signOut,
+    onAuthStateChanged
 } from "firebase/auth";
 
 import {
@@ -73,10 +74,34 @@ export async function iniciarSesion(email, password) {
     );
 
     if (!documento.exists()) {
+        await signOut(auth);
         throw new Error("No existe el perfil del usuario.");
     }
 
-    return documento.data();
+    const perfil = documento.data();
+
+    // Antes la pantalla solo mostraba el error y la sesión de Firebase
+    // quedaba abierta: escribiendo /panel en la barra de direcciones, la
+    // cuenta suspendida entraba igual. Ahora la sesión se cierra aquí.
+    if ((perfil.estadoCuenta || "Activo") !== "Activo") {
+
+        await signOut(auth);
+
+        const error = new Error(
+            "Tu cuenta está suspendida. Comunícate con la administración."
+        );
+
+        error.code = "cuenta-suspendida";
+
+        throw error;
+    }
+
+    return perfil;
+}
+
+export function observarSesion(alCambiar) {
+
+    return onAuthStateChanged(auth, alCambiar);
 }
 
 

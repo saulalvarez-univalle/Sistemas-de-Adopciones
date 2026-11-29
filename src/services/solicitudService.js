@@ -69,6 +69,21 @@ export async function emitirSolicitud(datos) {
         );
     }
 
+    // RN-03. Las reglas de Firestore rechazan igual una solicitud sobre una
+    // mascota que ya no está disponible; esta comprobación existe para dar
+    // un mensaje claro en lugar de un error de permisos.
+    const mascota = await obtenerMascota(datos.mascotaId);
+
+    if (
+        !mascota ||
+        mascota.activo === false ||
+        mascota.estadoAdopcion !== "Disponible"
+    ) {
+        throw new Error(
+            "Esta mascota ya no está disponible para nuevas solicitudes."
+        );
+    }
+
     const referencia = collection(db, "solicitudes_adopcion");
 
     const resultado = await addDoc(referencia, {
@@ -183,9 +198,36 @@ export async function evaluarSolicitud(
 
     const solicitud = documento.data();
 
+    // Solo se evalúa lo que está pendiente. Sin esta comprobación, un
+    // segundo clic sobre una tarjeta vieja podía reabrir una decisión.
+    if (solicitud.estado !== "Pendiente") {
+        throw new Error(
+            "Esta solicitud ya fue evaluada. Actualiza la pantalla."
+        );
+    }
+
+    // Una mascota no puede tener dos solicitudes aprobadas a la vez: la
+    // primera la deja En proceso y las demás esperan. Si la adopción no
+    // se concreta, la mascota vuelve a Disponible (ver desistirAdopcion).
+    if (estado === "Aprobada") {
+
+        const mascotaActual = await obtenerMascota(solicitud.mascotaId);
+
+        if (
+            !mascotaActual ||
+            mascotaActual.estadoAdopcion !== "Disponible"
+        ) {
+            throw new Error(
+                "Ya hay otra solicitud aprobada para esta mascota. " +
+                "Concreta o descarta esa adopción antes de aprobar otra."
+            );
+        }
+    }
+
     await updateDoc(referencia, {
         estado: estado,
-        observacionesAlbergue: observacionesAlbergue
+        observacionesAlbergue: observacionesAlbergue,
+        fechaRespuesta: serverTimestamp()
     });
 
     if (estado === "Aprobada") {
@@ -251,6 +293,7 @@ export async function concretarAdopcion(id) {
 
     await cerrarSolicitudesPendientes(
         solicitud.mascotaId,
+        solicitud.albergueId,
         id
     );
 
@@ -267,11 +310,18 @@ export async function concretarAdopcion(id) {
     });
 }
 
-async function cerrarSolicitudesPendientes(mascotaId, solicitudGanadoraId) {
+// La consulta filtra por albergueId y no por mascotaId: las reglas solo
+// dejan al refugio listar solicitudes filtrando por su propio albergue.
+// La mascota se filtra en memoria.
+async function cerrarSolicitudesPendientes(
+    mascotaId,
+    albergueId,
+    solicitudGanadoraId
+) {
 
     const consulta = query(
         collection(db, "solicitudes_adopcion"),
-        where("mascotaId", "==", mascotaId)
+        where("albergueId", "==", albergueId)
     );
 
     const resultado = await getDocs(consulta);
@@ -279,6 +329,10 @@ async function cerrarSolicitudesPendientes(mascotaId, solicitudGanadoraId) {
     for (const documento of resultado.docs) {
 
         if (documento.id === solicitudGanadoraId) {
+            continue;
+        }
+
+        if (documento.data().mascotaId !== mascotaId) {
             continue;
         }
 
@@ -307,6 +361,57 @@ async function cerrarSolicitudesPendientes(mascotaId, solicitudGanadoraId) {
     }
 }
 
+// Una solicitud aprobada puede no terminar en adopción: el adoptante
+// desiste o la visita no resulta. El refugio la cierra con un motivo y la
+// mascota vuelve a Disponible, para que las demás solicitudes pendientes
+// puedan evaluarse. Sin esto la mascota quedaba En proceso para siempre.
+export async function desistirAdopcion(id, motivo) {
+
+    if (!motivo || motivo.trim() === "") {
+        throw new Error(
+            "Registra el motivo por el que la adopción no se concretó."
+        );
+    }
+
+    const referencia = doc(db, "solicitudes_adopcion", id);
+
+    const documento = await getDoc(referencia);
+
+    if (!documento.exists()) {
+        throw new Error("No se encontró la solicitud.");
+    }
+
+    const solicitud = documento.data();
+
+    if (solicitud.estado !== "Aprobada") {
+        throw new Error(
+            "Solo se puede cerrar así una solicitud aprobada."
+        );
+    }
+
+    await updateDoc(referencia, {
+        estado: "Rechazada",
+        observacionesAlbergue: motivo.trim(),
+        fechaRespuesta: serverTimestamp()
+    });
+
+    await actualizarEstadoMascota(
+        solicitud.mascotaId,
+        "Disponible"
+    );
+
+    const mascota = await obtenerMascota(solicitud.mascotaId);
+
+    await crearNotificacion({
+        userId: solicitud.adoptanteUserId,
+        titulo: "La adopción no se concretó",
+        mensaje:
+            (mascota ? mascota.nombre : "La mascota") +
+            ": " + motivo.trim(),
+        tipo: "Solicitud"
+    });
+}
+
 export async function obtenerAdopcionesConcretadas(adoptanteUserId) {
 
     const solicitudes = await obtenerSolicitudesPorAdoptante(
@@ -325,8 +430,9 @@ export async function obtenerAdopcionesConcretadas(adoptanteUserId) {
     return concretadas;
 }
 
-// El panel de administración puede revisar todas las solicitudes; la ruta
-// que lo usa está protegida por AdminRoute y las reglas de Firestore.
+// Supervisión: el administrador ve todas las solicitudes, pero no las
+// evalúa. La decisión es del refugio, que es quien entrega al animal; las
+// reglas de Firestore no le permiten a la administración cambiar su estado.
 export async function obtenerSolicitudesAdmin() {
     const resultado = await getDocs(collection(db, "solicitudes_adopcion"));
     return resultado.docs.map((documento) => ({

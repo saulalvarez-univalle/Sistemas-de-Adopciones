@@ -902,3 +902,36 @@
     font-size: 11px;
     font-weight: 700;
 }
+
+
+/* Cierre de una solicitud aprobada que no terminó en adopción, y estado
+   de los botones mientras se guarda una decisión. */
+
+.solicitud-textarea {
+    width: 100%;
+
+    margin: 6px 0 12px;
+    padding: 10px 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    resize: vertical;
+}
+
+.solicitud-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.solicitud-aprobar:disabled,
+.solicitud-rechazar:disabled,
+.solicitud-concretar:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}

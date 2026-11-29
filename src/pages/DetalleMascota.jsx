@@ -86,6 +86,17 @@ function DetalleMascota() {
                         )
                     );
 
+                // Una publicación dada de baja (activo: false) tampoco se abre en
+                // público: se conserva el registro, no su publicación.
+                if (!puedeVerSiempre && datosMascota.activo === false) {
+
+                    setError(
+                        "Esta publicación fue retirada del catálogo."
+                    );
+
+                    return;
+                }
+
                 if (
                     !puedeVerSiempre &&
                     (
@@ -176,7 +187,7 @@ function DetalleMascota() {
 
         if (!usuarioFirebase) {
 
-            navigate("/login");
+            irAlLogin("Inicia sesión para guardar a " + mascota.nombre + " en tus favoritos.");
 
             return;
         }
@@ -201,11 +212,24 @@ function DetalleMascota() {
     }
 
 
+    // Al visitante se le explica por qué tiene que iniciar sesión y, al
+    // terminar, vuelve a esta misma ficha en lugar de ir al panel.
+    function irAlLogin(mensaje) {
+
+        navigate("/login", {
+            state: {
+                volverA: "/mascotas/" + id,
+                mensaje: mensaje
+            }
+        });
+    }
+
+
     function manejarSolicitud() {
 
         if (!usuarioFirebase) {
 
-            navigate("/login");
+            irAlLogin("Inicia sesión con tu cuenta de adoptante para solicitar a " + mascota.nombre + ".");
 
             return;
         }
@@ -438,9 +462,21 @@ function DetalleMascota() {
 
                             {!puedeSolicitar && (
                                 <div className="detalle-no-disponible">
-                                    Esta mascota no está recibiendo
-                                    solicitudes en este momento.
+                                    {mascota.estadoAdopcion === "Disponible"
+                                        ? "Solo las cuentas de adoptante pueden enviar solicitudes de adopción."
+                                        : mascota.estadoAdopcion === "En proceso"
+                                            ? "Esta mascota tiene una adopción en proceso y no recibe nuevas solicitudes."
+                                            : "Esta mascota no está recibiendo solicitudes en este momento."}
                                 </div>
+                            )}
+
+                            {(perfil?.rol === "Admin" || perfil?.rol === "Superusuario") && (
+                                <Link
+                                    to={"/gestion-mascotas?id=" + mascota.id}
+                                    className="detalle-favorito"
+                                >
+                                    Supervisar en administración
+                                </Link>
                             )}
 
                             <button

@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 
+import { useSearchParams } from "react-router-dom";
+
 import { useAuth } from "../../context/AuthContext";
 
 import { obtenerPerfil } from "../../services/userService";
@@ -9,8 +11,6 @@ import { formatearFecha } from "../../utils/fechas";
 import {
     obtenerTodosLosServicios,
     actualizarEstadoServicio,
-    suspenderServicio,
-    reactivarServicio,
     CATEGORIAS_SERVICIO
 } from "../../services/servicioService";
 
@@ -26,15 +26,37 @@ import Cargando from "../../components/Cargando";
 
 import BarraFiltros from "../../components/BarraFiltros";
 
+import AccionCuenta from "../../components/AccionCuenta";
+
+import {
+    suspenderResponsable,
+    reactivarResponsable
+} from "../../services/moderacionService";
+
+import {
+    OPCIONES_VISIBILIDAD,
+    cumpleFiltroVisibilidad
+} from "../../utils/estados";
+
 function GestionServicios() {
 
     const { perfil } = useAuth();
+
+    // Enlace directo desde el directorio público: ?id=ID muestra solo ese
+    // establecimiento, en cualquier estado.
+    const [parametros, setParametros] = useSearchParams();
+
+    const idEnfocado = parametros.get("id") || "";
 
     const [servicios, setServicios] = useState([]);
     const [duenos, setDuenos] = useState({});
 
     const [busqueda, setBusqueda] = useState("");
-    const [filtroEstado, setFiltroEstado] = useState("Pendiente_Verificacion");
+    const [filtroEstado, setFiltroEstado] = useState(
+        idEnfocado ? "" : "Pendiente_Verificacion"
+    );
+
+    const [filtroVisibilidad, setFiltroVisibilidad] = useState("");
     const [filtroCategoria, setFiltroCategoria] = useState("");
 
     const [departamentos, setDepartamentos] = useState([]);
@@ -165,60 +187,38 @@ function GestionServicios() {
 
 
     // Bloquear al responsable es distinto de retirar la verificación:
-    // una cuenta suspendida no puede ni siquiera iniciar sesión. No se
-    // borra nada, solo cambia estadoCuenta, así la medida es reversible
-    // y queda rastro (RNF-08).
-    async function cambiarCuenta(registro, suspender) {
+    // una cuenta suspendida no puede iniciar sesión ni escribir nada, y su
+    // establecimiento sale del directorio y del mapa. No se borra nada
+    // (RNF-08). Los errores vuelven a AccionCuenta, que los muestra.
+    async function cambiarCuenta(registro, suspender, motivo) {
 
         setError("");
         setMensaje("");
 
         if (!registro.userId) {
-
-            setError("Este registro no tiene una cuenta asociada.");
-
-            return;
+            throw new Error("Este registro no tiene una cuenta asociada.");
         }
 
-        try {
+        if (suspender) {
 
-            if (suspender) {
+            await suspenderResponsable(registro.userId, motivo);
 
-                await suspenderServicio(
-                    registro.id,
-                    registro.userId
-                );
+        } else {
 
-                setMensaje(
-                    "Cuenta suspendida. El responsable ya no puede " +
-                    "iniciar sesión y el establecimiento salió del " +
-                    "directorio y del mapa."
-                );
-
-            } else {
-
-                await reactivarServicio(
-                    registro.id,
-                    registro.userId
-                );
-
-                setMensaje(
-                    "Cuenta reactivada. Si el establecimiento está " +
-                    "verificado, volvió al directorio y al mapa."
-                );
-            }
-
-            await cargarDatos();
-
-        } catch (error) {
-
-            console.error(
-                "Error al cambiar el estado de la cuenta:",
-                error
-            );
-
-            setError("No se pudo cambiar el estado de la cuenta.");
+            await reactivarResponsable(registro.userId);
         }
+
+        await cargarDatos();
+
+        setMensaje(
+            (suspender ? "Cuenta suspendida: " : "Cuenta reactivada: ") +
+            registro.nombreComercio + ". " +
+            (suspender
+                ? "Su sesión se cerró y el establecimiento salió del " +
+                  "directorio y del mapa."
+                : "Si el establecimiento está verificado, volvió al " +
+                  "directorio y al mapa.")
+        );
     }
 
     async function decidir(servicio, estado) {
@@ -290,6 +290,14 @@ function GestionServicios() {
 
     const filtrados = servicios.filter((servicio) => {
 
+        if (idEnfocado !== "" && servicio.id !== idEnfocado) {
+            return false;
+        }
+
+        if (!cumpleFiltroVisibilidad(servicio, filtroVisibilidad)) {
+            return false;
+        }
+
         if (
             filtroEstado !== "" &&
             servicio.estadoVerificacion !== filtroEstado
@@ -360,6 +368,28 @@ function GestionServicios() {
                 </header>
 
 
+                {idEnfocado !== "" && (
+
+                    <div className="admin-enfoque">
+
+                        <span>
+                            Mostrando el establecimiento que abriste desde
+                            el directorio público.
+                        </span>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setParametros({});
+                                setFiltroEstado("Pendiente_Verificacion");
+                            }}
+                        >
+                            Ver todos los establecimientos
+                        </button>
+
+                    </div>
+                )}
+
                 <BarraFiltros
                     busqueda={busqueda}
                     alBuscar={setBusqueda}
@@ -376,6 +406,13 @@ function GestionServicios() {
                                 { valor: "Verificado", texto: "Verificados" },
                                 { valor: "Rechazado", texto: "Rechazados" }
                             ]
+                        },
+                        {
+                            id: "visibilidad",
+                            etiqueta: "Visibilidad",
+                            valor: filtroVisibilidad,
+                            alCambiar: setFiltroVisibilidad,
+                            opciones: OPCIONES_VISIBILIDAD
                         },
                         {
                             id: "categoria",
@@ -637,39 +674,26 @@ function GestionServicios() {
                                     </strong>
                                 </div>
 
-                                <div>
-                                    <span>Estado de la cuenta</span>
-                                    <strong
-                                        className={
-                                            estadoCuentaDe(servicio.userId) === "Activo"
-                                                ? "admin-dueno-activo"
-                                                : "admin-dueno-suspendido"
-                                        }
-                                    >
-                                        {estadoCuentaDe(servicio.userId)}
-                                    </strong>
-                                </div>
-
-                                {estadoCuentaDe(servicio.userId) === "Activo" ? (
-
-                                    <button
-                                        type="button"
-                                        className="admin-dueno-suspender"
-                                        onClick={() => cambiarCuenta(servicio, true)}
-                                    >
-                                        Suspender cuenta
-                                    </button>
-
-                                ) : (
-
-                                    <button
-                                        type="button"
-                                        className="admin-dueno-reactivar"
-                                        onClick={() => cambiarCuenta(servicio, false)}
-                                    >
-                                        Reactivar cuenta
-                                    </button>
-                                )}
+                                <AccionCuenta
+                                    idCampo={servicio.id}
+                                    registro={servicio}
+                                    estadoCuenta={estadoCuentaDe(servicio.userId)}
+                                    motivoSuspension={duenos[servicio.userId].motivoSuspension}
+                                    fechaSuspension={duenos[servicio.userId].fechaSuspension}
+                                    sustantivo="establecimiento"
+                                    efectoSuspension={
+                                        "La persona responsable no podrá iniciar " +
+                                        "sesión y, si está conectada, su sesión se " +
+                                        "cerrará. El establecimiento saldrá del " +
+                                        "directorio y del mapa de servicios."
+                                    }
+                                    alSuspender={(motivo) =>
+                                        cambiarCuenta(servicio, true, motivo)
+                                    }
+                                    alReactivar={() =>
+                                        cambiarCuenta(servicio, false)
+                                    }
+                                />
 
                             </div>
 

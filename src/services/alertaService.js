@@ -65,9 +65,18 @@ export async function obtenerAlertasActivas() {
 
     resultado.forEach((documento) => {
 
+        const datos = documento.data();
+
+        // Las alertas de una cuenta suspendida salen del muro público
+        // (moderacionService las marca activo: false). Se filtra en
+        // memoria para no exigir un índice compuesto.
+        if (datos.activo === false) {
+            return;
+        }
+
         alertas.push({
             id: documento.id,
-            ...documento.data()
+            ...datos
         });
     });
 

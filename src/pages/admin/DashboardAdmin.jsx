@@ -185,14 +185,14 @@ function DashboardAdmin() {
                             <strong>
                                 {pendiente(
                                     indicadores
-                                        ? indicadores.mascotasTotal
+                                        ? indicadores.mascotasEnCatalogo
                                         : 0
                                 )}
                             </strong>
                         </div>
 
                         <p>
-                            Registros activos en el catálogo público.
+                            Disponibles o en proceso, de refugios visibles.
                         </p>
 
                     </div>
@@ -245,14 +245,14 @@ function DashboardAdmin() {
                         <article className="admin-card admin-card-primary">
                             <div className="admin-card-top">
                                 <div className="admin-card-number">00</div>
-                                <span className="admin-card-status">NUEVO</span>
+                                <span className="admin-card-status">SUPERVISIÓN</span>
                             </div>
                             <div className="admin-card-content">
                                 <h3>Solicitudes de adopción</h3>
-                                <p>Revisa las respuestas de los adoptantes y acepta o rechaza solicitudes desde la web.</p>
+                                <p>Consulta todas las solicitudes y su estado. La evaluación la hace cada refugio.</p>
                             </div>
                             <button className="admin-card-action" onClick={() => navigate("/admin/solicitudes")}>
-                                Revisar solicitudes <span>→</span>
+                                Ver solicitudes <span>→</span>
                             </button>
                         </article>
 
