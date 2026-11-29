@@ -30,3 +30,7 @@ dist-ssr
 # Firebase
 .firebase
 firebase-debug.log
+
+# Nota de contexto para Claude Code: es una nota de trabajo local,
+# no forma parte del entregable del proyecto.
+CLAUDE.md
