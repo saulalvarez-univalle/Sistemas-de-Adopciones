@@ -32,7 +32,7 @@ const ACCESOS_POR_ROL = {
     ],
     "Albergue/Refugio": [
         { ruta: "/panel", texto: "Mi panel" },
-        { ruta: "/albergue", texto: "Mi albergue" },
+        { ruta: "/albergue", texto: "Mi refugio" },
         { ruta: "/mis-mascotas", texto: "Mis mascotas" },
         { ruta: "/solicitudes-albergue", texto: "Solicitudes recibidas" }
     ],
@@ -161,7 +161,7 @@ function MenuUsuario({ perfil, sinLeer, alCerrarSesion, alNavegar }) {
                     </strong>
 
                     <small>
-                        {rol}
+                        {rol === "Albergue/Refugio" ? "Refugio" : rol}
                     </small>
 
                 </span>
@@ -184,7 +184,7 @@ function MenuUsuario({ perfil, sinLeer, alCerrarSesion, alNavegar }) {
                         </strong>
 
                         <span>
-                            {rol}
+                            {rol === "Albergue/Refugio" ? "Refugio" : rol}
                         </span>
 
                     </div>

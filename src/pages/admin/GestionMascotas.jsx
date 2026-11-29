@@ -45,7 +45,7 @@ function GestionMascotas() {
     );
     const [filtroEspecie, setFiltroEspecie] = useState("");
     const [filtroPublicacion, setFiltroPublicacion] = useState(
-        idEnfocado || parametros.get("albergue") ? "" : "activas"
+        parametros.get("publicacion") === "catalogo" ? "catalogo" : idEnfocado || parametros.get("albergue") ? "" : "activas"
     );
 
     const [cargando, setCargando] = useState(true);
@@ -222,6 +222,13 @@ function GestionMascotas() {
         }
 
         const retirada = mascota.activo === false;
+        const refugio = albergues.find(r => r.id === mascota.albergueId);
+        if (filtroPublicacion === "catalogo" && (
+            retirada || !refugio || refugio.activo === false ||
+            refugio.estadoVerificacion !== "Verificado" ||
+            !["Disponible", "En proceso"].includes(mascota.estadoAdopcion)
+        )) continue;
+
 
         if (filtroPublicacion === "activas" && retirada) {
             continue;
@@ -338,7 +345,8 @@ function GestionMascotas() {
                             valor: filtroPublicacion,
                             alCambiar: setFiltroPublicacion,
                             opciones: [
-                                { valor: "activas", texto: "Publicadas" },
+                                { valor: "catalogo", texto: "Visibles en el catálogo" },
+                                { valor: "activas", texto: "Registros activos" },
                                 { valor: "retiradas", texto: "Retiradas" },
                                 { valor: "", texto: "Todas" }
                             ]

@@ -298,7 +298,7 @@ function SolicitudesAlbergue() {
                         </span>
 
                         <strong>
-                            Todavía no registraste tu albergue
+                            Todavía no registraste tu refugio
                         </strong>
 
                         <p>
@@ -310,7 +310,7 @@ function SolicitudesAlbergue() {
                             to="/albergue"
                             className="solicitud-volver"
                         >
-                            Registrar mi albergue
+                            Registrar mi refugio
                         </Link>
 
                     </div>

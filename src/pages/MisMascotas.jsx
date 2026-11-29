@@ -519,7 +519,7 @@ function MisMascotas() {
                         </div>
 
                         <h2>
-                            Todavía no registraste tu albergue
+                            Todavía no registraste tu refugio
                         </h2>
 
                         <p>
@@ -533,7 +533,7 @@ function MisMascotas() {
                             className="mascotas-admin-primary"
                             onClick={() => navigate("/albergue")}
                         >
-                            Registrar mi albergue
+                            Registrar mi refugio
                         </button>
 
                     </div>
@@ -559,14 +559,14 @@ function MisMascotas() {
                         </div>
 
                         <h2>
-                            Tu albergue todavía no está verificado
+                            Tu refugio todavía no está verificado
                         </h2>
 
                         <p>
                             Solo los refugios verificados por la
                             administración pueden publicar mascotas.
                             Puedes consultar el estado de tu solicitud
-                            desde la sección Mi albergue.
+                            desde la sección Mi refugio.
                         </p>
 
                         <button

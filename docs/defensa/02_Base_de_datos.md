@@ -89,7 +89,7 @@ El sistema suele filtrar y contar en memoria por su volumen pequeño. Algunas co
 | municipios | 56 |
 | especies | 9, de las que 8 están activas |
 
-Hay 189 documentos y 32 cuentas de Authentication. Los números cambian al usar el sistema. Inicialmente se muestran 10 refugios, 10 establecimientos, 23 mascotas y 5 alertas activas. Las entidades y personas son ficticias; los puntos del mapa son aproximaciones municipales y los teléfonos de ejemplo no son contactos reales.
+Hay 189 documentos y 32 cuentas de Authentication. Los números cambian al usar el sistema. Inicialmente se muestran 10 refugios, 10 establecimientos, 23 mascotas y 5 alertas activas. Las entidades y personas son ficticias; los puntos del mapa son aproximaciones municipales y los teléfonos de ejemplo son aleatorios y no se verificó su titularidad; no deben contactarse.
 
 ## Fuentes técnicas
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -112,7 +112,7 @@ function DashboardAdmin() {
 
                 <section className="admin-overview">
 
-                    <div className="admin-overview-card">
+                    <Link to="/admin/verificaciones" className="admin-overview-card">
 
                         <div className="admin-overview-top">
                             <span>
@@ -142,14 +142,14 @@ function DashboardAdmin() {
                             tu revisión.
                         </p>
 
-                    </div>
+                    </Link>
 
 
-                    <div className="admin-overview-card">
+                    <Link to="/moderacion" className="admin-overview-card">
 
                         <div className="admin-overview-top">
                             <span>
-                                REPORTES SIN RESOLVER
+                                DENUNCIAS SIN RESOLVER
                             </span>
 
                             <strong
@@ -172,10 +172,10 @@ function DashboardAdmin() {
                             Denuncias de la comunidad en espera.
                         </p>
 
-                    </div>
+                    </Link>
 
 
-                    <div className="admin-overview-card">
+                    <Link to="/gestion-mascotas?publicacion=catalogo" className="admin-overview-card">
 
                         <div className="admin-overview-top">
                             <span>
@@ -195,10 +195,10 @@ function DashboardAdmin() {
                             Disponibles o en proceso, de refugios visibles.
                         </p>
 
-                    </div>
+                    </Link>
 
 
-                    <div className="admin-overview-card">
+                    <Link to="/admin/solicitudes?estado=Concretada" className="admin-overview-card">
 
                         <div className="admin-overview-top">
                             <span>
@@ -218,7 +218,7 @@ function DashboardAdmin() {
                             Mascotas que ya están en un hogar.
                         </p>
 
-                    </div>
+                    </Link>
 
                 </section>
 
@@ -276,7 +276,7 @@ function DashboardAdmin() {
                             <div className="admin-card-content">
 
                                 <h3>
-                                    Albergues
+                                    Refugios
                                 </h3>
 
                                 <p>
@@ -294,7 +294,7 @@ function DashboardAdmin() {
                                     navigate("/gestion-albergues");
                                 }}
                             >
-                                Gestionar albergues
+                                Gestionar refugios
                                 <span>
                                     →
                                 </span>

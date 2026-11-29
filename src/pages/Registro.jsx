@@ -347,7 +347,7 @@ function Registro() {
                                 </option>
 
                                 <option value="Albergue/Refugio">
-                                    Albergue / Refugio
+                                    Refugio
                                 </option>
 
                                 <option value="Servicio">

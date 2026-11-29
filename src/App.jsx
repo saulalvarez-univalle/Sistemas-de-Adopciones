@@ -1,3 +1,4 @@
+import VerificacionesPendientes from "./pages/admin/VerificacionesPendientes";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -71,6 +72,10 @@ function App() {
             <Routes>
 
                 <Route path="/" element={<Home />} />
+
+                <Route path="/admin/verificaciones" element={
+                    <AdminRoute><VerificacionesPendientes /></AdminRoute>
+                } />
 
                 <Route path="/registro" element={<Registro />} />
 
