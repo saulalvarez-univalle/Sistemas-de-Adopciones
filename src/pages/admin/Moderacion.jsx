@@ -343,7 +343,7 @@ function Moderacion() {
                             <div>
 
                                 <span className="moderacion-tipo">
-                                    {denuncia.tipoContenido}
+                                    {denuncia.tipoContenido === "Albergue" ? "Refugio" : denuncia.tipoContenido}
                                 </span>
 
                                 <h2>
@@ -382,7 +382,7 @@ function Moderacion() {
                                         {autores[denuncia.contenidoUserId]
                                             .nombreCompleto}
                                         {" · "}
-                                        {autores[denuncia.contenidoUserId].rol}
+                                        {autores[denuncia.contenidoUserId].rol === "Albergue/Refugio" ? "Refugio" : autores[denuncia.contenidoUserId].rol}
                                     </strong>
                                 </div>
 
@@ -490,7 +490,7 @@ function Moderacion() {
                                     <div>
 
                                         <span className="moderacion-tipo">
-                                            {denuncia.tipoContenido}
+                                            {denuncia.tipoContenido === "Albergue" ? "Refugio" : denuncia.tipoContenido}
                                         </span>
 
                                         <h2>
