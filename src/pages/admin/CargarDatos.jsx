@@ -1,5 +1,4 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -12,6 +11,8 @@ import "../../styles/admin.css";
 
 import Cargando from "../../components/Cargando";
 
+import Volver from "../../components/Volver";
+
 const NOMBRES = {
     departamentos: "Departamentos",
     municipios: "Municipios",
@@ -19,8 +20,6 @@ const NOMBRES = {
 };
 
 function CargarDatos() {
-
-    const navigate = useNavigate();
 
     const { perfil } = useAuth();
 
@@ -131,12 +130,15 @@ function CargarDatos() {
 
             <section className="admin-container">
 
+                <Volver />
+
+
                 <header className="admin-header">
 
                     <div className="admin-header-main">
 
                         <span className="admin-label">
-                            RED HUELLA / CATÁLOGOS BASE
+                            RED HUELLA · CATÁLOGOS BASE
                         </span>
 
                         <h1>
@@ -266,34 +268,6 @@ function CargarDatos() {
 
                         </article>
 
-                        <article className="admin-card">
-
-                            <div className="admin-card-top">
-                                <div className="admin-card-number">02</div>
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Volver al panel
-                                </h3>
-
-                                <p>
-                                    Regresa a las herramientas de
-                                    administración del sistema.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => navigate("/admin")}
-                            >
-                                Ir al panel
-                                <span>→</span>
-                            </button>
-
-                        </article>
 
                     </div>
 

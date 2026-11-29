@@ -1,98 +1,255 @@
-# Red Huella - Documento de base de datos
+# Red Huella — Documento de base de datos
 
-## Modelo y relaciones
+- Motor: Google Cloud Firestore, una base de datos NoSQL **documental**.
+- Versión del documento: 28 de noviembre de 2026.
+- Reemplaza al "Manual de Base de Datos" anterior. Este documento corrige
+  su afirmación de que Firestore no puede contar (ver la sección 6).
 
-El sistema utiliza Cloud Firestore como base documental. Una colección reúne documentos con campos y un identificador. La aplicación guarda referencias como cadenas. No son claves foráneas SQL: las reglas y los servicios comprueban relaciones en operaciones concretas.
+---
 
-![Relaciones principales](diagrama-relaciones.svg)
+## 1. Firestore como base documental
 
-El diagrama muestra las referencias principales. La versión candidata agrega además el enlace inverso mascotas.solicitudAprobadaId hacia solicitudes_adopcion para identificar la solicitud ganadora.
+| Concepto relacional | En Firestore |
+|---|---|
+| Tabla | Colección |
+| Fila | Documento (un objeto JSON con un ID) |
+| Columna | Campo. Cada documento puede tener campos distintos |
+| Clave foránea | **No existe.** Un documento guarda el ID de otro como texto, y nadie comprueba que ese documento exista |
+| JOIN | No existe. Se lee una colección y luego la otra, o se copia el dato necesario (desnormalización) |
+| `ON DELETE CASCADE` | No existe. Por eso el sistema nunca borra: usa borrado lógico |
+| Restricciones y permisos | Reglas de seguridad (`firestore.rules`), evaluadas en el servidor en cada lectura y escritura |
 
-## Colecciones y campos utilizados
+Las relaciones de este documento son **lógicas**: las mantiene la
+aplicación y las comprueban las reglas, no el motor.
 
-### users
+---
 
-El ID del documento es el UID de Authentication. Campos: uid, nombreCompleto, email, telefono, rol, estadoCuenta, departamentoId, municipioId y fechaRegistro. fotoPerfilUrl es opcional. Los campos de moderación son motivoSuspension, fechaSuspension y fechaReactivacion. Las fechas son Timestamp. No contiene contraseñas.
+## 2. Diagrama
 
-### albergues
+![Colecciones y referencias](diagrama-relaciones.svg)
 
-userId referencia al responsable en users. nombreRefugio, descripcion, direccion, telefonoContacto y horariosAtencion son textos. departamentoId y municipioId referencian catálogos; latitud y longitud son números. logoUrl contiene una URL. estadoVerificacion puede ser Pendiente_Verificacion, Verificado o Rechazado. activo es booleano. También se guardan fechaSolicitud, motivoRechazo y los últimos datos de suspensión.
+---
 
-### servicios
+## 3. Colecciones y campos
 
-userId, nombreComercio, categoria, descripcion, serviciosOfrecidos, horarioAtencion, telefono, telefonoEmergencias, departamentoId, municipioId, direccion, latitud, longitud y fotoUrl. serviciosOfrecidos es un array de textos, no una cadena. Comparte con albergues los campos de verificación, actividad, fechas y motivos. Las categorías son Veterinaria, Tienda de mascotas y Peluquería canina y felina.
+Convenciones de esta sección:
 
-### mascotas
+- `?` marca un campo opcional (puede no existir en documentos antiguos).
+- Las fechas son `Timestamp` de Firestore (`serverTimestamp()` o `Date`).
+- Los ID son cadenas.
 
-albergueId referencia al refugio; especieId referencia al catálogo de especies. Campos: nombre, descripcion, raza, edadAproximada (años, número), edadCategoria, tamano, sexo, fotosUrls (array de URL), departamentoId, municipioId, estadoAdopcion, activo y fechaRegistro. Los estados son Disponible, En proceso, Adoptada y No disponible. edadCategoria se calcula a partir de la edad. En la versión candidata solicitudAprobadaId identifica la solicitud aprobada o concretada; queda vacío cuando se libera la reserva.
+### `users` (ID = UID de Firebase Authentication)
 
-### solicitudes_adopcion
+| Campo | Tipo | Notas |
+|---|---|---|
+| `uid` | string | Igual al ID del documento |
+| `nombreCompleto`, `email`, `telefono` | string | — |
+| `rol` | string | `Adoptante`, `Albergue/Refugio`, `Servicio`, `Admin` o `Superusuario` |
+| `estadoCuenta` | string | `Activo` o `Suspendido`. Sin el campo se considera `Activo` |
+| `departamentoId`, `municipioId` | string | Referencias a los catálogos (pueden estar vacías en las cuentas creadas desde Android) |
+| `fechaRegistro` | Timestamp | — |
+| `fotoPerfilUrl?` | string | — |
+| `motivoSuspension?`, `fechaSuspension?`, `fechaReactivacion?` | string, Timestamp | Historial de la última suspensión |
 
-adoptanteUserId, mascotaId y albergueId son referencias. datosSolicitante es un mapa con nombre, correo, teléfono, ubicación y respuestas sobre vivienda, cuidados y motivación. Se conserva la información declarada al solicitar aunque después cambie el perfil. estado es Pendiente, Aprobada, Rechazada, Cancelada o Concretada. Se guardan observacionesAlbergue, fechaSolicitud y, cuando corresponde, fechaRespuesta y fechaAdopcion.
+No hay contraseñas: las administra Firebase Authentication.
+
+### `albergues`
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `userId` | string | → `users` (responsable) |
+| `nombreRefugio`, `descripcion`, `direccion`, `telefonoContacto`, `horariosAtencion` | string | — |
+| `departamentoId`, `municipioId` | string | → catálogos |
+| `latitud`, `longitud` | number | Mapa |
+| `logoUrl?` | string | Cloudinary o enlace |
+| `estadoVerificacion` | string | `Pendiente_Verificacion`, `Verificado` o `Rechazado` |
+| `motivoRechazo` | string | Obligatorio al rechazar o al retirar la verificación |
+| `activo?` | boolean | Copia del estado de la cuenta responsable. `false` = suspendida |
+| `motivoSuspension?`, `fechaSuspension?` | string, Timestamp | — |
+| `fechaSolicitud` | Timestamp | — |
+
+### `servicios` (veterinarias, tiendas y peluquerías)
+
+Igual patrón que `albergues`. Además: `categoria`, `nombreComercio`,
+`serviciosOfrecidos` (array de string), `horarioAtencion`, `telefono`,
+`telefonoEmergencias?` y `fotoUrl?`.
+
+### `mascotas`
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `albergueId` | string | → `albergues` |
+| `nombre`, `descripcion`, `raza` | string | — |
+| `especieId` | string | → `especies` |
+| `edadAproximada` | number | Años |
+| `edadCategoria` | string | Calculada: Cachorro, Joven, Adulto o Senior |
+| `tamano`, `sexo` | string | — |
+| `fotosUrls` | array de string | — |
+| `departamentoId`, `municipioId` | string | **Copia** de los del refugio |
+| `estadoAdopcion` | string | `Disponible`, `En proceso`, `Adoptada` o `No disponible` |
+| `solicitudAprobadaId?` | string | ID de la solicitud aprobada o concretada; vacío si no hay. Lo escribe la misma transacción que cambia la solicitud |
+| `activo` | boolean | `false` = publicación retirada (baja lógica) |
+| `fechaRegistro` | Timestamp | — |
+
+### `solicitudes_adopcion`
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `adoptanteUserId` | string | → `users` |
+| `mascotaId` | string | → `mascotas` |
+| `albergueId` | string | → `albergues` (copia: tiene que ser el de la mascota, y las reglas lo verifican) |
+| `datosSolicitante` | map | Nombre, teléfono, correo, vivienda, espacio, otras mascotas, personas, experiencia y motivación |
+| `estado` | string | `Pendiente`, `Aprobada`, `Rechazada`, `Cancelada` o `Concretada` |
+| `observacionesAlbergue` | string | Respuesta o motivo |
+| `fechaSolicitud` | Timestamp | — |
+| `fechaRespuesta?`, `fechaAdopcion?` | Timestamp | — |
 
 ### Otras colecciones
 
 | Colección | Campos principales |
 |---|---|
-| favoritos | userId, mascotaId, fechaAgregado |
-| notificaciones | userId, titulo, mensaje, tipo, leido, fechaCreacion |
-| denuncias | denuncianteUserId, tipoContenido, contenidoReferenciaId, contenidoUserId, contenidoTitulo, motivo, observaciones, estadoDenuncia, resolucion, fechaDenuncia y fechaResolucion opcional |
-| alertas_perdidas | userId, tipoAlerta, nombreMascota, especieId, descripcion, departamentoId, municipioId, zonaExtravio, fechaSuceso, telefonoContacto, fotoUrl, estadoAlerta, activo y fechaPublicacion |
-| especies | nombre y activo |
-| departamentos | nombre |
-| municipios | nombre, departamentoId y activo |
+| `favoritos` | `userId`, `mascotaId`, `fechaAgregado` |
+| `notificaciones` | `userId`, `titulo`, `mensaje`, `tipo` (Solicitud, Adopcion, Verificacion o Moderacion), `leido`, `fechaCreacion` |
+| `denuncias` | `denuncianteUserId`, `tipoContenido` (Mascota, Albergue, Servicio o Alerta), `contenidoReferenciaId`, `contenidoUserId`, `contenidoTitulo`, `motivo`, `observaciones`, `estadoDenuncia` (Pendiente, Desestimada o Resuelta), `resolucion`, `fechaDenuncia` |
+| `alertas_perdidas` | `userId`, `tipoAlerta` (Perdida o Encontrada), `nombreMascota`, `especieId`, `descripcion`, `departamentoId`, `municipioId`, `zonaExtravio`, `fechaSuceso`, `telefonoContacto`, `fotoUrl`, `estadoAlerta` (Activa o Resuelta), `activo?`, `fechaPublicacion` |
+| `especies` | `nombre`, `activo` |
+| `departamentos` | `nombre` (ID legible: `cochabamba`) |
+| `municipios` | `nombre`, `departamentoId`, `activo` |
 
-fechaSuceso de una alerta es una cadena de fecha YYYY-MM-DD, procedente del formulario. No debe confundirse con fechaPublicacion, que es Timestamp. Los documentos sembrados incluyen esDemostracion y loteDemo, únicamente para identificar el conjunto ficticio.
+---
 
-## Desnormalización
+## 4. Desnormalización deliberada
 
-La mascota copia departamentoId y municipioId para filtrar. La solicitud copia albergueId para consultar por refugio. activo en las organizaciones copia el estado del responsable para que el listado público no necesite leer perfiles privados. moderacionService modifica cuenta y publicaciones relacionadas en un mismo lote.
+| Dato copiado | Dónde | Por qué |
+|---|---|---|
+| `departamentoId`, `municipioId` del refugio | `mascotas` | Filtrar el catálogo por zona sin leer los refugios |
+| `albergueId` de la mascota | `solicitudes_adopcion` | Que el refugio liste sus solicitudes con una sola consulta, y que las reglas comprueben la propiedad |
+| Estado de la cuenta (`activo`) | `albergues`, `servicios`, `alertas_perdidas` | El visitante no puede leer `users`. Sin esta copia, ninguna consulta pública sabría si el responsable está suspendido |
+| `datosSolicitante` | `solicitudes_adopcion` | La solicitud conserva lo que la persona declaró en ese momento, aunque después edite su perfil |
 
-El vínculo solicitudAprobadaId permite que las reglas candidatas validen la decisión y la mascota como una unidad. Una transacción reintenta si otra sesión modifica un documento leído antes de confirmar.
+**Riesgo de una copia:** que quede desactualizada. Por eso `activo` lo
+escribe un solo servicio (`moderacionService`), en el mismo lote atómico
+que cambia la cuenta.
 
-## Estados y responsabilidades
+---
 
-| Estado inicial | Acción | Responsable | Estado final y efecto |
+## 5. Roles, reglas, estados y borrado lógico
+
+### Visibilidad pública
+
+| Registro | Visible en público si… |
+|---|---|
+| Refugio o establecimiento | `estadoVerificacion == "Verificado"` y `activo != false` |
+| Mascota | `activo != false`, `estadoAdopcion` es Disponible o En proceso, y su refugio es visible |
+| Alerta | `estadoAlerta == "Activa"` y `activo != false` |
+
+### Ciclo de una solicitud (lo exigen las reglas)
+
+```
+Pendiente ──(refugio aprueba; la mascota debe estar Disponible)──► Aprobada ──(refugio concreta)──► Concretada
+    │                                                               │
+    ├──(refugio rechaza, con motivo)──► Rechazada ◄─(no se concretó)─┘
+    └──(adoptante cancela)──► Cancelada
+```
+
+Cada paso se guarda en una **transacción** de Firestore: la solicitud, la
+mascota y las demás solicitudes afectadas cambian juntas o no cambia
+ninguna. Las reglas comparan el estado final de ambos documentos
+(`getAfter`).
+
+Efectos sobre la mascota:
+
+- **Aprobar** → la mascota pasa a En proceso.
+- **No se concretó** → la mascota vuelve a Disponible.
+- **Concretar** → la mascota pasa a Adoptada, y las demás solicitudes
+  pendientes sobre ella se cierran con un aviso.
+
+### Quién puede qué (resumen de `firestore.rules`)
+
+| Colección | Leer | Crear | Modificar |
 |---|---|---|---|
-| Pendiente | Aprobar | Refugio propietario | Aprobada; mascota En proceso |
-| Pendiente | Rechazar | Refugio propietario | Rechazada, con motivo |
-| Pendiente | Cancelar | Adoptante propietario | Cancelada |
-| Aprobada | Concretar | Refugio propietario | Concretada; mascota Adoptada; cierre de otras pendientes |
-| Aprobada | No se concretó | Refugio propietario | Rechazada; mascota Disponible; reserva vacía |
+| `users` | El dueño o la administración | El dueño, solo con un rol común | El dueño, solo sus datos de contacto. El Admin, la suspensión de cuentas comunes. El Superusuario, los roles |
+| `albergues` / `servicios` | Público | Su rol, en estado Pendiente | El dueño sin tocar campos administrativos. La administración |
+| `mascotas` | Público | Refugio verificado y activo, en sus propios registros | El refugio dueño o la administración |
+| `solicitudes_adopcion` | El adoptante, el refugio destinatario y la administración | Adoptante activo, sobre una mascota Disponible | Adoptante (cancelar) y refugio (transiciones válidas) |
+| `favoritos` / `notificaciones` | El dueño (y la administración en notificaciones) | Cuenta activa | Notificaciones: solo `leido` |
+| `denuncias` | La administración y el denunciante | Cuenta activa | La administración, solo la resolución |
 
-La administración supervisa las solicitudes y modera cuentas. La interfaz habitual usa baja lógica. La sustitución de la semilla de demostración se realizó como mantenimiento excepcional con respaldo, no como una función de borrado ofrecida a los usuarios.
+En todas las escrituras protegidas, una **cuenta suspendida** queda
+rechazada.
 
-## Permisos y visibilidad
+### Borrado lógico (RNF-08)
 
-Los perfiles son privados para su dueño y la administración. Solicitudes: adoptante, refugio destinatario y administración. Favoritos son personales; avisos los consulta el destinatario y la administración. Denuncias las consulta el denunciante y la administración.
+`delete` está prohibido en usuarios, mascotas, solicitudes, alertas,
+notificaciones, denuncias y especies. Se usan `activo: false`, un cambio de
+estado o una suspensión. Los refugios y servicios solo los podría borrar el
+Superusuario, y la aplicación no lo hace.
 
-Refugios, servicios y mascotas son de lectura pública a nivel de reglas. La interfaz muestra organizaciones verificadas y activas; mascotas activas de refugios visibles que estén Disponibles o En proceso; y alertas Activas con activo distinto de false. Una ficha oculta no equivale a que su documento sea secreto por API.
+---
 
-## Consultas e índices
+## 6. Consultas: decisiones y la verdad sobre los conteos
 
-El sistema suele filtrar y contar en memoria por su volumen pequeño. Algunas consultas usan varios where de igualdad. No toda consulta con dos filtros necesita un índice compuesto: Firestore puede combinar índices de igualdad. El índice necesario depende de filtros y ordenación. Firestore también ofrece agregaciones count, sum y average; no debe afirmarse que no puede contar.
+- **Un solo `where()` por consulta, y el resto en memoria.** Combinar
+  filtros obliga a crear índices compuestos. Con el volumen actual, filtrar
+  en el navegador es más simple y no requiere desplegar índices.
+- **Las listas privadas filtran por el dueño** (por ejemplo,
+  `where("albergueId", "==", miAlbergue)`), porque las reglas rechazan una
+  consulta que podría devolver documentos ajenos.
+- **Conteos.** Firestore **sí ofrece consultas de agregación**: `count()`,
+  `sum()` y `average()`, con `getCountFromServer` y `getAggregateFromServer`
+  en el SDK web. El documento anterior decía lo contrario, y era un error.
+  Red Huella cuenta en memoria porque el panel ya necesita leer los datos
+  para otros indicadores y el volumen es pequeño. Si el volumen creciera,
+  lo correcto sería usar `count()` en el servidor.
 
-## Conjunto de demostración publicado
+---
 
-| Colección | Documentos |
-|---|---:|
-| users | 32 |
-| albergues | 12 |
-| servicios | 12 |
-| mascotas | 30 |
-| solicitudes_adopcion | 8 |
-| favoritos | 6 |
-| notificaciones | 8 |
-| alertas_perdidas | 6 |
-| denuncias | 1 |
-| departamentos | 9 |
-| municipios | 56 |
-| especies | 9, de las que 8 están activas |
+## 7. Ejemplos anónimos
 
-Hay 189 documentos y 32 cuentas de Authentication. Los números cambian al usar el sistema. Inicialmente se muestran 10 refugios, 10 establecimientos, 23 mascotas y 5 alertas activas. Las entidades y personas son ficticias; los puntos del mapa son aproximaciones municipales y los teléfonos de ejemplo son aleatorios y no se verificó su titularidad; no deben contactarse.
+> Todos los ejemplos son **ficticios**, tomados de los datos de prueba de
+> `pruebas/sembrar-emulador.mjs`. Ningún dato corresponde a una persona ni
+> a una organización real.
 
-## Fuentes técnicas
+**Refugio** (`albergues/alb-patitas`):
 
-https://firebase.google.com/docs/firestore/manage-data/transactions
+```json
+{
+  "userId": "uid-ficticio-refugio",
+  "nombreRefugio": "Refugio Patitas (prueba)",
+  "departamentoId": "cochabamba",
+  "municipioId": "cochabamba",
+  "latitud": -17.3895,
+  "longitud": -66.1568,
+  "estadoVerificacion": "Verificado",
+  "activo": true,
+  "motivoRechazo": ""
+}
+```
 
-https://firebase.google.com/docs/firestore/query-data/index-overview
+**Solicitud** (`solicitudes_adopcion/sol-bruno-toby`):
+
+```json
+{
+  "adoptanteUserId": "uid-ficticio-adoptante",
+  "mascotaId": "mas-toby",
+  "albergueId": "alb-patitas",
+  "estado": "Pendiente",
+  "observacionesAlbergue": "",
+  "datosSolicitante": {
+    "nombreCompleto": "Bruno Prueba Adoptante",
+    "tipoVivienda": "Casa",
+    "personasEnCasa": 3
+  }
+}
+```
+
+**Cuenta suspendida** (`users/uid-ficticio-refugio3`, campos relevantes):
+
+```json
+{
+  "rol": "Albergue/Refugio",
+  "estadoCuenta": "Suspendido",
+  "motivoSuspension": "Prueba: denuncia verificada sobre datos falsos.",
+  "fechaSuspension": "2026-11-28T23:50:00Z"
+}
+```

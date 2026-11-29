@@ -320,7 +320,7 @@
    así que se despliega en línea en vez de flotar.
 ========================================================= */
 
-@media (max-width: 1024px) {
+@media (max-width: 850px) {
 
     .menu-usuario {
         width: 100%;

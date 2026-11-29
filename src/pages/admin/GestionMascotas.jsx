@@ -18,6 +18,8 @@ import Cargando from "../../components/Cargando";
 
 import BarraFiltros from "../../components/BarraFiltros";
 
+import Volver from "../../components/Volver";
+
 // HU-26 (supervisión). El administrador no publica mascotas: eso es del
 // albergue. Lo que necesita es ver todo el catálogo de un vistazo y poder
 // intervenir cuando algo está mal publicado, por ejemplo tras resolver
@@ -289,6 +291,9 @@ function GestionMascotas() {
         <main className="reportes-page">
 
             <div className="reportes-container">
+
+                <Volver />
+
 
                 <header className="reportes-header">
 

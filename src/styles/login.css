@@ -623,3 +623,74 @@
     }
 
 }
+
+/* =========================================================
+   CAMPOS DEL REGISTRO
+   El formulario de registro comparte esta hoja con el inicio de
+   sesión, pero usa un selector, textos de ayuda y la casilla de
+   términos que no tenían estilo.
+========================================================= */
+
+.form-group select {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 13px;
+
+    background: #ffffff;
+
+    border: 1px solid #d7e0e2;
+    border-radius: 9px;
+
+    color: #263942;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.form-group select:focus-visible {
+    border-color: var(--color-primary);
+
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+
+    outline: none;
+}
+
+.form-group small {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--color-text-secondary);
+}
+
+.terms-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin: 6px 0 18px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: var(--color-text);
+
+    cursor: pointer;
+}
+
+.terms-check input {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+    accent-color: var(--color-primary);
+}

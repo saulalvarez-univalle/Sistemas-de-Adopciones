@@ -531,3 +531,19 @@ a.detalle-favorito {
 
     text-decoration: none;
 }
+
+
+/* Aviso de fotos ilustrativas (mascota sin fotos propias). */
+
+.detalle-foto-ilustrativa {
+    margin-top: 10px;
+
+    font-size: 13px;
+
+    color: var(--color-text-secondary);
+}
+
+.detalle-foto-ilustrativa a {
+    color: var(--color-primary);
+    font-weight: 700;
+}

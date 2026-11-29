@@ -1,0 +1,75 @@
+/* =========================================================
+   PÁGINA NO ENCONTRADA (404)
+========================================================= */
+
+.no-encontrada {
+    min-height: calc(100vh - 74px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 16px;
+
+    background: var(--color-background);
+}
+
+.no-encontrada-contenido {
+    max-width: 480px;
+
+    text-align: center;
+}
+
+.no-encontrada-codigo {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: var(--color-primary);
+}
+
+.no-encontrada h1 {
+    margin: 10px 0 12px;
+
+    font-size: 32px;
+
+    color: var(--color-primary-dark);
+}
+
+.no-encontrada p {
+    margin-bottom: 26px;
+
+    line-height: 1.6;
+
+    color: var(--color-text-secondary);
+}
+
+.no-encontrada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.no-encontrada-principal,
+.no-encontrada-secundaria {
+    padding: 12px 20px;
+
+    border-radius: var(--radius-sm);
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.no-encontrada-principal {
+    background: var(--color-primary);
+
+    color: #ffffff;
+}
+
+.no-encontrada-secundaria {
+    border: 1px solid var(--color-primary);
+
+    color: var(--color-primary);
+}

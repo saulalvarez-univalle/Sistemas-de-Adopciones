@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { nombreRol } from "../utils/estados";
+
 import "../styles/menu-usuario.css";
 
 // Los accesos propios de cada rol viven acá dentro, separados de los
@@ -8,28 +10,18 @@ import "../styles/menu-usuario.css";
 // con un administrador conectado, la barra llegaba a mostrar nueve
 // enlaces seguidos sin distinguir cuáles eran del sitio y cuáles de la
 // cuenta.
+// La administración tenía aquí sus nueve herramientas, las mismas que ya
+// muestra el panel administrativo. Ahora el menú solo lleva al panel y a
+// las dos bandejas que piden una decisión; el resto se abre desde el panel.
+const ACCESOS_ADMINISTRACION = [
+    { ruta: "/admin", texto: "Panel administrativo" },
+    { ruta: "/admin/verificaciones", texto: "Pendientes de verificar" },
+    { ruta: "/moderacion", texto: "Denuncias" }
+];
+
 const ACCESOS_POR_ROL = {
-    "Admin": [
-        { ruta: "/admin", texto: "Panel administrativo" },
-        { ruta: "/gestion-albergues", texto: "Gestionar refugios" },
-        { ruta: "/gestion-servicios", texto: "Gestionar establecimientos" },
-        { ruta: "/gestion-mascotas", texto: "Supervisar mascotas" },
-        { ruta: "/gestion-especies", texto: "Especies" },
-        { ruta: "/admin/solicitudes", texto: "Supervisar solicitudes" },
-        { ruta: "/moderacion", texto: "Moderación" },
-        { ruta: "/reportes", texto: "Reportes" }
-    ],
-    "Superusuario": [
-        { ruta: "/admin", texto: "Panel administrativo" },
-        { ruta: "/gestion-albergues", texto: "Gestionar refugios" },
-        { ruta: "/gestion-servicios", texto: "Gestionar establecimientos" },
-        { ruta: "/gestion-mascotas", texto: "Supervisar mascotas" },
-        { ruta: "/gestion-especies", texto: "Especies" },
-        { ruta: "/admin/solicitudes", texto: "Supervisar solicitudes" },
-        { ruta: "/moderacion", texto: "Moderación" },
-        { ruta: "/reportes", texto: "Reportes" },
-        { ruta: "/cargar-datos", texto: "Catálogos base" }
-    ],
+    "Admin": ACCESOS_ADMINISTRACION,
+    "Superusuario": ACCESOS_ADMINISTRACION,
     "Albergue/Refugio": [
         { ruta: "/panel", texto: "Mi panel" },
         { ruta: "/albergue", texto: "Mi refugio" },
@@ -161,7 +153,7 @@ function MenuUsuario({ perfil, sinLeer, alCerrarSesion, alNavegar }) {
                     </strong>
 
                     <small>
-                        {rol === "Albergue/Refugio" ? "Refugio" : rol}
+                        {nombreRol(rol)}
                     </small>
 
                 </span>
@@ -184,7 +176,7 @@ function MenuUsuario({ perfil, sinLeer, alCerrarSesion, alNavegar }) {
                         </strong>
 
                         <span>
-                            {rol === "Albergue/Refugio" ? "Refugio" : rol}
+                            {nombreRol(rol)}
                         </span>
 
                     </div>

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import { fotoPorEspecie } from "../utils/fotosEspecies";
+
 function TarjetaMascota({
     mascota,
     nombreEspecie,
@@ -11,7 +13,7 @@ function TarjetaMascota({
     const foto =
         mascota.fotosUrls && mascota.fotosUrls.length > 0
             ? mascota.fotosUrls[0]
-            : "/imagenes/hero-mascota.png";
+            : fotoPorEspecie(nombreEspecie);
 
     return (
         <article className="mascota-card">

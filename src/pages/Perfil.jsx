@@ -12,6 +12,10 @@ import {
     obtenerMunicipios
 } from "../services/territorioService";
 
+import Volver from "../components/Volver";
+
+import { nombreRol } from "../utils/estados";
+
 function Perfil() {
 
     const navigate = useNavigate();
@@ -288,6 +292,9 @@ function Perfil() {
 
             <section className="profile-container">
 
+                <Volver />
+
+
                 <div className="profile-header">
 
                     <div>
@@ -305,13 +312,6 @@ function Perfil() {
                         </p>
 
                     </div>
-
-                    <button
-                        className="profile-back"
-                        onClick={() => navigate("/panel")}
-                    >
-                        Volver al panel
-                    </button>
 
                 </div>
 
@@ -516,9 +516,7 @@ function Perfil() {
 
                                 <input
                                     type="text"
-                                    value={
-                                        perfil?.rol || ""
-                                    }
+                                    value={nombreRol(perfil?.rol)}
                                     disabled
                                 />
 

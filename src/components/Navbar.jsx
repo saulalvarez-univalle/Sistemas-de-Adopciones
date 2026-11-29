@@ -59,7 +59,9 @@ function Navbar() {
 
         cargarContador();
 
-    }, [usuarioFirebase]);
+        // También al cambiar de página: así el número baja después de leer
+        // los avisos en /notificaciones, sin tener que recargar.
+    }, [usuarioFirebase, location.pathname]);
 
     function cerrarMenu() {
         setMenuAbierto(false);
@@ -98,6 +100,8 @@ function Navbar() {
                 </Link>
 
                 <button
+                    type="button"
+                    aria-expanded={menuAbierto}
                     className="navbar-menu-button"
                     onClick={() => {
                         setMenuAbierto(!menuAbierto);

@@ -34,6 +34,8 @@ import Cargando from "../components/Cargando";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import Volver from "../components/Volver";
+
 const FORMULARIO_VACIO = {
     nombre: "",
     descripcion: "",
@@ -620,6 +622,9 @@ function MisMascotas() {
         <main className="mascotas-admin-page">
 
             <div className="mascotas-admin-container">
+
+                <Volver />
+
 
                 <header className="mascotas-admin-header">
 
@@ -1244,8 +1249,8 @@ function MisMascotas() {
                                         <button
                                             type="button"
                                             className="mascotas-admin-baja"
-                                                    disabled={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)}
-                                                    title={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion) ? "Gestiona primero la solicitud de adopción" : undefined}
+                                            disabled={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)}
+                                            title={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion) ? "Gestiona primero la solicitud de adopción" : undefined}
                                             onClick={() =>
                                                 darDeBaja(mascota)
                                             }
