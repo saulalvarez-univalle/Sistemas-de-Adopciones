@@ -48,7 +48,12 @@ impreso o abierto en el celular de quien no está exponiendo.
    publicar", `npm run publicar:demo`. Pide la contraseña de demostración
    (archivo privado de accesos). Agrega 10 mascotas: aves, cobayos,
    hámsters, reptiles, una coneja y una gata. Si un correo de refugio no
-   coincide, se corrige en `pruebas/mascotas-demo.json`.
+   coincide, se corrige en `pruebas/mascotas-demo.json`. Ya hecho el 29-11.
+   **Completar las razas** de las 30 mascotas originales (decían "Sin
+   especificar"): `npm run razas:demo -- --probar` y luego
+   `npm run razas:demo`. Pide la contraseña de `admin@redhuella.test`.
+   Sirve para mostrar en vivo que el buscador de "Mis mascotas" filtra
+   por raza (por ejemplo, "pastor" o "mestiz").
 3. **Estado de los datos antes de la defensa:**
    - Luna está Disponible en el Refugio Colitas del Valle (Tiquipaya);
    - Bruno tiene una solicitud pendiente por Luna;
