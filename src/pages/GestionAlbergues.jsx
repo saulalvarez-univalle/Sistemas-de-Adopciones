@@ -49,6 +49,8 @@ import {
     obtenerMunicipios
 } from "../services/territorioService";
 
+import Volver from "../components/Volver";
+
 
 const iconoMarcador = new L.Icon({
     iconUrl: icono,
@@ -569,6 +571,9 @@ function GestionAlbergues() {
 
             <section className="shelter-admin-container">
 
+                <Volver />
+
+
                 <div className="shelter-admin-header">
 
                     <div>
@@ -617,7 +622,7 @@ function GestionAlbergues() {
                             type="button"
                             onClick={() => {
                                 setParametros({});
-                                setFiltroEstado("Pendiente_Verificacion");
+                                setFiltroEstado("");
                             }}
                         >
                             Ver todos los refugios

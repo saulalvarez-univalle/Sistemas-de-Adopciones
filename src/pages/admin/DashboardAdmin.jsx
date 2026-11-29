@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -10,9 +10,80 @@ import {
 
 import "../../styles/admin.css";
 
-function DashboardAdmin() {
+// Herramientas agrupadas por la tarea que resuelven. Antes eran ocho
+// tarjetas sueltas, numeradas y con la etiqueta "ACTIVO" en todas, en un
+// orden que no seguía ningún criterio. Agrupadas, el administrador ve
+// primero lo que requiere una decisión suya.
+const GRUPOS_HERRAMIENTAS = [
+    {
+        etiqueta: "DECISIONES",
+        titulo: "Verificación y moderación",
+        herramientas: [
+            {
+                ruta: "/gestion-albergues",
+                titulo: "Refugios",
+                descripcion: "Verifica registros nuevos, retira la verificación o suspende la cuenta responsable.",
+                accion: "Gestionar refugios"
+            },
+            {
+                ruta: "/gestion-servicios",
+                titulo: "Establecimientos",
+                descripcion: "Verifica veterinarias, tiendas y peluquerías antes de que aparezcan en el mapa.",
+                accion: "Gestionar establecimientos"
+            },
+            {
+                ruta: "/moderacion",
+                titulo: "Denuncias",
+                descripcion: "Resuelve los reportes de la comunidad y, si corresponde, suspende al responsable.",
+                accion: "Revisar denuncias"
+            }
+        ]
+    },
+    {
+        etiqueta: "SEGUIMIENTO",
+        titulo: "Supervisión",
+        herramientas: [
+            {
+                ruta: "/admin/solicitudes",
+                titulo: "Solicitudes de adopción",
+                descripcion: "Consulta todas las solicitudes y su estado. La evaluación la hace cada refugio.",
+                accion: "Ver solicitudes"
+            },
+            {
+                ruta: "/gestion-mascotas",
+                titulo: "Mascotas",
+                descripcion: "Revisa el catálogo completo y retira o devuelve una publicación.",
+                accion: "Supervisar mascotas"
+            },
+            {
+                ruta: "/reportes",
+                titulo: "Reportes",
+                descripcion: "Indicadores de gestión por rango de fechas, con descarga en CSV.",
+                accion: "Ver reportes"
+            }
+        ]
+    },
+    {
+        etiqueta: "CONFIGURACIÓN",
+        titulo: "Catálogos del sistema",
+        herramientas: [
+            {
+                ruta: "/gestion-especies",
+                titulo: "Especies",
+                descripcion: "Agrega especies o desactiva las que no se usan en las publicaciones.",
+                accion: "Gestionar especies"
+            },
+            {
+                ruta: "/cargar-datos",
+                titulo: "Catálogos base",
+                descripcion: "Carga inicial de departamentos, municipios y especies.",
+                accion: "Revisar catálogos"
+            }
+        ]
+    }
+];
 
-    const navigate = useNavigate();
+function DashboardAdmin() {
 
     const {
         perfil
@@ -51,6 +122,17 @@ function DashboardAdmin() {
     }, [cargarIndicadores]);
 
 
+    // "1 refugio", "3 refugios"; mientras carga, un guion.
+    function contar(valor, singular, plural) {
+
+        if (indicadores === null) {
+            return "—";
+        }
+
+        return valor + " " + (valor === 1 ? singular : plural);
+    }
+
+
     function pendiente(valor) {
 
         if (indicadores === null) {
@@ -71,7 +153,7 @@ function DashboardAdmin() {
                     <div className="admin-header-main">
 
                         <span className="admin-label">
-                            RED HUELLA / ADMINISTRACIÓN
+                            RED HUELLA · ADMINISTRACIÓN
                         </span>
 
                         <h1>
@@ -138,8 +220,10 @@ function DashboardAdmin() {
                         </div>
 
                         <p>
-                            Refugios y establecimientos esperando
-                            tu revisión.
+                            {contar(indicadores?.alberguesPendientes, "refugio", "refugios")}
+                            {" · "}
+                            {contar(indicadores?.serviciosPendientes, "establecimiento", "establecimientos")}
+                            {" "}esperando tu revisión.
                         </p>
 
                     </Link>
@@ -223,347 +307,60 @@ function DashboardAdmin() {
                 </section>
 
 
-                <section className="admin-section">
+                {GRUPOS_HERRAMIENTAS.map((grupo) => (
 
-                    <div className="admin-section-header">
+                    <section className="admin-section" key={grupo.titulo}>
 
-                        <div>
-                            <span className="admin-overline">
-                                ADMINISTRACIÓN
-                            </span>
+                        <div className="admin-section-header">
 
-                            <h2>
-                                Herramientas del sistema
-                            </h2>
+                            <div>
+                                <span className="admin-overline">
+                                    {grupo.etiqueta}
+                                </span>
+
+                                <h2>
+                                    {grupo.titulo}
+                                </h2>
+                            </div>
+
                         </div>
 
-                    </div>
+                        <div className="admin-cards">
 
+                            {grupo.herramientas.map((herramienta) => (
 
-                    <div className="admin-cards">
+                                <article
+                                    className="admin-card"
+                                    key={herramienta.ruta}
+                                >
 
-                        <article className="admin-card admin-card-primary">
-                            <div className="admin-card-top">
-                                <div className="admin-card-number">00</div>
-                                <span className="admin-card-status">SUPERVISIÓN</span>
-                            </div>
-                            <div className="admin-card-content">
-                                <h3>Solicitudes de adopción</h3>
-                                <p>Consulta todas las solicitudes y su estado. La evaluación la hace cada refugio.</p>
-                            </div>
-                            <button className="admin-card-action" onClick={() => navigate("/admin/solicitudes")}>
-                                Ver solicitudes <span>→</span>
-                            </button>
-                        </article>
+                                    <div className="admin-card-content">
 
+                                        <h3>
+                                            {herramienta.titulo}
+                                        </h3>
 
+                                        <p>
+                                            {herramienta.descripcion}
+                                        </p>
 
+                                    </div>
 
-                        <article className="admin-card admin-card-primary">
+                                    <Link
+                                        to={herramienta.ruta}
+                                        className="admin-card-action"
+                                    >
+                                        {herramienta.accion}
+                                        <span aria-hidden="true">→</span>
+                                    </Link>
 
-                            <div className="admin-card-top">
+                                </article>
+                            ))}
 
-                                <div className="admin-card-number">
-                                    01
-                                </div>
+                        </div>
 
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Refugios
-                                </h3>
-
-                                <p>
-                                    Revisa las solicitudes de registro y
-                                    administra los refugios ya verificados:
-                                    retira la verificación o suspende la
-                                    cuenta de su responsable.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/gestion-albergues");
-                                }}
-                            >
-                                Gestionar refugios
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                        <article className="admin-card">
-
-                            <div className="admin-card-top">
-
-                                <div className="admin-card-number">
-                                    02
-                                </div>
-
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Especies
-                                </h3>
-
-                                <p>
-                                    Administra el catálogo de especies
-                                    que estará disponible para los
-                                    diferentes procesos de adopción.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/gestion-especies");
-                                }}
-                            >
-                                Gestionar especies
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                        <article className="admin-card">
-
-                            <div className="admin-card-top">
-
-                                <div className="admin-card-number">
-                                    03
-                                </div>
-
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Catálogos base
-                                </h3>
-
-                                <p>
-                                    Carga los departamentos, municipios
-                                    y especies iniciales del sistema.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/cargar-datos");
-                                }}
-                            >
-                                Cargar datos
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                        <article className="admin-card">
-
-                            <div className="admin-card-top">
-
-                                <div className="admin-card-number">
-                                    04
-                                </div>
-
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Establecimientos
-                                </h3>
-
-                                <p>
-                                    Verifica las veterinarias, tiendas y
-                                    peluquerías, y administra las que ya
-                                    están en el directorio.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/gestion-servicios");
-                                }}
-                            >
-                                Gestionar establecimientos
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                        <article className="admin-card">
-
-                            <div className="admin-card-top">
-
-                                <div className="admin-card-number">
-                                    05
-                                </div>
-
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Moderación y cuentas
-                                </h3>
-
-                                <p>
-                                    Revisa los reportes de la comunidad
-                                    sobre publicaciones y suspende o
-                                    reactiva las cuentas responsables.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/moderacion");
-                                }}
-                            >
-                                Revisar reportes
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                        <article className="admin-card">
-
-                            <div className="admin-card-top">
-
-                                <div className="admin-card-number">
-                                    06
-                                </div>
-
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Mascotas
-                                </h3>
-
-                                <p>
-                                    Supervisa el catálogo completo,
-                                    corrige un estado mal cargado, y retira
-                                    o devuelve al catálogo cualquier
-                                    publicación.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/gestion-mascotas");
-                                }}
-                            >
-                                Gestionar mascotas
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                        <article className="admin-card admin-card-primary">
-
-                            <div className="admin-card-top">
-
-                                <div className="admin-card-number">
-                                    07
-                                </div>
-
-                                <span className="admin-card-status">
-                                    ACTIVO
-                                </span>
-
-                            </div>
-
-                            <div className="admin-card-content">
-
-                                <h3>
-                                    Reportes
-                                </h3>
-
-                                <p>
-                                    Indicadores de gestión, adopciones
-                                    mes a mes y cobertura territorial,
-                                    con descarga en CSV para informes.
-                                </p>
-
-                            </div>
-
-                            <button
-                                className="admin-card-action"
-                                onClick={() => {
-                                    navigate("/reportes");
-                                }}
-                            >
-                                Ver reportes
-                                <span>
-                                    →
-                                </span>
-                            </button>
-
-                        </article>
-
-
-                    </div>
-
-                </section>
+                    </section>
+                ))}
 
 
                 <section className="admin-information">

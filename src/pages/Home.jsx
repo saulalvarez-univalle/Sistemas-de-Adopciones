@@ -4,18 +4,10 @@ import "../styles/home.css";
 function Home() {
     const { usuarioFirebase, perfil } = useAuth();
 
-let rutaRefugios = "/refugios";
-
-if (
-    usuarioFirebase &&
-    perfil &&
-    (
-        perfil.rol === "Admin" ||
-        perfil.rol === "Superusuario"
-    )
-) {
-    rutaRefugios = "/gestion-albergues";
-}
+// La tarjeta "Refugios" lleva al directorio público para todos. Antes, a
+// la administración la mandaba a Gestión de refugios, distinto de lo que
+// hace el mismo enlace en la barra superior.
+const rutaRefugios = "/refugios";
 
 // Quien ya inició sesión no necesita "Crear mi cuenta": se le ofrece su
 // panel, el de administración o el de su rol.
@@ -141,8 +133,8 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
 
                 <div className="home-category-grid">
 
-                    <a
-                        href="#adopciones"
+                    <Link
+                        to="/mascotas"
                         className="home-category-card"
                     >
 
@@ -158,7 +150,7 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                         <div className="home-category-content">
 
                             <span className="home-category-icon">
-                                02
+                                01
                             </span>
 
                             <div>
@@ -178,13 +170,13 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
 
                         </div>
 
-                    </a>
+                    </Link>
 
 
                     <Link
-    to={rutaRefugios}
-    className="home-category-card"
->
+                        to={rutaRefugios}
+                        className="home-category-card"
+                    >
 
                         <div className="home-category-image">
 
@@ -198,7 +190,7 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                         <div className="home-category-content">
 
                             <span className="home-category-icon">
-                                03
+                                02
                             </span>
 
                             <div>
@@ -221,8 +213,8 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                     </Link>
 
 
-                    <a
-                        href="#servicios"
+                    <Link
+                        to="/servicios"
                         className="home-category-card"
                     >
 
@@ -238,7 +230,7 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                         <div className="home-category-content">
 
                             <span className="home-category-icon">
-                                04
+                                03
                             </span>
 
                             <div>
@@ -258,7 +250,48 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
 
                         </div>
 
-                    </a>
+                    </Link>
+
+                    <Link
+                        to="/alertas"
+                        className="home-category-card"
+                    >
+
+                        <div className="home-category-image">
+
+                            <img
+                                src="/imagenes/especies/perro-3.jpg"
+                                alt="Perro esperando a su familia"
+                            />
+
+                        </div>
+
+                        <div className="home-category-content">
+
+                            <span className="home-category-icon">
+                                04
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Mascotas perdidas
+                                </h3>
+
+                                <p>
+                                    Publica o busca mascotas perdidas
+                                    y encontradas.
+                                </p>
+
+                            </div>
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </div>
+
+                    </Link>
 
                 </div>
 
@@ -822,17 +855,21 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                         Explorar
                     </h3>
 
-                    <a href="#adopciones">
+                    <Link to="/mascotas">
                         Adopciones
-                    </a>
+                    </Link>
 
                     <Link to={rutaRefugios}>
-    Refugios
-</Link>
+                        Refugios
+                    </Link>
 
-                    <a href="#servicios">
+                    <Link to="/servicios">
                         Servicios
-                    </a>
+                    </Link>
+
+                    <Link to="/alertas">
+                        Mascotas perdidas
+                    </Link>
 
                 </div>
 
@@ -850,11 +887,6 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                     <a href="#nosotros">
                         Nosotros
                     </a>
-
-                    <Link to="/registro">
-                        Crear cuenta
-                    </Link>
-
                 </div>
 
 
@@ -864,17 +896,27 @@ const textoCuenta = usuarioFirebase ? "Ir a mi panel" : "Crear mi cuenta";
                         Cuenta
                     </h3>
 
-                    <Link to="/login">
-                        Iniciar sesión
-                    </Link>
+                    {usuarioFirebase ? (
 
-                    <Link to="/registro">
-                        Registrarse
-                    </Link>
+                        <Link to={rutaCuenta}>
+                            Ir a mi panel
+                        </Link>
 
-                    <Link to="/recuperar-password">
-                        Recuperar contraseña
-                    </Link>
+                    ) : (
+                        <>
+                            <Link to="/login">
+                                Iniciar sesión
+                            </Link>
+
+                            <Link to="/registro">
+                                Crear cuenta
+                            </Link>
+
+                            <Link to="/recuperar-password">
+                                Recuperar contraseña
+                            </Link>
+                        </>
+                    )}
 
                 </div>
 

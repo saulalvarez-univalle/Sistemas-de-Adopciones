@@ -2,8 +2,6 @@ import { useEffect, useState, useCallback } from "react";
 
 import { useSearchParams } from "react-router-dom";
 
-import { useAuth } from "../../context/AuthContext";
-
 import { obtenerPerfil } from "../../services/userService";
 
 import { formatearFecha } from "../../utils/fechas";
@@ -38,9 +36,9 @@ import {
     cumpleFiltroVisibilidad
 } from "../../utils/estados";
 
-function GestionServicios() {
+import Volver from "../../components/Volver";
 
-    const { perfil } = useAuth();
+function GestionServicios() {
 
     // Enlace directo desde el directorio público: ?id=ID muestra solo ese
     // establecimiento, en cualquier estado.
@@ -332,6 +330,9 @@ function GestionServicios() {
 
             <div className="servicio-container">
 
+                <Volver />
+
+
                 <header className="servicio-header">
 
                     <div>
@@ -381,7 +382,7 @@ function GestionServicios() {
                             type="button"
                             onClick={() => {
                                 setParametros({});
-                                setFiltroEstado("Pendiente_Verificacion");
+                                setFiltroEstado("");
                             }}
                         >
                             Ver todos los establecimientos
@@ -779,7 +780,7 @@ function GestionServicios() {
 
                             <p className="servicio-nota">
                                 Solo un administrador puede verificar un
-                                establecimiento. {perfil?.nombreCompleto}.
+                                establecimiento.
                             </p>
 
                         </div>

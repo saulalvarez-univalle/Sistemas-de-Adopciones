@@ -456,7 +456,7 @@ a {
 .home-category-grid {
     display: grid;
 
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
 
     gap: 22px;
 }
@@ -1362,5 +1362,16 @@ a {
         padding: 55px 24px;
 
         gap: 35px;
+    }
+}
+
+
+/* Cuatro accesos (adoptar, refugios, servicios y perdidas): dos columnas
+   en pantallas medianas antes de pasar a una sola en el celular. */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+
+    .home-category-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }

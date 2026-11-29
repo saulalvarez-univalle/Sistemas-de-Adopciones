@@ -21,6 +21,10 @@ import Cargando from "../../components/Cargando";
 
 import BarraFiltros from "../../components/BarraFiltros";
 
+import Volver from "../../components/Volver";
+
+import { nombreTipoContenido } from "../../utils/estados";
+
 function Moderacion() {
 
     const [pendientes, setPendientes] = useState([]);
@@ -237,6 +241,9 @@ function Moderacion() {
 
             <div className="notif-container notif-container-ancho">
 
+                <Volver />
+
+
                 <header className="notif-header">
 
                     <div>
@@ -343,7 +350,7 @@ function Moderacion() {
                             <div>
 
                                 <span className="moderacion-tipo">
-                                    {denuncia.tipoContenido === "Albergue" ? "Refugio" : denuncia.tipoContenido}
+                                    {nombreTipoContenido(denuncia.tipoContenido)}
                                 </span>
 
                                 <h2>
@@ -490,7 +497,7 @@ function Moderacion() {
                                     <div>
 
                                         <span className="moderacion-tipo">
-                                            {denuncia.tipoContenido === "Albergue" ? "Refugio" : denuncia.tipoContenido}
+                                            {nombreTipoContenido(denuncia.tipoContenido)}
                                         </span>
 
                                         <h2>

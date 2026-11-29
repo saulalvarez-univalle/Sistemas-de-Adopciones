@@ -943,10 +943,6 @@ img {
 }
 
 /* =========================================================
-   TARJETA
-
-
-/* =========================================================
    PANEL ADMINISTRATIVO
 ========================================================= */
 
@@ -2724,16 +2720,7 @@ img {
 }
 
 
-.aviso-demostracion {
-    padding: 10px 20px;
-    background: var(--color-primary-light);
-    color: var(--color-primary-dark);
-    border-bottom: 1px solid var(--color-border);
-    text-align: center;
-    font-size: 0.85rem;
-    line-height: 1.5;
-}
-
+/* Respeta la preferencia de movimiento reducido del sistema. */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

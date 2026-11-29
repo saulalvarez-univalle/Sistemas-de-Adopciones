@@ -13,6 +13,8 @@ import Cargando from "../components/Cargando";
 
 import BarraFiltros from "../components/BarraFiltros";
 
+import Volver from "../components/Volver";
+
 function MisAdopciones() {
 
     const { usuarioFirebase } = useAuth();
@@ -138,6 +140,9 @@ function MisAdopciones() {
         <main className="solicitud-page">
 
             <div className="solicitud-container">
+
+                <Volver />
+
 
                 <header className="solicitud-header">
 

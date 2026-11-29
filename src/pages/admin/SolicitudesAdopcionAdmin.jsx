@@ -12,6 +12,8 @@ import Cargando from "../../components/Cargando";
 
 import "../../styles/admin-solicitudes.css";
 
+import Volver from "../../components/Volver";
+
 const ESTADOS = ["Pendiente", "Aprobada", "Concretada", "Rechazada", "Cancelada"];
 
 // Supervisión de solicitudes de adopción.
@@ -136,10 +138,12 @@ function SolicitudesAdopcionAdmin() {
 
             <section className="admin-solicitudes-container">
 
-                <Link to="/admin" className="admin-solicitudes-back">← Volver al panel</Link>
+                <Volver />
+
+
 
                 <header className="admin-solicitudes-header">
-                    <span>RED HUELLA / ADMINISTRACIÓN</span>
+                    <span>RED HUELLA · ADMINISTRACIÓN</span>
                     <h1>Supervisión de solicitudes</h1>
                     <p>
                         Todas las solicitudes de adopción del sistema. La
