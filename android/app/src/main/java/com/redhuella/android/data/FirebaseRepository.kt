@@ -32,7 +32,8 @@ data class Pet(
     val departamentoId: String,
     val municipioId: String,
     val albergueId: String,
-    val estadoAdopcion: String
+    val estadoAdopcion: String,
+    val especieNombre: String = especieId
 )
 
 data class Shelter(
@@ -119,9 +120,18 @@ object FirebaseRepository {
     }
 
     suspend fun loadPets(): List<Pet> {
+        val nombresEspecies = db.collection("especies").get().await().documents
+            .associate { it.id to it.string("nombre") }
+        val refugiosVisibles = db.collection("albergues")
+            .whereEqualTo("estadoVerificacion", "Verificado")
+            .get().await().documents
+            .filter { it.getBoolean("activo") != false }
+            .map { it.id }.toSet()
         return db.collection("mascotas").get().await().documents
+            .filter { it.getBoolean("activo") != false }
             .mapNotNull { it.toPet() }
-            .filter { it.estadoAdopcion in setOf("Disponible", "En proceso") }
+            .map { it.copy(especieNombre = nombresEspecies[it.especieId] ?: it.especieId) }
+            .filter { it.albergueId in refugiosVisibles && it.estadoAdopcion in setOf("Disponible", "En proceso") }
             .sortedBy { it.nombre.lowercase() }
     }
 
@@ -129,6 +139,7 @@ object FirebaseRepository {
         return db.collection("albergues")
             .whereEqualTo("estadoVerificacion", "Verificado")
             .get().await().documents
+            .filter { it.getBoolean("activo") != false }
             .map { document ->
                 Shelter(
                     id = document.id,

@@ -10,6 +10,11 @@ import {
 
 import { db } from "./firebase";
 
+// Evita duplicar Hámster/Hamster y nombres con espacios accidentales.
+export function normalizarNombreEspecie(nombre) {
+    return (nombre || "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 export async function obtenerEspecies() {
 
     const referencia = collection(db, "especies");
@@ -77,7 +82,7 @@ export async function crearEspecie(nombre) {
 
         if (
             datos.nombre &&
-            datos.nombre.toLowerCase() === nombre.toLowerCase()
+            normalizarNombreEspecie(datos.nombre) === normalizarNombreEspecie(nombre)
         ) {
             throw new Error(
                 "Ya existe una especie con ese nombre."
@@ -113,7 +118,7 @@ export async function actualizarEspecie(
         if (
             documento.id !== id &&
             datos.nombre &&
-            datos.nombre.toLowerCase() === nombre.toLowerCase()
+            normalizarNombreEspecie(datos.nombre) === normalizarNombreEspecie(nombre)
         ) {
             throw new Error(
                 "Ya existe otra especie con ese nombre."

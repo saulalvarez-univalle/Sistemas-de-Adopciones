@@ -1244,6 +1244,8 @@ function MisMascotas() {
                                         <button
                                             type="button"
                                             className="mascotas-admin-baja"
+                                                    disabled={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)}
+                                                    title={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion) ? "Gestiona primero la solicitud de adopción" : undefined}
                                             onClick={() =>
                                                 darDeBaja(mascota)
                                             }

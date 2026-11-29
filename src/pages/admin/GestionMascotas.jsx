@@ -535,6 +535,8 @@ function GestionMascotas() {
                                                 <button
                                                     type="button"
                                                     className="gestion-retirar"
+                                                    disabled={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)}
+                                                    title={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion) ? "Gestiona primero la solicitud de adopción" : undefined}
                                                     onClick={() =>
                                                         darDeBaja(mascota)
                                                     }
@@ -547,6 +549,8 @@ function GestionMascotas() {
                                                 <button
                                                     type="button"
                                                     className="gestion-reactivar"
+                                                    disabled={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)}
+                                                    title={["En proceso", "Adoptada"].includes(mascota.estadoAdopcion) ? "Gestiona primero la solicitud de adopción" : undefined}
                                                     onClick={() =>
                                                         reactivar(mascota)
                                                     }

@@ -325,7 +325,7 @@ export async function actualizarMascota(id, datos) {
 
 export async function actualizarEstadoMascota(id, estadoAdopcion) {
 
-    if (!ESTADOS_ADOPCION.includes(estadoAdopcion)) {
+    if (!["Disponible", "No disponible"].includes(estadoAdopcion)) {
         throw new Error("El estado de adopción no es válido.");
     }
 
@@ -339,6 +339,13 @@ export async function actualizarEstadoMascota(id, estadoAdopcion) {
 // Baja lógica: la mascota deja de mostrarse pero el documento se conserva,
 // porque puede estar referenciado por solicitudes de adopción (RNF-08).
 export async function darDeBajaMascota(id) {
+
+    const mascota = await obtenerMascota(id);
+
+    if (!mascota || ["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)) {
+        throw new Error("Esta mascota está vinculada a una adopción. Gestiona su solicitud antes de cambiar la publicación.");
+    }
+
 
     const referencia = doc(db, "mascotas", id);
 
@@ -355,6 +362,13 @@ export async function darDeBajaMascota(id) {
 // al catálogo sin cargarla de nuevo. Vuelve como "Disponible" porque es el
 // único estado en el que tiene sentido que el público la vea otra vez.
 export async function reactivarMascota(id) {
+
+    const mascota = await obtenerMascota(id);
+
+    if (!mascota || ["En proceso", "Adoptada"].includes(mascota.estadoAdopcion)) {
+        throw new Error("Esta mascota está vinculada a una adopción. Gestiona su solicitud antes de cambiar la publicación.");
+    }
+
 
     const referencia = doc(db, "mascotas", id);
 
