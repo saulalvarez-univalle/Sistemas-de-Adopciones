@@ -22,12 +22,43 @@ Las ubicaciones usan puntos de referencia públicos de las ciudades. Los refugio
 
 Cada mascota dispone de una galería con al menos dos fotografías distintas. Son imágenes ilustrativas: se han usado ejemplares similares cuando no se pudo confirmar que fueran el mismo animal. Las fuentes y licencias están en el manifiesto de fotografías.
 
+## Mascotas de las especies que faltaban
+
+Las 30 mascotas cargadas son perros (19), gatos (9) y conejos (2). Para
+que el catálogo muestre las siete especies activas se preparó un segundo
+lote de 10 mascotas ficticias (`pruebas/mascotas-demo.json`):
+
+| Nombre | Especie | Refugio |
+|---|---|---|
+| Nieve | Conejo | Colitas del Valle (Tiquipaya) |
+| Pimienta | Gato | Colitas del Valle (Tiquipaya) |
+| Pico | Ave doméstica | Huellas del Illimani (La Paz) |
+| Lima | Ave doméstica | Bajo el Tajibo (Santa Cruz) |
+| Peluche | Cobayo | Patitas de la Llajta (Cochabamba) |
+| Galleta | Cobayo | Abrigo de Plata (Potosí) |
+| Maní | Hámster | Huellas de la Ciudad Blanca (Sucre) |
+| Bolita | Hámster | Patitas del Sajama (Oruro) |
+| Jade | Reptiles | Colitas del Guadalquivir (Tarija) |
+| Draco | Reptiles | Huellas del Mamoré (Trinidad) |
+
+Cada una tiene dos fotografías de Wikimedia Commons con licencia libre,
+revisadas una por una (créditos en `pruebas/fotos-demo/CREDITOS.md`). Se
+publican con `npm run publicar:demo`, que entra con la cuenta de cada
+refugio y crea la mascota igual que la pantalla "Mis mascotas": las reglas
+de Firestore se aplican como a cualquier usuario. Si se ejecuta dos
+veces, no duplica.
+
+Las fotos para registrar mascotas y alertas **en vivo** durante la
+defensa (Tobi, Michi, Rayo y un gato encontrado) están en
+`pruebas/fotos-demo/en-vivo/`, y los valores de cada formulario en el
+documento 08.
+
 ## Estado de publicación
 
-- Los datos de demostración ya están en el proyecto publicado.
-- El código de la rama `coherencia-visual` (armonización visual, enlace
-  "volver", panel administrativo reorganizado y retiro del aviso de
-  demostración) está pendiente de Pull Request y despliegue.
+- El primer lote (30 mascotas) está en el proyecto publicado.
+- El segundo lote (10 mascotas) se publica con `npm run publicar:demo`
+  antes de la defensa.
+- El código de `main` (Pull Request #6) está desplegado.
 
 ## Referencias consultadas
 
