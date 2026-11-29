@@ -13,7 +13,7 @@
     "sembrar": "node pruebas/sembrar-emulador.mjs",
     "probar:reglas": "node pruebas/reglas.test.mjs",
     "publicar:demo": "node pruebas/publicar-mascotas-demo.mjs",
-    "razas:demo": "node pruebas/actualizar-razas-demo.mjs"
+    "corregir:demo": "node pruebas/corregir-mascotas-demo.mjs"
   },
   "dependencies": {
     "firebase": "^12.19.0",
