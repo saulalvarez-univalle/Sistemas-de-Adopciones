@@ -21,7 +21,7 @@ en pantalla. Los textos para cada formulario van completos.
 
 Lo que se **crea en vivo** usa los datos de "06 Datos para pruebas", con
 sus fotos: la adoptante Lucía, el cobayo Tofi, la alerta por Bombón, la
-Clínica Veterinaria Pata Sana y el Refugio Cola Feliz. Luna, Ana, Bruno,
+Clínica Veterinaria Pata Sana y el Refugio Cola Feliz. Sol, Ana, Bruno,
 Pimienta, Nieve, Pico y el Hogar Huellas del Mamoré ya existen en el
 sistema publicado. Todos los valores están también en "Datos para llenar
 cada formulario" (documento 08).
@@ -50,21 +50,27 @@ cada formulario" (documento 08).
 2. **Mascotas de todas las especies y fotos corregidas:** `npm run
    publicar:demo` (ya hecho el 29-11) y `npm run corregir:demo -- --probar`
    y luego `npm run corregir:demo` (contraseña de `admin@redhuella.test`).
-3. **Estado de los datos antes de la defensa:**
-   - Luna y Pimienta están Disponibles en el Refugio Colitas del Valle
-     (Tiquipaya), y Nieve también;
-   - Bruno tiene una solicitud pendiente por Luna;
-   - Ana no tiene solicitudes activas por Luna, Pimienta ni Nieve;
+3. **Estado de los datos antes de cada ensayo y antes de la defensa:**
+   `npm run preparar:defensa -- --probar` lo revisa y
+   `npm run preparar:defensa` arregla lo que se puede (pide la contraseña
+   de demostración). Lo que debe cumplirse:
+   - Sol, Pimienta y Nieve están Disponibles en el Refugio Colitas del
+     Valle (Tiquipaya);
+   - Bruno tiene una solicitud pendiente por Sol;
+   - Ana no tiene solicitudes activas por Sol, Pimienta ni Nieve;
    - el Refugio Segunda Huella (Quillacollo) está Pendiente de verificar;
    - el Hogar Huellas del Mamoré (Trinidad) está activo y Draco se ve en
      el catálogo;
    - no existen la mascota Tofi, la especie Hurón, la Clínica Veterinaria
      Pata Sana ni el Refugio Cola Feliz.
 
-   **En los ensayos no se usa a Luna**, porque una adopción concretada no
-   se deshace desde la interfaz (a propósito). Se ensaya con Sol y luego
-   con Coco, del mismo refugio. Al terminar cada ensayo se siguen los
-   pasos "Después de cada ensayo" del documento 08.
+   **Luna y Coco ya están Adoptadas** en el sistema publicado (las
+   concretó un ensayo) y una adopción concretada no se deshace desde la
+   interfaz, a propósito. Por eso la mascota de la defensa es **Sol**, y
+   **en los ensayos el tramo 23 no se concreta**: se pulsa "La adopción no
+   se concretó" con un motivo, y Sol vuelve a Disponible. Después de cada
+   ensayo se corre `npm run preparar:defensa` y se siguen los pasos
+   "Después de cada ensayo" del documento 08.
 4. **Laptop:** cuatro perfiles de Chrome: **Visitante** (sin sesión),
    **Refugio Colitas del Valle**, **Admin** y **Nuevo** (sin sesión, para
    crear la veterinaria y el refugio). Zoom al 110 %. En el escritorio,
@@ -108,7 +114,7 @@ cada formulario" (documento 08).
 
 ### 3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)
 
-> Para entender la demostración, sigamos el recorrido de Luna, una perrita de un refugio de Tiquipaya. El refugio registra su ficha, y la administración lo verifica antes de que el público pueda verlo. Después, el refugio publica a Luna. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud. El refugio evalúa y responde. Si aprueba a una persona, Luna queda en proceso. Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas.
+> Para entender la demostración, sigamos el recorrido de Sol, una perrita de un refugio de Tiquipaya. El refugio registra su ficha, y la administración lo verifica antes de que el público pueda verlo. Después, el refugio publica a Sol. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud. El refugio evalúa y responde. Si aprueba a una persona, Sol queda en proceso. Cuando la adopción se concreta, el refugio registra la entrega. Sol sale del catálogo y el sistema avisa a las demás personas interesadas.
 
 **En pantalla:**
 
@@ -128,7 +134,7 @@ cada formulario" (documento 08).
 
 ## Parte 2 — Demostración en el sistema publicado (≈ 22 min)
 
-**Historia que une la demo:** Ana quiere adoptar a **Luna**, una perrita del Refugio Colitas del Valle (Tiquipaya). En el camino, Lucía crea su cuenta, el refugio publica a **Tofi** (un cobayo), Ana publica una alerta por **Bombón** y denuncia a un refugio con datos falsos, se registran la **Clínica Veterinaria Pata Sana** y el **Refugio Cola Feliz**, y la administración verifica, modera y supervisa.
+**Historia que une la demo:** Ana quiere adoptar a **Sol**, una perrita del Refugio Colitas del Valle (Tiquipaya). En el camino, Lucía crea su cuenta, el refugio publica a **Tofi** (un cobayo), Ana publica una alerta por **Bombón** y denuncia a un refugio con datos falsos, se registran la **Clínica Veterinaria Pata Sana** y el **Refugio Cola Feliz**, y la administración verifica, modera y supervisa.
 
 ### 5 · 02:48 · Inicio y navegación pública — Saúl (laptop, perfil Visitante)
 
@@ -142,18 +148,18 @@ cada formulario" (documento 08).
 
 ### 6 · 03:25 · Buscar mascotas — Saúl (laptop, perfil Visitante)
 
-> En el catálogo veo cuántas mascotas hay publicadas y cuántas coinciden con mi búsqueda. Elijo la especie ave doméstica: el contador cambia y aparecen Pico y Lima. Con reptiles vemos otra especie. Puedo combinar ubicación, especie, edad, tamaño y sexo, o buscar por nombre. Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Luna.
+> En el catálogo veo cuántas mascotas hay publicadas y cuántas coinciden con mi búsqueda. Elijo la especie ave doméstica: el contador cambia y aparecen Pico y Lima. Con reptiles vemos otra especie. Puedo combinar ubicación, especie, edad, tamaño y sexo, o buscar por nombre. Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Sol.
 
 **En pantalla:**
 
 1. Filtro Especie = «Ave doméstica». ✓ Aparecen Pico y Lima y cambia el contador.
 2. Filtro Especie = «Reptiles».
 3. Pulsa «Limpiar filtros». Luego: Especie = Perro → Departamento = Cochabamba → Municipio = Tiquipaya.
-4. Abre la ficha de Luna.
+4. Abre la ficha de Sol.
 
-### 7 · 04:01 · Ficha de Luna — Saúl (laptop, perfil Visitante)
+### 7 · 04:01 · Ficha de Sol — Saúl (laptop, perfil Visitante)
 
-> En la ficha de Luna reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible. La ficha da el contexto para decidir si tengo condiciones para cuidar a esta mascota. Cuando hay varias fotos, se recorren en una galería. Al pulsar solicitar adopción como visitante, el sistema me pide iniciar sesión. Así la ficha de evaluación queda vinculada a la persona que la envía.
+> En la ficha de Sol reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible. La ficha da el contexto para decidir si tengo condiciones para cuidar a esta mascota. Cuando hay varias fotos, se recorren en una galería. Al pulsar solicitar adopción como visitante, el sistema me pide iniciar sesión. Así la ficha de evaluación queda vinculada a la persona que la envía.
 
 **En pantalla:**
 
@@ -214,9 +220,9 @@ cada formulario" (documento 08).
    74913826  
    Contraseña de demostración, y en la confirmación escribe una DISTINTA → Crear cuenta.
 2. ✓ «Las contraseñas no coinciden.» Corrige la confirmación, marca los términos → Crear cuenta.
-3. Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Luna» → ficha → «Quiero adoptar a Luna».
+3. Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Sol» → ficha → «Quiero adoptar a Sol».
 
-### 13 · 07:45 · Ana solicita adoptar a Luna — Yubidsa (celular, app Android)
+### 13 · 07:45 · Ana solicita adoptar a Sol — Yubidsa (celular, app Android)
 
 > La ficha pregunta el tipo de vivienda, si hay espacio exterior, si hay otras mascotas, cuántas personas viven en el hogar y qué experiencia tiene la familia. Escribí una motivación muy corta para ver la validación: el sistema pide al menos treinta caracteres. Completo la explicación, acepto el compromiso y envío. En mis solicitudes veo que quedó pendiente.
 
@@ -227,13 +233,13 @@ cada formulario" (documento 08).
    Me gustan los perros  
    …y pulsa Enviar.
 2. Borra y escribe la motivación completa:  
-   Vivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Luna no pasaría el día sola.  
-   Marca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Luna: Pendiente.
-3. Vuelve a la ficha de Luna e intenta solicitarla otra vez.
+   Vivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Sol no pasaría el día sola.  
+   Marca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Sol: Pendiente.
+3. Vuelve a la ficha de Sol e intenta solicitarla otra vez.
 
 ### 14 · 08:23 · Sin solicitudes duplicadas — Yubidsa (celular, app Android y PWA)
 
-> Si intento solicitar a Luna otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado. Pero sí puede interesarse en otra mascota. Ahora solicito a Pimienta, una gata del mismo refugio. Ana indica que vive en un departamento y ya tiene un gato. El refugio evalúa las condiciones de cada caso y responde a cada solicitud por separado.
+> Si intento solicitar a Sol otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado. Pero sí puede interesarse en otra mascota. Ahora solicito a Pimienta, una gata del mismo refugio. Ana indica que vive en un departamento y ya tiene un gato. El refugio evalúa las condiciones de cada caso y responde a cada solicitud por separado.
 
 **En pantalla:**
 
@@ -284,32 +290,32 @@ cada formulario" (documento 08).
 
 ### 18 · 10:42 · Editar una mascota — Saúl (laptop, perfil Refugio)
 
-> Busco a Tofi y elijo editar. Mantengo su nombre y sus fotos, y cambio la edad de dos a tres años. Al guardar, la categoría pasa sola de joven a adulto, y el filtro de edad del catálogo sigue siendo coherente. Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Luna.
+> Busco a Tofi y elijo editar. Mantengo su nombre y sus fotos, y cambio la edad de dos a tres años. Al guardar, la categoría pasa sola de joven a adulto, y el filtro de edad del catálogo sigue siendo coherente. Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Sol.
 
 **En pantalla:**
 
 1. Edad 3 → Guardar. ✓ La categoría pasa a «Adulto».
 2. Señala, SIN pulsarlos, «No disponible» y «Dar de baja».
-3. Entra a «Solicitudes recibidas» → filtra por Luna.
+3. Entra a «Solicitudes recibidas» → filtra por Sol.
 
 ### 19 · 11:11 · Leer la ficha de un adoptante — Saúl (laptop, perfil Refugio)
 
-> En solicitudes recibidas, el refugio ve quién solicita cada mascota y en qué estado está el trámite. Luna tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación. El refugio decide la adopción, porque conoce a la mascota y coordina la entrega con la persona elegida.
+> En solicitudes recibidas, el refugio ve quién solicita cada mascota y en qué estado está el trámite. Sol tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación. El refugio decide la adopción, porque conoce a la mascota y coordina la entrega con la persona elegida.
 
 **En pantalla:**
 
-1. Señala las dos solicitudes por Luna: Ana y Bruno. Abre los datos de evaluación de Ana.
-2. En la solicitud de Ana por Luna, Observaciones:  
-   Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Luna necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.  
+1. Señala las dos solicitudes por Sol: Ana y Bruno. Abre los datos de evaluación de Ana.
+2. En la solicitud de Ana por Sol, Observaciones:  
+   Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Sol necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.  
    → «Aprobar solicitud».
 
 ### 20 · 11:45 · Aprobar la solicitud de Ana — Saúl (laptop, perfil Refugio)
 
-> Escribo una observación para coordinar una visita el sábado y apruebo. Luna pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas. Ana recibe un aviso y puede leer la observación desde su cuenta. La aprobación es el paso previo a la entrega.
+> Escribo una observación para coordinar una visita el sábado y apruebo. Sol pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas. Ana recibe un aviso y puede leer la observación desde su cuenta. La aprobación es el paso previo a la entrega.
 
 **En pantalla:**
 
-1. ✓ Ana: Aprobada · Luna: En proceso · Bruno: sigue en espera.
+1. ✓ Ana: Aprobada · Sol: En proceso · Bruno: sigue en espera.
 2. Busca la solicitud de Ana por Pimienta y pulsa «Rechazar» con el motivo VACÍO.
 
 ### 21 · 12:14 · Rechazar con un motivo — Saúl (laptop, perfil Refugio)
@@ -326,33 +332,34 @@ cada formulario" (documento 08).
 
 ### 22 · 12:46 · Estados y notificaciones de Ana — Yubidsa (celular, PWA)
 
-> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Luna y el de Pimienta por separado. La solicitud aprobada muestra la observación del refugio, y la rechazada, el motivo. El centro de notificaciones reúne los avisos que el sistema envía cuando cambia un trámite. Después de revisarlos, los marco como leídos.
+> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Sol y el de Pimienta por separado. La solicitud aprobada muestra la observación del refugio, y la rechazada, el motivo. El centro de notificaciones reúne los avisos que el sistema envía cuando cambia un trámite. Después de revisarlos, los marco como leídos.
 
 **En pantalla:**
 
-1. PWA → «Mis solicitudes». ✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
+1. PWA → «Mis solicitudes». ✓ Sol: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
 2. Toca la campana de notificaciones.
 3. «Marcar todas como leídas».  
    Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).  
    Sigue Saúl.
 
-### 23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)
+### 23 · 13:23 · Registrar la entrega de Sol — Saúl (laptop, perfil Refugio)
 
-> Cuando entrega a Luna, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada. Luna queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso. Si la entrega no se concretara, el refugio podría devolver a Luna a disponible, explicando el motivo. Así el historial refleja lo que pasó.
+> Cuando entrega a Sol, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada. Sol queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso. Si la entrega no se concretara, el refugio podría devolver a Sol a disponible, explicando el motivo. Así el historial refleja lo que pasó.
 
 **En pantalla:**
 
-1. Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar.
+1. Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar.  
+   EN LOS ENSAYOS NO: pulsa «La adopción no se concretó» con un motivo. Una adopción concretada no se deshace y Sol se necesita el lunes.
 2. Cambia la proyección al celular. Yubidsa abre en la PWA «Mis mascotas adoptadas».  
    Sigue Yubidsa.
 
 ### 24 · 13:55 · Historial de adopciones — Yubidsa (celular, PWA y app Android)
 
-> Desde la cuenta de Ana abro mis mascotas adoptadas. Luna aparece aquí después de que el refugio registró la entrega. En la app Android, la misma cuenta muestra a Luna como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.
+> Desde la cuenta de Ana abro mis mascotas adoptadas. Sol aparece aquí después de que el refugio registró la entrega. En la app Android, la misma cuenta muestra a Sol como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.
 
 **En pantalla:**
 
-1. Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Luna: Concretada · Pimienta: Rechazada.
+1. Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Sol: Concretada · Pimienta: Rechazada.
 2. Vuelve a la PWA → «Mascotas perdidas» → «Publicar una alerta».
 
 ### 25 · 14:32 · Publicar y resolver una alerta — Yubidsa (celular, PWA)
@@ -472,11 +479,11 @@ cada formulario" (documento 08).
 
 ### 34 · 19:44 · Supervisar solicitudes y publicaciones — Saúl (laptop, perfil Admin)
 
-> En solicitudes de adopción reviso los trámites como administrador, filtrando por estado y por refugio. Aquí están la adopción concretada de Luna y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio. En supervisión del catálogo puedo retirar una publicación visible cuando el caso lo requiere. Lo hago con Tofi. Con el filtro de retiradas la encuentro y la reactivo. Así se ve la relación entre el estado del registro y lo que ve el público.
+> En solicitudes de adopción reviso los trámites como administrador, filtrando por estado y por refugio. Aquí están la adopción concretada de Sol y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio. En supervisión del catálogo puedo retirar una publicación visible cuando el caso lo requiere. Lo hago con Tofi. Con el filtro de retiradas la encuentro y la reactivo. Así se ve la relación entre el estado del registro y lo que ve el público.
 
 **En pantalla:**
 
-1. Filtra por estado y por refugio. Muestra la de Luna (Concretada) y la de Pimienta (Rechazada).
+1. Filtra por estado y por refugio. Muestra la de Sol (Concretada) y la de Pimienta (Rechazada).
 2. En el panel, entra a «Mascotas» (Supervisión del catálogo) → Tofi → «Retirar publicación» → confirmar.
 3. Filtro «Retiradas» → Tofi → «Reactivar».
 4. Entra a «Especies».
@@ -494,7 +501,7 @@ cada formulario" (documento 08).
 
 ### 36 · 20:53 · Reportes y CSV — Saúl (laptop, perfil Admin)
 
-> En reportes selecciono un rango de fechas, del primero de noviembre hasta hoy. El reporte de adopciones concretadas incluye la entrega de Luna que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial. Descargar CSV genera un archivo que se abre en una hoja de cálculo, para analizar el periodo elegido.
+> En reportes selecciono un rango de fechas, del primero de noviembre hasta hoy. El reporte de adopciones concretadas incluye la entrega de Sol que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial. Descargar CSV genera un archivo que se abre en una hoja de cálculo, para analizar el periodo elegido.
 
 **En pantalla:**
 
@@ -689,9 +696,11 @@ cada formulario" (documento 08).
 2. **Domingo, mediodía:** desplegar, corregir fotos y razas, y preparar
    los perfiles de Chrome y el celular (sección "Preparación previa").
 3. **Domingo, tarde:** ensayo completo con el teleprompter, dos veces
-   seguidas, **con Sol y luego con Coco en lugar de Luna**, y con los
-   correos `-ensayo1` y `-ensayo2`. Comparar los tiempos con las marcas
+   seguidas, con los correos `-ensayo1` y `-ensayo2`, **sin concretar la
+   adopción de Sol** (tramo 23: "La adopción no se concretó"). Antes de
+   cada ensayo, `npm run preparar:defensa`. Comparar los tiempos con las marcas
    del video. Después de cada ensayo, dejar los datos como al inicio
    (documento 08).
-4. **Lunes, antes de entrar:** probar la conexión y la proyección del
-   celular. Revisar la lista del punto 3 de la preparación.
+4. **Lunes, antes de entrar:** `npm run preparar:defensa -- --probar`
+   (todo debe salir "Ya está bien"), probar la conexión y la proyección
+   del celular.

@@ -184,7 +184,7 @@ Descripción de Michi:
 
 ## 5. Solicitudes de adopción (Yubidsa, con la cuenta de Ana)
 
-### 5.a Luna, se **aprueba** (tramo 13, app Android)
+### 5.a Sol, se **aprueba** (tramo 13, app Android)
 
 | Campo | Valor |
 |---|---|
@@ -199,7 +199,7 @@ Motivación:
 
 > Vivo con mi mamá y mi hermano en una casa con patio cerrado en
 > Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a
-> darle un hogar a un perro adulto. Trabajo desde casa, así que Luna no
+> darle un hogar a un perro adulto. Trabajo desde casa, así que Sol no
 > pasaría el día sola.
 
 **Error para mostrar:** motivación `Me gustan los perros` (al menos 30
@@ -244,11 +244,11 @@ Después, en "Mis solicitudes", **"Cancelar solicitud"**.
 
 ## 6. Respuesta del refugio (Saúl, "Solicitudes recibidas")
 
-### 6.a Aprobar a Ana por Luna (tramos 19 y 20)
+### 6.a Aprobar a Ana por Sol (tramos 19 y 20)
 
 Observaciones:
 
-> Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Luna necesita.
+> Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Sol necesita.
 > Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae
 > tu carnet de identidad.
 
@@ -263,7 +263,7 @@ Observaciones:
 ### 6.c Registrar la adopción concretada (tramo 23)
 
 Sección "Aprobadas · pendientes de concretar" → "Registrar adopción
-concretada" → confirmar. No pide datos. Efecto: Luna pasa a **Adoptada**,
+concretada" → confirmar. No pide datos. Efecto: Sol pasa a **Adoptada**,
 sale del catálogo y la solicitud pendiente de Bruno se cierra con un
 aviso para él.
 
@@ -273,7 +273,7 @@ aviso para él.
 
 - Tramo 15: tocar ♡ en **Pico** (periquito, La Paz) y en **Nieve**
   (coneja, Tiquipaya). Abrir "Mis favoritos".
-- Tramo 22: abrir la campana (avisos de Luna aprobada y Pimienta
+- Tramo 22: abrir la campana (avisos de Sol aprobada y Pimienta
   rechazada) → "Marcar todas como leídas".
 
 ---
@@ -384,13 +384,17 @@ activas.
    - deshabilitar la especie Hurón si quedó activa.
 3. **Ana:** su alerta por Bombón queda resuelta; no hace falta nada más.
    La solicitud por Nieve queda cancelada.
-4. **Luna y las solicitudes:** una adopción concretada no se puede
-   deshacer desde la interfaz, a propósito (RNF-08). Para no tener que
-   repararlo desde la consola de Firebase, **ensayar con otra mascota**
-   del mismo refugio (Sol o Coco) y dejar a Luna intacta para el lunes.
-   Pimienta y Nieve tampoco se usan con Ana en los ensayos: usar otra
-   cuenta de adoptante o rechazar y cancelar con otras mascotas.
+4. **Sol y las solicitudes:** una adopción concretada no se puede
+   deshacer desde la interfaz, a propósito (RNF-08); así quedaron Luna y
+   Coco. Por eso **en los ensayos no se concreta**: en el tramo 23 se pulsa
+   "La adopción no se concretó" con un motivo, y Sol vuelve a Disponible.
+   Las solicitudes de Ana por Pimienta (rechazada) y Nieve (cancelada) ya
+   no cuentan como activas, así que se pueden repetir.
 5. **Refugio Segunda Huella (Quillacollo):** en los ensayos **no se
    verifica**. Una vez verificado no vuelve a Pendiente desde la interfaz
    (retirar la verificación lo deja Rechazado), y el lunes debe estar
    Pendiente.
+6. **Al final, siempre:** `npm run preparar:defensa`. Deja a Sol
+   Disponible, cancela lo pendiente de Ana, crea la solicitud de Bruno si
+   falta, retira a Tofi y deshabilita Hurón si quedaron, e informa lo que
+   hay que hacer a mano.
