@@ -11,8 +11,10 @@
   (`https://sistema-de-adopciones-e8cf4.web.app`), con cuentas de demo y
   datos ficticios. No deben verse correos, teléfonos ni nombres reales.
   Las notificaciones personales del celular, desactivadas.
-- **Datos que se escriben:** los del documento 08, "Datos para llenar cada
-  formulario". Las fotos para subir están en `pruebas/fotos-demo/en-vivo/`.
+- **Datos que se escriben:** los del documento 10, "Datos para pruebas"
+  (en la entrega, carpeta `06 Datos para pruebas`, con sus fotos en
+  `Fotos/`). Son distintos de los que se crean en la defensa (documento
+  08), para no repetir correos ni nombres.
 - **Diferencia con la defensa:** la defensa muestra cada función una vez y
   en poco tiempo. El video recorre además lo que en la defensa solo se
   menciona: recuperar contraseña, perfil, cancelar una solicitud, alerta de
@@ -77,8 +79,8 @@
 
 ## Capítulo 2 · Cuenta (Yubidsa, 2 min)
 
-1. **Crear una cuenta de Adoptante** (datos 1.a del documento 08, con el
-   sufijo `video`):
+1. **Crear una cuenta de Adoptante** (Diego, sección 1 del documento
+   10, con el sufijo `video`):
    - completar el formulario y mostrar las validaciones (correo inválido,
      celular de 4 dígitos, contraseña corta);
    - el registro no pide ubicación: departamento y municipio se completan
@@ -110,10 +112,10 @@
 5. **Mis adopciones:** historial de las adopciones concretadas (grabar
    esto después del capítulo 5).
 6. **Perfil:** editar el teléfono, el departamento y el municipio (datos
-   del punto 11) y la foto.
-7. **Alertas:** publicar la de Rayo (perdida) y marcarla como resuelta;
-   publicar la del gato naranja (encontrada). Datos 8.a y 8.b.
-8. **Reportar contenido** sobre un refugio (datos del punto 9).
+   de la sección 10 del documento 10) y la foto.
+7. **Alertas:** publicar la del gato encontrado y marcarla
+   como resuelta (sección 7.b del documento 10).
+8. **Reportar contenido** sobre un refugio (sección 8 del documento 10).
 
 ---
 
@@ -142,13 +144,15 @@
 ## Capítulo 5 · Refugio (Saúl, 4 min)
 
 1. **Registro del refugio** con una cuenta nueva de tipo Refugio
-   (Refugio Huellitas de Sacaba, datos del punto 3):
+   (Refugio Patas de Barro, secciones 1 y 2.c del
+   documento 10):
    - completar los datos y marcar la ubicación en el mapa;
    - la imagen es opcional: se sube a Cloudinary o se pega un enlace.
    - Mostrar el estado "Pendiente de verificación" y que todavía no
      aparece en público.
 2. Después de la verificación (capítulo 7), **"Mis mascotas"**:
-   - registrar una mascota con fotos (Tobi o Michi, punto 4);
+   - registrar una mascota con fotos (Gaspar o Greta, sección 4
+     del documento 10);
    - editarla;
    - cambiar entre Disponible y No disponible;
    - mostrar que "En proceso" y "Adoptada" aparecen como "ver solicitud";
@@ -168,8 +172,8 @@
 
 ## Capítulo 6 · Establecimiento de servicios (Saúl, 1 min 30 s)
 
-1. Registrar el establecimiento (Veterinaria Huellitas Sacaba, puntos
-   1.b y 2): categoría, servicios ofrecidos, horarios, teléfono de
+1. Registrar el establecimiento (Tienda Acuario y Croquetas, secciones
+   1 y 3.b del documento 10): categoría, servicios ofrecidos, horarios, teléfono de
    emergencias y ubicación.
 2. Estado "Pendiente".
 3. Una vez verificado, mostrarlo en el directorio y en el mapa.
@@ -190,8 +194,8 @@
    - filtros por estado, visibilidad y departamento;
    - ficha completa con el responsable;
    - verificar;
-   - rechazar o retirar la verificación con motivo (textos del punto
-     10);
+   - rechazar o retirar la verificación con motivo (textos de la sección
+     9 del documento 10);
    - "Ver sus mascotas en supervisión".
 3. **Desde la tarjeta pública:** "Gestionar" abre la misma ficha.
 4. **Suspender:**
@@ -204,11 +208,11 @@
    confirmar.
 6. **Gestión de establecimientos:** mismo flujo, en breve.
 7. **Moderación:** atender una denuncia con su resolución y suspender al
-   responsable; desestimar otra con su fundamento (punto 10).
+   responsable; desestimar otra con su fundamento (sección 9 del documento 10).
 8. **Supervisión de solicitudes:** filtros por estado y por refugio.
    Aclarar que es solo lectura.
 9. **Supervisión de mascotas:** retirar y devolver una publicación.
-10. **Especies:** agregar "Pez", ver que aparece al registrar una
+10. **Especies:** agregar una especie de prueba (por ejemplo "Pez"), ver que aparece al registrar una
     mascota, y deshabilitarla.
 11. **Reportes:** rango de fechas y descarga en CSV.
 

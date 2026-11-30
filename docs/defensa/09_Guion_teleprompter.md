@@ -1,661 +1,743 @@
 # Guion para el teleprompter — Red Huella
 
-Es el mismo guion que carga el programa Teleprompter con **Guion → Cargar
-Red Huella**. En pantalla cada tramo se ve así:
+Es el guion de la defensa (≈ 25 min, en el orden del video de ensayo) tal
+como lo carga **Teleprompter 4** con **Guion → Cargar Red Huella**. En
+pantalla cada tramo se ve así:
 
-- **Título** (en verde): el tramo, quién habla, en qué equipo y cuánto dura.
+- **Título** (en verde): número de tramo, minuto aproximado del video,
+  quién habla y en qué equipo o perfil.
 - **Texto grande**: lo que se dice en voz alta. Solo eso se lee.
-- **Recuadro con el cursor**: lo que se hace en la pantalla **después** de
-  decir esa frase. El programa espera: no avanza hasta que se empieza la
-  frase siguiente, así que hay tiempo para hacer la acción con calma.
+- **Recuadro con el cursor**: lo que se hace en pantalla **después** de esa
+  frase. El programa espera ahí hasta que se empieza la frase siguiente.
 - **Barra a la izquierda**: menta cuando habla Saúl, violeta cuando habla
-  Yubidsa.
-- **Última línea en rojo**: le toca al otro expositor. **En verde**: fin del
-  guion.
+  Yubidsa. **Última línea en rojo**: le toca al otro. **En verde**: fin.
 
 Controles: barra espaciadora = Escuchar / Pausar · flechas ← → = frase
-anterior o siguiente · «Índice» = saltar a un tramo · «Auto» = desplazar
-solo · «Aa» = tamaño del texto.
+anterior o siguiente · «Índice» = saltar a un tramo · «Aa» = tamaño.
 
-Marcas: **★** = siempre · **○** = se omite si el docente pide acortar
-(sin marca = versión estándar y completa).
+**Textos para copiar:** cada texto que pide un formulario va completo en
+su propia línea del recuadro. Se selecciona con el mouse, se copia con ⌘C
+y se pega con ⌘V. En el celular se escribe mirándolo.
 
-**Textos para copiar:** cada vez que un formulario pide un texto
-(motivación, descripción, observación, motivo, resolución…), el recuadro
-lo trae completo, en su propia línea. Se selecciona con el mouse, se copia
-con ⌘C y se pega con ⌘V. En el celular se escribe mirándolo.
-
-Consejos para que la voz lo siga bien: decir el texto casi igual a como
-está escrito, sin leer en voz alta lo del recuadro; si el programa se
-queda atrás, una flecha → lo pone al día.
+Lo que se crea en vivo usa los datos de "06 Datos para pruebas" (Lucía,
+Tofi, Bombón, la Clínica Veterinaria Pata Sana y el Refugio Cola Feliz),
+con sus fotos. Luna, Ana, Bruno, Pimienta, Nieve, Pico y el Hogar Huellas
+del Mamoré ya existen en el sistema publicado.
 
 
-## Diapositiva 1 · El problema — Saúl (1 min)
+## 1 · 00:00 · El problema — Saúl (diapositiva 1)
 
-> Buenos días, ingeniero. Somos Saúl Álvarez y Yubidsa Bueno, y presentamos nuestro proyecto de Sistemas I.
+> Buenos días, ingeniero. Soy Saúl Álvarez Alanes y, junto a mi compañera Yubidsa Gabriela Bueno Cocarico, presento nuestro proyecto de Sistemas I.
 
-- 🖱 ANTES DE EMPEZAR: diapositiva 1 en pantalla · Chrome con los cuatro perfiles abiertos · celular de Yubidsa listo para proyectar.  
+- 🖱 ANTES DE EMPEZAR: diapositiva 1 en pantalla · Chrome con los perfiles Visitante, Refugio Colitas del Valle, Admin y Nuevo · celular de Yubidsa listo para proyectar.  
   Pulsa Escuchar (barra espaciadora). Si el texto no avanza solo, usa las flechas ← →.  
-  ★ = siempre · ○ = se omite si piden acortar (salta con «Índice»).  
   En esta diapositiva NO digas «Red Huella» ni «nuestra solución»: solo el problema.
 
-> Partimos de una situación concreta.
+> Antes de hablar de la solución, quiero comenzar por el problema.
 
-> En Bolivia, quien quiere adoptar una mascota encuentra la información repartida en publicaciones de redes sociales.
+> En Bolivia, la información sobre adopción suele estar repartida en grupos y publicaciones de redes sociales.
 
-> Y no tiene forma de saber si quien publica es un refugio real.
+> Una persona tiene que averiguar si el refugio es confiable, y volver a escribir para conocer el estado de su solicitud.
 
-> Cuando pregunta por un animal, no puede seguir en qué estado está su pedido.
+> Los refugios, a su vez, reciben mensajes por distintos canales y llevan el seguimiento a mano.
 
-> Los refugios reciben consultas por muchos canales a la vez y llevan el seguimiento a mano.
-
-> Y para encontrar una veterinaria cercana, o avisar que se perdió una mascota, se depende otra vez de grupos y publicaciones dispersas.
+> Yubidsa, te cedo la palabra para presentar nuestro alcance.
 
 - 🖱 Pasa a la diapositiva 2.  
   Sigue Yubidsa.
 
 
-## Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)
+## 2 · 00:39 · Objetivo, alcance y usuarios — Yubidsa (diapositiva 2)
 
-> Frente a eso proponemos Red Huella: un sistema web que centraliza la adopción de mascotas con refugios verificados.
+> Gracias, Saúl. Nuestro proyecto se llama Red Huella, un sistema web que centraliza la adopción responsable en los nueve departamentos de Bolivia.
 
-> Su alcance cubre los nueve departamentos del país.
+> Reúne el catálogo de mascotas y las solicitudes de adopción, los refugios verificados, el directorio de establecimientos con mapas y el muro de mascotas perdidas y encontradas.
 
-> Incluye el catálogo de mascotas, las solicitudes de adopción con su seguimiento, y un directorio de veterinarias y tiendas en un mapa.
+> En la demostración veremos qué puede hacer un visitante, un adoptante, un refugio, un establecimiento y la administración. Un superusuario gestiona los roles.
 
-> También el muro de mascotas perdidas y la administración del sistema.
-
-> Quedan fuera del alcance los pagos, el chat en línea y la conexión con sistemas de otras instituciones.
-
-> Los usuarios son cinco: el visitante, el adoptante, el refugio, el establecimiento de servicios y la administración.
-
-> Además, un superusuario gestiona los roles.
+> Los pagos, el chat y las integraciones con otras instituciones quedan fuera del alcance.
 
 - 🖱 Pasa a la diapositiva 3.  
   Sigue Saúl.
 
 
-## Diapositiva 3 · Cómo funciona — Saúl (1 min)
+## 3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)
 
-> El sistema funciona como un ciclo de cuatro pasos.
+> Para entender la demostración, sigamos el recorrido de Luna, una perrita de un refugio de Tiquipaya.
 
-> Primero, un refugio se registra, pero no aparece en público hasta que la administración lo verifica.
+> El refugio registra su ficha, y la administración lo verifica antes de que el público pueda verlo.
 
-> Segundo, una vez verificado, el refugio publica sus mascotas.
+> Después, el refugio publica a Luna. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud.
 
-> Tercero, un adoptante elige una mascota y envía su solicitud con una ficha de evaluación.
+> El refugio evalúa y responde. Si aprueba a una persona, Luna queda en proceso.
 
-> Cuarto, el refugio aprueba o rechaza la solicitud, y el rechazo siempre lleva un motivo.
+> Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas.
 
-> Cuando entrega al animal, el refugio registra la adopción. La mascota sale del catálogo y quienes también la habían pedido reciben un aviso.
-
-> Por encima de todo, la administración puede suspender a un responsable: deja de entrar y su refugio desaparece del público, sin borrar nada.
+> Ahora Yubidsa explicará qué tecnologías permiten coordinar este recorrido.
 
 - 🖱 Pasa a la diapositiva 4.  
   Sigue Yubidsa.
 
 
-## Diapositiva 4 · Tecnologías — Yubidsa (1 min)
+## 4 · 02:03 · Arquitectura web y móvil — Yubidsa (diapositiva 4)
 
-> Cada herramienta que usamos cumple una función concreta.
+> Construimos la interfaz web con React y Vite.
 
-> React con Vite construye la interfaz web.
+> Firebase Authentication gestiona las cuentas, y Cloud Firestore guarda los datos.
 
-> Firebase Authentication maneja las cuentas y las contraseñas.
+> Las reglas de Firestore comprueban los permisos en el servidor; por ejemplo, qué rol puede evaluar una solicitud.
 
-> Cloud Firestore guarda los datos, y sus reglas de seguridad deciden en el servidor quién puede leer o modificar cada registro.
+> Publicamos el sistema con Firebase Hosting. Leaflet y OpenStreetMap dibujan los mapas, y Cloudinary almacena las fotografías.
 
-> Firebase Hosting publica el sistema en internet.
+> En el celular tenemos dos opciones: el sistema web se instala como aplicación, y para adoptantes hay además una app Android nativa en Kotlin.
 
-> Leaflet, con OpenStreetMap, dibuja los mapas.
+> Ahora Saúl mostrará el sistema publicado como visitante.
 
-> Y Cloudinary almacena las fotografías.
-
-> En el celular, el mismo sistema web se instala como aplicación. Además, tenemos una app Android nativa para adoptantes, hecha en Kotlin.
-
-> Ahora vamos a recorrer el sistema publicado, rol por rol. Saúl.
-
-- 🖱 Saúl: sal de la presentación y muestra Chrome, perfil «Visitante», en la página de Inicio del sistema.  
+- 🖱 Saúl: sal de la presentación y muestra Chrome, perfil «Visitante», en la página de Inicio.  
   Sigue Saúl.
 
 
-## A1 ★ · Inicio — Saúl (laptop, perfil Visitante · 40 s)
+## 5 · 02:48 · Inicio y navegación pública — Saúl (laptop, perfil Visitante)
 
-> Así ve el sistema cualquier persona, sin tener una cuenta.
+> Empiezo desde la portada del sistema publicado, como una persona que todavía no tiene cuenta.
 
-- 🖱 Baja despacio por la portada hasta las cuatro tarjetas: Adoptar, Refugios, Servicios y Mascotas perdidas.
+- 🖱 Señala el menú de arriba y baja despacio hasta las cuatro tarjetas.
 
-> El inicio explica qué es Red Huella y lleva a sus cuatro secciones: adoptar, refugios, servicios y mascotas perdidas.
+> Arriba está el menú. Al bajar vemos cuatro accesos, cada uno con una descripción breve.
 
-- 🖱 Sigue bajando: «Nosotros» y el pie de página.  
-  Luego, en el menú, entra a «Adoptar».
+> Adopciones lleva al catálogo, Refugios abre el directorio de organizaciones, Servicios reúne veterinarias, tiendas y peluquerías, y Mascotas perdidas abre el muro comunitario.
+
+- 🖱 Sigue bajando hasta la sección «Nosotros».
+
+> La sección Nosotros presenta el propósito del proyecto. Ahora abro Adoptar para mostrar los filtros.
+
+- 🖱 En el menú, entra a «Adoptar».
 
 
-## A2 ★ · Catálogo — Saúl (laptop, perfil Visitante · 1 min)
+## 6 · 03:25 · Buscar mascotas — Saúl (laptop, perfil Visitante)
 
-> El catálogo reúne las mascotas de todos los refugios verificados del país, de siete especies distintas.
+> En el catálogo veo cuántas mascotas hay publicadas y cuántas coinciden con mi búsqueda.
 
-- 🖱 Filtro Especie = «Ave doméstica».  
-  ✓ Aparecen Pico y Lima, y el contador «coinciden con tu búsqueda» cambia.
+- 🖱 Filtro Especie = «Ave doméstica». ✓ Aparecen Pico y Lima y cambia el contador.
 
-> Si filtro por ave doméstica, aparecen Pico y Lima, y el contador cambia con cada filtro.
+> Elijo la especie ave doméstica: el contador cambia y aparecen Pico y Lima.
 
 - 🖱 Filtro Especie = «Reptiles».
 
-> Y no solo hay perros y gatos: también hay reptiles, aves, cobayos y hámsters.
+> Con reptiles vemos otra especie. Puedo combinar ubicación, especie, edad, tamaño y sexo, o buscar por nombre.
 
-- 🖱 Pulsa «Limpiar filtros».  
-  Luego: Departamento = Cochabamba → Municipio = Tiquipaya → Especie = Perro.
+- 🖱 Pulsa «Limpiar filtros». Luego: Especie = Perro → Departamento = Cochabamba → Municipio = Tiquipaya.
 
-> Ahora busco perros en Tiquipaya, Cochabamba, donde está el refugio de nuestra historia.
+> Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Luna.
 
 - 🖱 Abre la ficha de Luna.
 
 
-## A3 ★ · Ficha de una mascota — Saúl (laptop, perfil Visitante · 30 s)
+## 7 · 04:01 · Ficha de Luna — Saúl (laptop, perfil Visitante)
 
-> La ficha muestra todo lo que el adoptante necesita para decidir.
+> En la ficha de Luna reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible.
 
-- 🖱 Señala en la ficha de Luna: foto, edad, tamaño, sexo, raza, refugio y estado «Disponible».
+- 🖱 Señala en la ficha: foto, datos, refugio y estado «Disponible».
 
-> Su edad, tamaño, sexo y raza, el refugio que la publica y si está disponible.
+> La ficha da el contexto para decidir si tengo condiciones para cuidar a esta mascota. Cuando hay varias fotos, se recorren en una galería.
 
-- 🖱 Vuelve atrás y abre la ficha de Nieve (coneja, mismo refugio). Pasa sus dos fotos.
+- 🖱 Toca «Solicitar adopción». ✓ Se abre el inicio de sesión con el mensaje para adoptantes.
 
-> Cuando una mascota tiene varias fotos, la ficha las muestra en una galería, como con Nieve.
+> Al pulsar solicitar adopción como visitante, el sistema me pide iniciar sesión. Así la ficha de evaluación queda vinculada a la persona que la envía.
 
-- 🖱 Vuelve a la ficha de Luna.
-
-
-## A4 ★ · Pedir una cuenta para adoptar — Saúl (laptop, perfil Visitante · 15 s)
-
-> Para adoptar hay que tener una cuenta.
-
-- 🖱 Toca «Solicitar adopción».  
-  ✓ Se abre el inicio de sesión con el mensaje para adoptantes.
-
-> El sistema pide iniciar sesión y, después, devuelve a la persona a la misma mascota.
-
-- 🖱 En el menú, entra a «Refugios».  
-  (Versión núcleo: salta a la transición del bloque A con «Índice».)
+- 🖱 En el menú, entra a «Refugios». Filtra por Cochabamba.
 
 
-## A5 · Refugios — Saúl (laptop, perfil Visitante · 40 s)
+## 8 · 04:37 · Refugios públicos — Saúl (laptop, perfil Visitante)
 
-> Los refugios que se ven aquí están todos verificados.
+> La sección de refugios lista solo organizaciones verificadas por la administración.
 
-- 🖱 Filtra por Cochabamba. En la tarjeta de Colitas del Valle, señala el teléfono y el horario.
+- 🖱 En la tarjeta de Colitas del Valle, señala el teléfono y el horario.
 
-> Cada tarjeta tiene sus datos de contacto, su horario, su ubicación y sus mascotas.
+> Cada tarjeta muestra los datos de contacto, el horario, la ubicación y el acceso a las mascotas del refugio.
 
-- 🖱 Toca «Ver ubicación» (mapa) y luego «Ver todas» (sus mascotas).  
-  Después, en el menú, entra a «Servicios».
+- 🖱 Toca «Ver ubicación» (mapa) y luego «Ver todas →».
 
+> Esta verificación previa importa en Bolivia, donde circulan muchas publicaciones informales: quien adopta debe poder confiar en una organización real.
 
-## A6 · Servicios — Saúl (laptop, perfil Visitante · 40 s)
-
-> El directorio de servicios muestra en el mapa las veterinarias, tiendas y peluquerías verificadas.
-
-- 🖱 Filtra por Veterinaria y toca un marcador del mapa.
-
-> Cada marcador tiene sus datos, y desde aquí se abre la ruta para llegar.
-
-- 🖱 Toca «Cómo llegar →» y muestra la ruta.  
-  Vuelve al sistema y entra a «Mascotas perdidas».
+- 🖱 En el menú, entra a «Servicios».
 
 
-## A7 ○ · Mascotas perdidas — Saúl (laptop, perfil Visitante · 20 s)
+## 9 · 05:14 · Directorio y mapa de servicios — Saúl (laptop, perfil Visitante)
 
-> Y este es el muro de mascotas perdidas y encontradas, que cualquiera puede consultar.
+> En servicios encuentro veterinarias, tiendas y peluquerías. Elijo veterinaria en el filtro de categoría.
 
-- 🖱 Usa los filtros por tipo y por zona.
+- 🖱 Filtra Categoría = Veterinaria. Toca un marcador del mapa.
 
-> Para publicar una alerta se necesita una cuenta. Eso lo mostrará Yubidsa más adelante.
+> El contador y los marcadores se actualizan. Al tocar un marcador veo los datos del establecimiento, sus servicios, su teléfono y su horario.
+
+- 🖱 Toca «Cómo llegar →» y muestra la ruta. Vuelve al sistema.
+
+> El enlace cómo llegar abre la ruta para ubicar el lugar. Solo aparecen los establecimientos que la administración verificó.
+
+- 🖱 En el menú, entra a «Mascotas perdidas». Filtra por tipo «Perdidas».
 
 
-## Transición A → B — Saúl
+## 10 · 05:50 · Alertas comunitarias — Saúl (laptop, perfil Visitante)
 
-> Ahora, la experiencia del adoptante en el celular. Yubidsa.
+> Las alertas comunitarias difunden casos de mascotas perdidas o encontradas, con una fotografía, la zona, la fecha y un teléfono de contacto.
+
+- 🖱 Señala en una alerta: zona, fecha y contacto.
+
+> Se pueden filtrar por ubicación para saber qué ocurre cerca del barrio, y cualquier alerta sospechosa se puede reportar a la administración.
+
+> Separamos las alertas del catálogo para no confundir a una mascota perdida, que busca volver a su hogar, con una que busca una nueva familia.
 
 - 🖱 Cambia la proyección al celular de Yubidsa.  
   Sigue Yubidsa.
 
 
-## B1 ★ · El sistema instalado en el celular — Yubidsa (celular, PWA · 30 s)
+## 11 · 06:23 · Web móvil y app Android — Yubidsa (celular)
 
-> En el celular, el sistema web se instala como una aplicación.
+> Ahora sigo yo. Desde el celular se puede usar el sistema web y, cuando el navegador lo ofrece, instalarlo con un acceso en la pantalla de inicio.
 
-- 🖱 En la pantalla de inicio del celular, abre el ícono de Red Huella (la PWA).
+- 🖱 Abre el ícono de Red Huella (PWA) en la pantalla de inicio. Luego ciérralo y abre la app Android (sin sesión).
 
-> Queda en la pantalla de inicio y se abre a pantalla completa, sin la barra del navegador.
+> La app Android nativa es otra opción, hecha para adoptantes: permite explorar el catálogo, consultar los refugios, crear una cuenta y seguir las solicitudes.
 
-- 🖱 Sal de la PWA y abre la app Android (sin sesión).  
-  Si se omite B2: inicia sesión como ana@redhuella.test y salta a B3.
+- 🖱 En la app Android, toca «Crear cuenta».
 
 
-## B2 ○ · Crear una cuenta en la app Android — Yubidsa (celular, app Android · 1 min)
+## 12 · 07:06 · Crear una cuenta de adoptante — Yubidsa (celular, app Android)
 
-> Para el adoptante tenemos además una app Android nativa. Primero, voy a crear una cuenta.
+> Primero registro a Lucía Fernández, una persona ficticia de la demostración.
 
-- 🖱 Toca «Crear cuenta». Muestra los errores, uno por uno:  
-  • correo: camila@redhuella  
-  • celular: 1234  
-  • confirmación de contraseña distinta
-
-> El formulario revisa cada dato: el formato del correo, que el celular sea boliviano y que las contraseñas coincidan.
-
-- 🖱 Registra a Camila. Nombre completo:  
-  Camila Rojas Prueba  
-  Correo (en ensayos: camila-ensayo1@redhuella.test):  
-  camila-defensa@redhuella.test  
+- 🖱 Tipo de cuenta: Adoptante. Nombre completo:  
+  Lucía Fernández Prueba  
+  Correo (en ensayos: lucia-ensayo1@redhuella.test):  
+  lucia-defensa@redhuella.test  
   Celular:  
-  74581236  
-  Contraseña de demostración dos veces · marca Términos → Crear cuenta.
+  74913826  
+  Contraseña de demostración, y en la confirmación escribe una DISTINTA → Crear cuenta.
 
-> La cuenta queda creada con el rol de adoptante y entra directamente a la app.
+> La contraseña debe cumplir reglas de seguridad, y su confirmación debe ser igual. Escribí una confirmación distinta para mostrar el aviso.
 
-- 🖱 Cierra sesión. Inicia sesión como ana@redhuella.test.
+- 🖱 ✓ «Las contraseñas no coinciden.» Corrige la confirmación, marca los términos → Crear cuenta.
+
+> La corrijo, acepto los términos y envío. La cuenta queda creada como adoptante. Para el resto del ejemplo entro con Ana.
+
+- 🖱 Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Luna» → ficha → «Quiero adoptar a Luna».
 
 
-## B3 ★ · Solicitar a Luna — Yubidsa (celular, app Android · 1 min 30 s)
+## 13 · 07:45 · Ana solicita adoptar a Luna — Yubidsa (celular, app Android)
 
-> Ahora entro con la cuenta de Ana, que quiere adoptar a Luna.
+> La ficha pregunta el tipo de vivienda, si hay espacio exterior, si hay otras mascotas, cuántas personas viven en el hogar y qué experiencia tiene la familia.
 
-- 🖱 Busca «Luna» → abre su ficha → «Quiero adoptar a Luna».
-
-> La solicitud lleva una ficha de evaluación: vivienda, espacio, otras mascotas, personas en el hogar y experiencia.
-
-- 🖱 Llena: Tipo de vivienda Casa · Espacio exterior Sí · Otras mascotas No · Personas en el hogar 3 · Experiencia «He tenido mascotas antes».  
+- 🖱 Tipo de vivienda Casa · Espacio exterior Sí · Otras mascotas No · Personas en el hogar 3 · Experiencia «He tenido mascotas antes».  
   En Motivación escribe primero, para mostrar el error:  
   Me gustan los perros  
   …y pulsa Enviar.
 
-> Si la motivación es muy corta, la app no deja enviar: pide al menos treinta caracteres.
+> Escribí una motivación muy corta para ver la validación: el sistema pide al menos treinta caracteres.
 
 - 🖱 Borra y escribe la motivación completa:  
   Vivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Luna no pasaría el día sola.  
   Marca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Luna: Pendiente.
 
-> La solicitud queda registrada, y Ana la ve como pendiente.
+> Completo la explicación, acepto el compromiso y envío. En mis solicitudes veo que quedó pendiente.
 
 - 🖱 Vuelve a la ficha de Luna e intenta solicitarla otra vez.
 
 
-## B4 ★ · Sin solicitudes repetidas — Yubidsa (celular, app Android · 20 s)
+## 14 · 08:23 · Sin solicitudes duplicadas — Yubidsa (celular, app Android y PWA)
 
-> Si intento enviar otra solicitud por la misma mascota, el sistema no lo permite.
+> Si intento solicitar a Luna otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado.
 
-- 🖱 ✓ Debe salir: «Ya tienes una solicitud activa para esta mascota.»  
-  Después, abre la PWA (ya tiene la sesión de Ana) → ficha de Pimienta.
+- 🖱 ✓ «Ya tienes una solicitud activa para esta mascota.»  
+  Abre la PWA (sesión de Ana) → ficha de Pimienta → «Solicitar adopción».
 
+> Pero sí puede interesarse en otra mascota. Ahora solicito a Pimienta, una gata del mismo refugio.
 
-## B5 · Otra solicitud y favoritos — Yubidsa (celular, PWA · 1 min)
-
-> Desde la PWA, Ana también solicita a Pimienta, una gata del mismo refugio.
-
-- 🖱 «Solicitar adopción» → Tipo de vivienda Departamento · Espacio exterior No · Otras mascotas Sí, gatos · Personas en el hogar 2 · Experiencia «Tengo mascotas actualmente».  
+- 🖱 Tipo de vivienda Departamento · Espacio exterior No · Otras mascotas Sí, gatos · Personas en el hogar 2 · Experiencia «Tengo mascotas actualmente».  
   Motivación:  
   Tengo un gato de cinco años y me gustaría que tenga compañía. Vivo en un departamento con las ventanas protegidas con malla y paso las tardes en casa.  
   Marca el compromiso → Enviar.
 
-> Y guarda favoritos, para volver a verlos después.
+> Ana indica que vive en un departamento y ya tiene un gato. El refugio evalúa las condiciones de cada caso y responde a cada solicitud por separado.
 
-- 🖱 Toca ♡ en Pico y en Nieve → abre «Mis favoritos». ✓ Dos favoritos.
+- 🖱 Abre la ficha de Pico y toca ♡. Haz lo mismo con Nieve.
 
 
-## Transición B → C — Yubidsa
+## 15 · 08:58 · Favoritos — Yubidsa (celular, PWA)
 
-> Saúl, ahora las solicitudes las recibe el refugio.
+> Con una cuenta de adoptante también puedo guardar mascotas para revisarlas más tarde, como Pico y Nieve.
 
-- 🖱 Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Refugio Colitas del Valle».  
+- 🖱 Abre «Mis favoritos». ✓ Pico y Nieve.
+
+> En mis favoritos las encuentro juntas, sin repetir la búsqueda. Para pedir una adopción, en cambio, se usa el botón de solicitud.
+
+> Ahora Saúl entra al panel del refugio para mostrar cómo se publican mascotas y qué pasa con las solicitudes de Ana.
+
+- 🖱 Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Refugio Colitas del Valle» → Mi panel.  
   Sigue Saúl.
 
 
-## C1 ★ · Panel del refugio — Saúl (laptop, perfil Refugio · 20 s)
+## 16 · 09:33 · Panel y ficha del refugio — Saúl (laptop, perfil Refugio)
 
-> Cada rol tiene su propio panel. El refugio administra su ficha, sus mascotas y sus solicitudes.
+> Gracias, Yubidsa. Ahora entro como responsable del Refugio Colitas del Valle.
 
-- 🖱 En «Mi panel», señala las cuatro tarjetas y abre el menú de usuario.  
-  (Si se omite C2: entra a «Mis mascotas».)
+- 🖱 Señala las tarjetas de «Mi panel» y abre «Mi refugio».
 
+> Desde el panel abro la ficha del refugio, gestiono las mascotas y reviso las solicitudes recibidas. Empiezo por la ficha, porque es lo que ve el visitante.
 
-## C2 ○ · Ficha del refugio — Saúl (laptop, perfil Refugio · 40 s)
-
-> La ficha del refugio es lo que ve el público. Se registra una vez y se puede actualizar.
-
-- 🖱 Abre «Mi refugio». Recorre el formulario y el mapa.  
+- 🖱 Recorre nombre, descripción, teléfono, horario y el mapa.  
   Horarios de atención:  
   Lunes a sábado de 09:00 a 17:00  
   → Guardar.
 
-> El cambio se guarda y se ve de inmediato en la página pública de refugios.
+> Para mostrar una actualización, cambio el horario a lunes a sábado de nueve a diecisiete y guardo.
 
-- 🖱 ✓ «La información del refugio se actualizó correctamente.»  
-  Entra a «Mis mascotas».
+- 🖱 ✓ «La información del refugio se actualizó correctamente.» Entra a «Mis mascotas» → «Registrar una mascota».
 
 
-## C3 ★ · Publicar una mascota — Saúl (laptop, perfil Refugio · 1 min 30 s)
+## 17 · 10:08 · Registrar a Tofi — Saúl (laptop, perfil Refugio)
 
-> Ahora, publicar una mascota. El refugio la registra con sus fotos.
+> Ahora registro a Tofi, un cobayo que llegó al refugio.
 
-- 🖱 «Registrar una mascota». Escribe edad 30 e intenta guardar.
-
-> El formulario valida los datos: la edad tiene que estar entre cero y veinticinco años.
-
-- 🖱 Registra a Tobi: Nombre Tobi · Especie Perro · Raza Mestizo · Edad 2 · Tamaño Mediano · Sexo Macho.  
+- 🖱 Nombre Tofi · Especie Cobayo · Raza Mestizo · Tamaño Pequeño · Sexo Macho · Edad 30.  
   Descripción:  
-  Lo encontraron en la plaza de Tiquipaya con una pata lastimada. Ya está recuperado, vacunado y desparasitado. Es juguetón, se lleva bien con niños y aprende rápido.  
-  Fotos: tobi-1.jpg y tobi-2.jpg (escritorio) → Guardar.
+  Cobayo dorado con una mancha blanca en la frente. Es tranquilo y se deja cargar. Necesita verduras frescas todos los días y vitamina C en su alimento.  
+  Pulsa Guardar.
 
-> Tobi ya está registrado, y el sistema calculó solo su categoría de edad: joven.
+> Puse treinta años de edad para mostrar la validación: el sistema acepta entre cero y veinticinco.
 
-- 🖱 Cambia al perfil «Visitante» → Adoptar → busca a Tobi. ✓ Disponible.
+- 🖱 Corrige la edad a 2. Fotos: tofi-1.jpg y tofi-2.jpg (escritorio) → «Guardar mascota».
 
-> Y aparece de inmediato en el catálogo público, como disponible.
+> Corrijo la edad a dos años, agrego sus dos fotos y guardo. El sistema calcula solo su categoría de edad: joven.
 
-- 🖱 Vuelve al perfil «Refugio Colitas del Valle» → «Mis mascotas».  
-  (Si se omite C4: entra a «Solicitudes recibidas».)
+- 🖱 ✓ Tofi aparece en la lista como Disponible, categoría Joven.
+
+> Como el refugio está verificado, Tofi queda publicado de inmediato en el catálogo.
+
+- 🖱 Busca a Tofi en «Mis mascotas» → «Editar».
 
 
-## C4 ○ · Editar una mascota — Saúl (laptop, perfil Refugio · 30 s)
+## 18 · 10:42 · Editar una mascota — Saúl (laptop, perfil Refugio)
 
-> La mascota se puede editar en cualquier momento.
+> Busco a Tofi y elijo editar. Mantengo su nombre y sus fotos, y cambio la edad de dos a tres años.
 
-- 🖱 «Editar» en Tobi: Edad 3. Agrega al final de la descripción:  
-  Ya sabe pasear con correa.  
-  → Guardar. ✓ La categoría pasa a «Adulto».
+- 🖱 Edad 3 → Guardar. ✓ La categoría pasa a «Adulto».
 
-> Al cambiar la edad, la categoría pasa sola a adulto.
+> Al guardar, la categoría pasa sola de joven a adulto, y el filtro de edad del catálogo sigue siendo coherente.
 
 - 🖱 Señala, SIN pulsarlos, «No disponible» y «Dar de baja».
 
-> También se puede marcar como no disponible o dar de baja, sin borrar el registro.
+> Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Luna.
 
-- 🖱 Entra a «Solicitudes recibidas».
+- 🖱 Entra a «Solicitudes recibidas» → filtra por Luna.
 
 
-## C5 ★ · Aprobar una solicitud — Saúl (laptop, perfil Refugio · 1 min)
+## 19 · 11:11 · Leer la ficha de un adoptante — Saúl (laptop, perfil Refugio)
 
-> Aquí llegan las solicitudes, con la ficha que llenó cada adoptante.
+> En solicitudes recibidas, el refugio ve quién solicita cada mascota y en qué estado está el trámite.
 
-- 🖱 Filtra por Luna. Señala las dos solicitudes, la de Ana y la de Bruno. Abre los datos de Ana.
+- 🖱 Señala las dos solicitudes por Luna: Ana y Bruno. Abre los datos de evaluación de Ana.
 
-> El refugio decide, porque es quien conoce al animal. Luna tiene dos interesados: Ana y Bruno.
+> Luna tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación.
 
-- 🖱 Observaciones:  
+> El refugio decide la adopción, porque conoce a la mascota y coordina la entrega con la persona elegida.
+
+- 🖱 En la solicitud de Ana por Luna, Observaciones:  
   Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Luna necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.  
   → «Aprobar solicitud».
 
-> Apruebo a Ana con una observación. Luna pasa a en proceso, y la solicitud de Bruno queda en espera.
+
+## 20 · 11:45 · Aprobar la solicitud de Ana — Saúl (laptop, perfil Refugio)
+
+> Escribo una observación para coordinar una visita el sábado y apruebo.
+
+- 🖱 ✓ Ana: Aprobada · Luna: En proceso · Bruno: sigue en espera.
+
+> Luna pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas.
+
+> Ana recibe un aviso y puede leer la observación desde su cuenta. La aprobación es el paso previo a la entrega.
 
 - 🖱 Busca la solicitud de Ana por Pimienta y pulsa «Rechazar» con el motivo VACÍO.
 
 
-## C6 · Rechazar con motivo — Saúl (laptop, perfil Refugio · 30 s)
+## 21 · 12:14 · Rechazar con un motivo — Saúl (laptop, perfil Refugio)
 
-> Rechazar exige escribir un motivo, porque ese motivo le llega al adoptante.
+> Ahora la solicitud de Ana por Pimienta. Pulso rechazar con el motivo vacío, y el sistema obliga a explicar la decisión.
 
 - 🖱 ✓ El sistema pide el motivo. Motivo:  
   Gracias por tu interés en Pimienta. Por ahora buscamos una familia sin otros gatos, porque necesita un periodo de adaptación tranquilo. Te invitamos a revisar a Michi y a otros gatos del catálogo.  
   → «Rechazar».
 
-> La solicitud queda rechazada, con su motivo guardado.
+> Escribo que Pimienta necesita adaptarse en un hogar sin otros gatos y rechazo. Así Ana sabe qué criterio influyó en la decisión.
 
-
-## Transición C → D — Saúl
-
-> Yubidsa, veamos qué le llega a Ana en su celular.
+> Yubidsa nos mostrará cómo recibe Ana estas respuestas.
 
 - 🖱 Cambia la proyección al celular.  
   Sigue Yubidsa.
 
 
-## D1 ★ · La respuesta llega al adoptante — Yubidsa (celular, app Android · 20 s)
+## 22 · 12:46 · Estados y notificaciones de Ana — Yubidsa (celular, PWA)
 
-> Ana ve la respuesta al instante, con lo que escribió el refugio.
+> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Luna y el de Pimienta por separado.
 
-- 🖱 App Android → «Mis solicitudes».  
-  ✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
+- 🖱 PWA → «Mis solicitudes». ✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
 
-> Luna aparece aprobada, con la observación, y Pimienta rechazada, con su motivo.
+> La solicitud aprobada muestra la observación del refugio, y la rechazada, el motivo.
 
-- 🖱 Abre la PWA y toca la campana.
+- 🖱 Toca la campana de notificaciones.
 
+> El centro de notificaciones reúne los avisos que el sistema envía cuando cambia un trámite. Después de revisarlos, los marco como leídos.
 
-## D2 · Notificaciones — Yubidsa (celular, PWA · 20 s)
+- 🖱 «Marcar todas como leídas».
 
-> Y los dos avisos también llegan a la campana de notificaciones.
-
-- 🖱 Pulsa «Marcar todas como leídas».
-
-> Saúl, ahora el refugio entrega a Luna.
+> Saúl, ahora puedes mostrar cómo se registra la entrega de Luna.
 
 - 🖱 Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).  
   Sigue Saúl.
 
 
-## E1 ★ · Adopción concretada — Saúl (laptop, perfil Refugio · 40 s)
+## 23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)
 
-> Cuando entrega a Luna, el refugio registra la adopción.
+> Cuando entrega a Luna, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada.
 
 - 🖱 Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar.
 
-> Si la adopción no se concretara, el refugio devolvería a Luna a disponible, con un motivo.
+> Luna queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso.
 
-> Luna pasa a adoptada y sale del catálogo. Y la solicitud de Bruno se cierra con un aviso para él.
-
-> Yubidsa, sigamos con Ana.
+> Si la entrega no se concretara, el refugio podría devolver a Luna a disponible, explicando el motivo. Así el historial refleja lo que pasó.
 
 - 🖱 Cambia la proyección al celular. Yubidsa abre en la PWA «Mis mascotas adoptadas».  
   Sigue Yubidsa.
 
 
-## F1 · Historial de adopciones — Yubidsa (celular, PWA · 20 s)
+## 24 · 13:55 · Historial de adopciones — Yubidsa (celular, PWA y app Android)
 
-> Ana ya tiene a Luna en su historial de adopciones.
+> Desde la cuenta de Ana abro mis mascotas adoptadas. Luna aparece aquí después de que el refugio registró la entrega.
 
-- 🖱 ✓ Luna aparece como adoptada.  
-  Entra a «Mascotas perdidas» → «Publicar una alerta».
+- 🖱 Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Luna: Concretada · Pimienta: Rechazada.
+
+> En la app Android, la misma cuenta muestra a Luna como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.
+
+- 🖱 Vuelve a la PWA → «Mascotas perdidas» → «Publicar una alerta».
 
 
-## F2 · Publicar una alerta — Yubidsa (celular, PWA · 1 min)
+## 25 · 14:32 · Publicar y resolver una alerta — Yubidsa (celular, PWA)
 
-> Si una mascota se pierde, el adoptante publica una alerta con foto y teléfono de contacto.
+> Con la misma cuenta publico una alerta. Marco perdida, elijo perro y escribo su nombre, Bombón.
 
-- 🖱 Tipo Perdida · Especie Perro · Nombre Rayo.  
+- 🖱 Tipo Perdida · Especie Perro · Nombre Bombón.  
   Descripción:  
-  Perro pequeño color canela con manchas blancas y collar oscuro. Es asustadizo: si lo ven, no lo persigan, avisen al número de contacto.  
-  Cochabamba / Tiquipaya. Zona:  
-  Plaza principal de Tiquipaya, calle Cochabamba  
-  Fecha: la de ayer · Teléfono: 76548213 · Foto rayo-1.jpg de la galería → Publicar.
+  Perro shiba inu color rojizo con pecho y patas blancas, collar negro con placa azul. Se asustó con unos petardos y salió corriendo. Es amigable, pero no se deja agarrar por desconocidos: si lo ven, avisen al número.  
+  Cochabamba / Sacaba. Zona:  
+  Plaza 6 de Agosto de Sacaba, calle Comercio  
+  Fecha: la de ayer · Teléfono: 75820137 · Foto bombon-1.jpg de la galería → Publicar.
 
-> La alerta ya aparece en el muro, para que la vea cualquier persona.
+> En la descripción van el color, el tamaño y el collar. Indico el municipio, la zona, la fecha, un teléfono y una foto, y publico.
 
-- 🖱 Toca «Marcar como resuelta».
+- 🖱 ✓ La alerta aparece en el muro. Toca «Marcar como resuelta».
 
-> Y cuando la mascota vuelve a casa, la alerta se marca como resuelta.
+> La alerta queda en el muro, y se puede filtrar por zona o tipo. Cuando Bombón vuelve a casa, la marco como resuelta.
 
 - 🖱 Entra a «Refugios» → tarjeta del Hogar Huellas del Mamoré → «Reportar contenido».
 
 
-## F3 · Reportar contenido — Yubidsa (celular, PWA · 40 s)
+## 26 · 15:08 · Reportar datos de un refugio — Yubidsa (celular, PWA)
 
-> Cualquier usuario puede denunciar un contenido sospechoso.
+> También puedo reportar contenido cuando veo información dudosa, como en la ficha del Hogar Huellas del Mamoré.
 
 - 🖱 Motivo: «Información falsa o engañosa». Observación:  
   El teléfono publicado no corresponde al refugio y la dirección no existe. Fui hasta el lugar y no hay ningún refugio.  
   → Enviar. ✓ «Gracias. Tu reporte llegó a la administración y será revisado.»
 
-> La denuncia llega a la administración para que la revise.
+> Elijo información falsa o engañosa y explico que el teléfono y la dirección no corresponden. La denuncia llega a la bandeja de la administración.
 
-
-## Transición F → G — Yubidsa
-
-> Saúl, la denuncia ya llegó a la administración.
+> Saúl continuará con el registro de un establecimiento, y después mostrará cómo se revisan estos casos.
 
 - 🖱 Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Nuevo» → «Crear cuenta».  
   Sigue Saúl.
 
 
-## G1 · Una veterinaria se registra — Saúl (laptop, perfil Nuevo · 1 min 30 s)
+## 27 · 15:46 · Crear una cuenta de establecimiento — Saúl (laptop, perfil Nuevo)
 
-> Antes de la administración, un rol más: una veterinaria se registra para aparecer en el directorio.
+> Ahora registro un establecimiento a nombre de Martín Choque, otro personaje ficticio.
 
-- 🖱 Crear cuenta: tipo «Veterinaria / Tienda / Peluquería» · contraseña de demostración.  
-  Nombre completo:  
-  Marcelo Vargas Prueba  
-  Correo (en ensayos: vet-sacaba-ensayo1@redhuella.test):  
-  vet-sacaba-defensa@redhuella.test  
-  Teléfono:  
-  75392418
+- 🖱 Tipo de cuenta: «Veterinaria / Tienda / Peluquería». Nombre completo:  
+  Martín Choque Prueba  
+  Correo (en ensayos: pata-sana-ensayo1@redhuella.test):  
+  pata-sana-defensa@redhuella.test  
+  Celular:  
+  76831904  
+  Contraseña de demostración dos veces · marca Términos → Crear cuenta.
 
-> Con la cuenta creada, completa los datos de su establecimiento y marca su ubicación en el mapa.
+> Elijo el tipo veterinaria, tienda o peluquería, completo los datos, acepto los términos y envío.
 
-- 🖱 «Mi establecimiento»: Categoría Veterinaria · Cochabamba / Sacaba · toca el mapa cerca de la plaza de Sacaba.  
-  Nombre:  
-  Veterinaria Huellitas Sacaba  
+> La cuenta y la ficha son dos pasos: primero tengo acceso, y luego completo la ficha que pasará a verificación.
+
+- 🖱 Abre «Mi establecimiento».
+
+
+## 28 · 16:20 · Completar la ficha de Pata Sana — Saúl (laptop, perfil Nuevo)
+
+> En mi establecimiento elijo la categoría veterinaria y registro la Clínica Veterinaria Pata Sana, de El Alto.
+
+- 🖱 Categoría Veterinaria. Nombre:  
+  Clínica Veterinaria Pata Sana  
   Descripción:  
-  Clínica veterinaria de barrio con atención general para perros, gatos y mascotas pequeñas. Atiende desde 2019 y realiza campañas de vacunación en la zona.  
+  Clínica veterinaria con atención de consultas, vacunas y cirugías para perros y gatos. Contamos con sala de internación y ecografía, y atendemos emergencias por teléfono fuera del horario.  
   Servicios:  
-  Consultas, vacunación, desparasitación, esterilización, laboratorio  
-  Teléfono: 75392418 · Emergencias: 76014527  
-  Horarios:  
-  Lunes a viernes de 9:00 a 19:00, sábados de 9:00 a 13:00  
-  Dirección:  
-  Av. Villazón km 6, frente a la plaza principal  
-  → Guardar.
+  Consultas, vacunación, cirugía, ecografía, internación
 
-> Queda pendiente de verificación. Mientras tanto, no aparece en el directorio público.
+> Completo los servicios que ofrece, la descripción, los teléfonos y el horario.
+
+- 🖱 Teléfono: 76831904 · Emergencias: 74598310  
+  Horarios:  
+  Lunes a sábado de 08:00 a 20:00, domingos de 09:00 a 13:00  
+  La Paz / El Alto. Dirección:  
+  Calle 3 n.º 410, zona 12 de Octubre  
+  Toca el mapa cerca de la plaza 12 de Octubre. Imagen: veterinaria-1.jpg (opcional) → Guardar.
+
+> Elijo La Paz y El Alto, escribo la dirección y marco la ubicación en el mapa. Al guardar, la ficha queda pendiente de verificación.
+
+- 🖱 ✓ Pendiente de verificación.
+
+> Un visitante la encontrará recién cuando la administración la revise y la verifique.
 
 - 🖱 Cambia al perfil de Chrome «Admin» → Panel administrativo.
 
 
-## H1 ★ · Panel de administración — Saúl (laptop, perfil Admin · 30 s)
+## 29 · 16:55 · Panel administrativo — Saúl (laptop, perfil Admin)
 
-> La administración tiene su propio panel.
+> Entro al panel de administración. Arriba están los indicadores, y cada uno lleva a los registros que cuenta.
 
 - 🖱 Señala los cuatro indicadores.
 
-> Cada indicador lleva a los registros que cuenta, y las herramientas están agrupadas por tarea.
+> Debajo están las herramientas agrupadas por tarea: verificación y moderación, supervisión y catálogos del sistema.
 
-- 🖱 Señala los grupos: Verificación y moderación · Supervisión · Catálogos del sistema.  
-  Toca el indicador «Pendientes de verificar».
+- 🖱 Señala los tres grupos. Toca el indicador «Pendientes de verificar».
+
+> Voy a mostrar las verificaciones pendientes, una denuncia, la suspensión y reactivación de una cuenta, la supervisión y los reportes.
 
 
-## H2 ★ · Verificar — Saúl (laptop, perfil Admin · 1 min)
+## 30 · 17:29 · Verificación — Saúl (laptop, perfil Admin)
 
-> Nada aparece en público sin verificación. Esta bandeja junta refugios y establecimientos, del más antiguo al más nuevo.
+> La verificación es el filtro de entrada a la red. El administrador revisa los datos de contacto y la ubicación, y decide si verifica el registro.
 
-- 🖱 Veterinaria Huellitas Sacaba → «Verificar establecimiento».
+- 🖱 Clínica Veterinaria Pata Sana → «Verificar establecimiento».
 
-> Verifico la veterinaria que acabamos de registrar.
+> Verifico la veterinaria que acabamos de registrar. Recién ahora aparece en el directorio público.
 
 - 🖱 Refugio Segunda Huella → «Verificar refugio» (SOLO el lunes; en los ensayos no).  
   Vuelve con «← Panel administrativo».
 
-> Y también el refugio que estaba pendiente. Desde ahora, los dos son visibles para el público.
+> Hago lo mismo con el refugio que estaba pendiente. En el caso de los refugios, desde ahora sus mascotas pueden llegar al catálogo.
 
-- 🖱 Opcional: perfil «Visitante» → Servicios: la veterinaria ya está en el mapa.  
-  En «Admin», entra a «Denuncias».
+- 🖱 Entra a «Denuncias» (Moderación).
+
+> Así reducimos el riesgo de perfiles falsos, un problema frecuente en las publicaciones informales de adopción.
 
 
-## H3 ★ · Atender la denuncia — Saúl (laptop, perfil Admin · 30 s)
+## 31 · 18:03 · Resolver una denuncia — Saúl (laptop, perfil Admin)
 
-> Esta es la denuncia que hizo Ana.
+> En moderación abro la bandeja de denuncias. Veo a qué contenido corresponde el reporte, el motivo elegido y la observación.
 
-- 🖱 Ábrela. Resolución:  
+- 🖱 Abre la denuncia de Ana. Resolución:  
   Se comprobó que el teléfono y la dirección no corresponden. Se suspendió la cuenta responsable hasta que actualice sus datos.  
   → «Marcar como atendida».
 
-> Se revisa, se registra qué se hizo y se actúa sobre el responsable.
+> Registro una resolución que explica qué se revisó y qué se hizo, y marco el caso como atendido para dejar constancia.
+
+> Cuando el caso requiere una medida sobre la cuenta, la administración la toma desde el refugio responsable.
 
 - 🖱 Menú → «Refugios» (vista pública) → Hogar Huellas del Mamoré → «Gestionar» → «Suspender cuenta…».
 
 
-## H4 ★ · Suspender una cuenta — Saúl (laptop, perfil Admin · 1 min)
+## 32 · 18:37 · Suspender una cuenta — Saúl (laptop, perfil Admin)
 
-> Suspender no borra nada: la cuenta deja de entrar, y su refugio y sus mascotas desaparecen del público.
+> Cuando una cuenta incumple las normas, el administrador puede suspenderla. El sistema explica el efecto y pide un motivo, que queda registrado.
 
-- 🖱 Motivo:  
+- 🖱 Motivo (al menos 10 caracteres):  
   Datos de contacto y dirección falsos, comprobados a partir de una denuncia.  
-  → confirmar. ✓ «Cuenta suspendida, oculto».  
-  Cambia al perfil «Visitante» → Adoptar → busca a Draco.
+  → confirmar. ✓ «Cuenta suspendida, oculto».
 
-> Si busco a Draco, una mascota de ese refugio, ya no aparece en el catálogo.
+> Al suspender un refugio, su ficha y sus mascotas dejan de verse en público, y la cuenta ya no puede crear contenido.
 
-- 🖱 Vuelve al perfil «Admin» → Gestión de refugios → filtro Visibilidad = «Cuenta suspendida».
+- 🖱 Opcional: perfil «Visitante» → Adoptar → busca a Draco (ya no aparece).
 
+> Elegimos suspender en lugar de eliminar, porque eliminar borraría el historial. La suspensión es reversible y conserva toda la información.
 
-## H5 ★ · Reactivar — Saúl (laptop, perfil Admin · 30 s)
-
-> El registro sigue localizable, y la cuenta se puede reactivar.
-
-- 🖱 «Reactivar» → confirmar. ✓ «Cuenta reactivada».  
-  Entra a «Solicitudes de adopción».
+- 🖱 Perfil «Admin» → panel → «Refugios» (gestión) → filtro Visibilidad = «Cuenta suspendida».
 
 
-## H6 · Supervisar solicitudes — Saúl (laptop, perfil Admin · 30 s)
+## 33 · 19:11 · Reactivar la cuenta — Saúl (laptop, perfil Admin)
 
-> La administración supervisa todas las solicitudes, pero no decide: eso le corresponde al refugio.
+> Después de revisar la corrección de los datos, busco el refugio. La cuenta aparece como suspendida, con su motivo.
+
+- 🖱 «Reactivar cuenta» → confirmar. ✓ Cuenta: Activa.
+
+> Reactivo la cuenta. El sistema conserva la misma ficha y su historia, y el refugio vuelve a ser visible sin registrarse otra vez.
+
+- 🖱 Entra a «Solicitudes de adopción».
+
+
+## 34 · 19:44 · Supervisar solicitudes y publicaciones — Saúl (laptop, perfil Admin)
+
+> En solicitudes de adopción reviso los trámites como administrador, filtrando por estado y por refugio.
 
 - 🖱 Filtra por estado y por refugio. Muestra la de Luna (Concretada) y la de Pimienta (Rechazada).
 
-> Aquí se ve la adopción de Luna, concretada, y la solicitud de Pimienta, rechazada. Es un listado de solo lectura.
+> Aquí están la adopción concretada de Luna y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio.
 
-- 🖱 Entra a «Mascotas».  
-  (Si se omiten H7 y H8: entra a «Reportes».)
+- 🖱 En el panel, entra a «Mascotas» (Supervisión del catálogo) → Tofi → «Retirar publicación» → confirmar.
 
+> En supervisión del catálogo puedo retirar una publicación visible cuando el caso lo requiere. Lo hago con Tofi.
 
-## H7 ○ · Retirar una publicación — Saúl (laptop, perfil Admin · 30 s)
+- 🖱 Filtro «Retiradas» → Tofi → «Reactivar».
 
-> Si una publicación es indebida, la administración la retira del catálogo.
-
-- 🖱 Toto → «Retirar publicación» → confirmar. Luego, «Reactivar».
-
-> Y la puede devolver cuando ya no hay problema.
+> Con el filtro de retiradas la encuentro y la reactivo. Así se ve la relación entre el estado del registro y lo que ve el público.
 
 - 🖱 Entra a «Especies».
 
 
-## H8 ○ · Especies — Saúl (laptop, perfil Admin · 30 s)
+## 35 · 20:20 · Agregar y deshabilitar una especie — Saúl (laptop, perfil Admin)
 
-> Las especies son un catálogo administrable: se agregan o se deshabilitan sin tocar el código.
+> En gestión de especies escribo Hurón y la agrego. Los formularios de mascotas la ofrecen sin tocar el código.
 
-- 🖱 Escribe «Pez» → «Agregar especie». Muestra que aparece al registrar una mascota (perfil Refugio).
+- 🖱 Nombre:  
+  Hurón  
+  → «Agregar especie». (Si ya existe de un ensayo anterior, solo muéstrala.)
 
-> Pez ya aparece al registrar una mascota. Ahora la deshabilito.
+> Después busco Hurón en la tabla y la deshabilito. El registro se conserva, pero deja de ofrecerse como opción.
 
-- 🖱 En «Admin» → Especies → Pez → «Deshabilitar».  
-  Entra a «Reportes».
-
-
-## H9 · Reportes — Saúl (laptop, perfil Admin · 30 s)
-
-> Y los reportes, por rango de fechas, que se descargan en CSV.
-
-- 🖱 Desde el 1 de noviembre de 2026 hasta hoy → «Actualizar datos» → «Descargar CSV».
+- 🖱 Hurón → «Deshabilitar». Luego entra a «Reportes».
 
 
-## H10 ○ · El superusuario — Saúl (laptop, perfil Admin · 20 s)
+## 36 · 20:53 · Reportes y CSV — Saúl (laptop, perfil Admin)
 
-> Por último, el superusuario. Es el único que cambia roles: nadie se registra como administrador.
+> En reportes selecciono un rango de fechas, del primero de noviembre hasta hoy.
 
-- 🖱 Solo explicación oral, con el panel en pantalla.
+- 🖱 Desde 01/11/2026 hasta hoy → «Actualizar datos».
 
-> Ese cambio se hace en la consola de Firebase, y las reglas impiden que un administrador lo haga.
+> El reporte de adopciones concretadas incluye la entrega de Luna que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial.
 
-- 🖱 Sigue Yubidsa con el cierre.
+- 🖱 «Descargar CSV».
+
+> Descargar CSV genera un archivo que se abre en una hoja de cálculo, para analizar el periodo elegido.
+
+- 🖱 Cambia la proyección al celular.  
+  Sigue Yubidsa.
 
 
-## Cierre — Yubidsa (30 s)
+## 37 · 21:24 · Acceso, recuperación y perfil — Yubidsa (celular, PWA)
 
-> Con esto mostramos el sistema completo.
+> Antes de cerrar, revisemos otras funciones. Si entro a un enlace que no existe, el sistema muestra una página de enlace no encontrado.
 
-> El visitante que busca, el adoptante que solicita desde su celular, y el refugio que publica y decide.
+- 🖱 Abre un enlace inexistente, por ejemplo:  
+  https://sistema-de-adopciones-e8cf4.web.app/no-existe  
+  ✓ «Esta página no existe». Cierra sesión y prueba ana@redhuella.test con una contraseña incorrecta.
 
-> El establecimiento que se suma al directorio, y la administración que verifica, modera y supervisa sin perder información.
+> En el inicio de sesión, una contraseña incorrecta muestra un aviso claro.
 
-> Gracias, ingeniero. Quedamos atentos a sus preguntas.
+- 🖱 ✓ «El correo o la contraseña son incorrectos.» Toca «¿Olvidaste tu contraseña?» y escribe:  
+  ana@redhuella.test  
+  → enviar.
+
+> Desde recuperar contraseña escribo el correo para pedir el restablecimiento. Aquí solo comprobamos el formulario, porque es un correo de prueba.
+
+- 🖱 Inicia sesión como Ana → «Mi perfil».
+
+> Con la cuenta de Ana abro mi perfil, donde reviso los datos de contacto, la ubicación y el campo de foto de perfil.
+
+- 🖱 Abre la ficha de Nieve → «Solicitar adopción».
+
+
+## 38 · 22:02 · Cancelar una solicitud pendiente — Yubidsa (celular, PWA)
+
+> Ahora envío una solicitud de prueba por Nieve, una coneja del mismo refugio.
+
+- 🖱 Casa · Espacio exterior Sí · Otras mascotas No · Personas en el hogar 3 · «He tenido mascotas antes».  
+  Motivación:  
+  Tenemos un espacio cerrado en el patio y ya cuidamos un conejo durante cinco años. Queremos adoptar a una coneja tranquila como Nieve.  
+  Marca el compromiso → Enviar → «Mis solicitudes».
+
+> En mis solicitudes ubico la de Nieve. Mientras está pendiente, aparece el botón cancelar solicitud.
+
+- 🖱 «Cancelar solicitud» → confirmar. ✓ Cancelada.
+
+> La cancelo. Esta opción sirve cuando la persona cambia de planes antes de que el refugio responda.
+
+- 🖱 Cambia la proyección a la laptop. Saúl usa el perfil de Chrome «Nuevo» (cierra la sesión de la veterinaria) → «Crear cuenta».  
+  Sigue Saúl.
+
+
+## 39 · 22:34 · Registrar un refugio desde cero — Saúl (laptop, perfil Nuevo)
+
+> También se puede empezar como una organización nueva. Creo una cuenta del tipo refugio, a nombre de Rosa Quispe.
+
+- 🖱 Tipo de cuenta: Albergue/Refugio. Nombre completo:  
+  Rosa Quispe Prueba  
+  Correo (en ensayos: cola-feliz-ensayo1@redhuella.test):  
+  cola-feliz-defensa@redhuella.test  
+  Celular:  
+  76284519  
+  Contraseña de demostración dos veces · Términos → Crear cuenta → «Mi refugio».
+
+> En mi refugio registro el Refugio Cola Feliz, de El Alto, con su descripción, teléfono y horario.
+
+- 🖱 Nombre:  
+  Refugio Cola Feliz  
+  Teléfono: 76284519  
+  Descripción:  
+  Refugio familiar para perros rescatados de la calle en El Alto. Tenemos patios cercados y casetas abrigadas para el frío. Cada perro se entrega vacunado, desparasitado y esterilizado, después de una entrevista con la familia.  
+  Horarios:  
+  Lunes a sábado de 09:00 a 16:00
+
+> Elijo La Paz y El Alto, escribo la dirección y marco el lugar en el mapa.
+
+- 🖱 La Paz / El Alto. Dirección:  
+  Av. 6 de Marzo n.º 1520, zona Villa Bolívar A  
+  Toca el mapa cerca de la Ceja de El Alto. Imagen: cola-feliz-1.jpg (opcional) → Guardar.
+
+> Al guardar, la ficha queda pendiente, y la administración la encuentra en su bandeja de pendientes.
+
+- 🖱 Cambia al perfil «Admin» → «Pendientes de verificar» → abre el Refugio Cola Feliz.
+
+
+## 40 · 23:06 · Otras opciones de verificación — Saúl (laptop, perfil Admin)
+
+> Desde la bandeja de pendientes, además de verificar, puedo rechazar una inscripción con un motivo.
+
+- 🖱 Señala, SIN pulsar, «Rechazar solicitud» en el Refugio Cola Feliz. (Se rechaza después de la defensa.)
+
+> En una ficha ya verificada existe la opción de retirar la verificación. Y en moderación se puede desestimar un reporte que no justifica una medida.
+
+- 🖱 Señala «Desestimar» en Denuncias. Abre «Catálogos base» desde el panel.
+
+> El panel también tiene catálogos base, para cargar departamentos, municipios y especies.
+
+- 🖱 Vuelve al Panel administrativo.
+
+
+## 41 · 23:39 · El superusuario — Saúl (laptop, perfil Admin)
+
+> Por último, el superusuario. En el registro público solo se ofrecen las cuentas de adoptante, refugio y establecimiento: nadie se registra como administrador.
+
+> La administración verifica, modera y supervisa, y las reglas del servidor impiden que un administrador cambie los roles. Solo el superusuario puede hacerlo.
+
+> Con eso termina el recorrido. Yubidsa, te cedo la palabra para cerrar.
+
+- 🖱 Vuelve a la presentación (diapositiva de cierre, si la hay).  
+  Sigue Yubidsa.
+
+
+## 42 · 24:12 · Cierre — Yubidsa
+
+> Para concluir, vimos cómo un visitante busca una mascota, cómo una persona crea su cuenta y solicita adoptar, y cómo el refugio responde y registra la entrega.
+
+> También recorrimos el directorio, las alertas comunitarias, la verificación de establecimientos y la moderación.
+
+> Red Huella reúne esas tareas en un solo sistema, para que el seguimiento quede disponible para todos los que participan.
+
+> Este fue nuestro proyecto de Sistemas I. En nombre de Saúl y mío, muchas gracias por su atención, ingeniero. Quedamos atentos a sus preguntas.
 
 - 🖱 Pulsa Pausar (barra espaciadora).
 
