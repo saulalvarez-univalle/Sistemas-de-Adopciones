@@ -27,7 +27,7 @@ del Mamoré ya existen en el sistema publicado.
 
 ## 1 · 00:00 · El problema — Saúl (diapositiva 1)
 
-> Buenos días, ingeniero. Soy Saúl Álvarez Alanes y, junto a mi compañera Yubidsa Gabriela Bueno Cocarico, presento nuestro proyecto de Sistemas I.
+> Buenos días, ingeniero. Somos Saúl Álvarez y Yubidsa Bueno, y presentamos nuestro proyecto de Sistemas I.
 
 - 🖱 ANTES DE EMPEZAR: diapositiva 1 en pantalla · Chrome con los perfiles Visitante, Refugio Colitas del Valle, Admin y Nuevo · celular de Yubidsa listo para proyectar.  
   Pulsa Escuchar (barra espaciadora). Si el texto no avanza solo, usa las flechas ← →.  
@@ -41,15 +41,13 @@ del Mamoré ya existen en el sistema publicado.
 
 > Los refugios, a su vez, reciben mensajes por distintos canales y llevan el seguimiento a mano.
 
-> Yubidsa, te cedo la palabra para presentar nuestro alcance.
-
 - 🖱 Pasa a la diapositiva 2.  
   Sigue Yubidsa.
 
 
 ## 2 · 00:39 · Objetivo, alcance y usuarios — Yubidsa (diapositiva 2)
 
-> Gracias, Saúl. Nuestro proyecto se llama Red Huella, un sistema web que centraliza la adopción responsable en los nueve departamentos de Bolivia.
+> Frente a eso proponemos Red Huella, un sistema web que centraliza la adopción responsable en los nueve departamentos de Bolivia.
 
 > Reúne el catálogo de mascotas y las solicitudes de adopción, los refugios verificados, el directorio de establecimientos con mapas y el muro de mascotas perdidas y encontradas.
 
@@ -73,8 +71,6 @@ del Mamoré ya existen en el sistema publicado.
 
 > Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas.
 
-> Ahora Yubidsa explicará qué tecnologías permiten coordinar este recorrido.
-
 - 🖱 Pasa a la diapositiva 4.  
   Sigue Yubidsa.
 
@@ -91,7 +87,7 @@ del Mamoré ya existen en el sistema publicado.
 
 > En el celular tenemos dos opciones: el sistema web se instala como aplicación, y para adoptantes hay además una app Android nativa en Kotlin.
 
-> Ahora Saúl mostrará el sistema publicado como visitante.
+> Ahora vamos a recorrer el sistema publicado, rol por rol.
 
 - 🖱 Saúl: sal de la presentación y muestra Chrome, perfil «Visitante», en la página de Inicio.  
   Sigue Saúl.
@@ -194,7 +190,7 @@ del Mamoré ya existen en el sistema publicado.
 
 ## 11 · 06:23 · Web móvil y app Android — Yubidsa (celular)
 
-> Ahora sigo yo. Desde el celular se puede usar el sistema web y, cuando el navegador lo ofrece, instalarlo con un acceso en la pantalla de inicio.
+> Desde el celular se puede usar el sistema web y, cuando el navegador lo ofrece, instalarlo con un acceso en la pantalla de inicio.
 
 - 🖱 Abre el ícono de Red Huella (PWA) en la pantalla de inicio. Luego ciérralo y abre la app Android (sin sesión).
 
@@ -271,15 +267,13 @@ del Mamoré ya existen en el sistema publicado.
 
 > En mis favoritos las encuentro juntas, sin repetir la búsqueda. Para pedir una adopción, en cambio, se usa el botón de solicitud.
 
-> Ahora Saúl entra al panel del refugio para mostrar cómo se publican mascotas y qué pasa con las solicitudes de Ana.
-
 - 🖱 Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Refugio Colitas del Valle» → Mi panel.  
   Sigue Saúl.
 
 
 ## 16 · 09:33 · Panel y ficha del refugio — Saúl (laptop, perfil Refugio)
 
-> Gracias, Yubidsa. Ahora entro como responsable del Refugio Colitas del Valle.
+> Ahora entro como responsable del Refugio Colitas del Valle.
 
 - 🖱 Señala las tarjetas de «Mi panel» y abre «Mi refugio».
 
@@ -370,8 +364,6 @@ del Mamoré ya existen en el sistema publicado.
 
 > Escribo que Pimienta necesita adaptarse en un hogar sin otros gatos y rechazo. Así Ana sabe qué criterio influyó en la decisión.
 
-> Yubidsa nos mostrará cómo recibe Ana estas respuestas.
-
 - 🖱 Cambia la proyección al celular.  
   Sigue Yubidsa.
 
@@ -388,11 +380,8 @@ del Mamoré ya existen en el sistema publicado.
 
 > El centro de notificaciones reúne los avisos que el sistema envía cuando cambia un trámite. Después de revisarlos, los marco como leídos.
 
-- 🖱 «Marcar todas como leídas».
-
-> Saúl, ahora puedes mostrar cómo se registra la entrega de Luna.
-
-- 🖱 Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).  
+- 🖱 «Marcar todas como leídas».  
+  Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).  
   Sigue Saúl.
 
 
@@ -450,8 +439,6 @@ del Mamoré ya existen en el sistema publicado.
   → Enviar. ✓ «Gracias. Tu reporte llegó a la administración y será revisado.»
 
 > Elijo información falsa o engañosa y explico que el teléfono y la dirección no corresponden. La denuncia llega a la bandeja de la administración.
-
-> Saúl continuará con el registro de un establecimiento, y después mostrará cómo se revisan estos casos.
 
 - 🖱 Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Nuevo» → «Crear cuenta».  
   Sigue Saúl.
@@ -723,8 +710,6 @@ del Mamoré ya existen en el sistema publicado.
 
 > La administración verifica, modera y supervisa, y las reglas del servidor impiden que un administrador cambie los roles. Solo el superusuario puede hacerlo.
 
-> Con eso termina el recorrido. Yubidsa, te cedo la palabra para cerrar.
-
 - 🖱 Vuelve a la presentación (diapositiva de cierre, si la hay).  
   Sigue Yubidsa.
 
@@ -737,7 +722,7 @@ del Mamoré ya existen en el sistema publicado.
 
 > Red Huella reúne esas tareas en un solo sistema, para que el seguimiento quede disponible para todos los que participan.
 
-> Este fue nuestro proyecto de Sistemas I. En nombre de Saúl y mío, muchas gracias por su atención, ingeniero. Quedamos atentos a sus preguntas.
+> Este fue nuestro proyecto de Sistemas I. Muchas gracias por su atención, ingeniero. Quedamos atentos a sus preguntas.
 
 - 🖱 Pulsa Pausar (barra espaciadora).
 

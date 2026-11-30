@@ -87,7 +87,7 @@ cada formulario" (documento 08).
 
 ### 1 · 00:00 · El problema — Saúl (diapositiva 1)
 
-> Buenos días, ingeniero. Soy Saúl Álvarez Alanes y, junto a mi compañera Yubidsa Gabriela Bueno Cocarico, presento nuestro proyecto de Sistemas I. Antes de hablar de la solución, quiero comenzar por el problema. En Bolivia, la información sobre adopción suele estar repartida en grupos y publicaciones de redes sociales. Una persona tiene que averiguar si el refugio es confiable, y volver a escribir para conocer el estado de su solicitud. Los refugios, a su vez, reciben mensajes por distintos canales y llevan el seguimiento a mano. Yubidsa, te cedo la palabra para presentar nuestro alcance.
+> Buenos días, ingeniero. Somos Saúl Álvarez y Yubidsa Bueno, y presentamos nuestro proyecto de Sistemas I. Antes de hablar de la solución, quiero comenzar por el problema. En Bolivia, la información sobre adopción suele estar repartida en grupos y publicaciones de redes sociales. Una persona tiene que averiguar si el refugio es confiable, y volver a escribir para conocer el estado de su solicitud. Los refugios, a su vez, reciben mensajes por distintos canales y llevan el seguimiento a mano.
 
 **En pantalla:**
 
@@ -99,7 +99,7 @@ cada formulario" (documento 08).
 
 ### 2 · 00:39 · Objetivo, alcance y usuarios — Yubidsa (diapositiva 2)
 
-> Gracias, Saúl. Nuestro proyecto se llama Red Huella, un sistema web que centraliza la adopción responsable en los nueve departamentos de Bolivia. Reúne el catálogo de mascotas y las solicitudes de adopción, los refugios verificados, el directorio de establecimientos con mapas y el muro de mascotas perdidas y encontradas. En la demostración veremos qué puede hacer un visitante, un adoptante, un refugio, un establecimiento y la administración. Un superusuario gestiona los roles. Los pagos, el chat y las integraciones con otras instituciones quedan fuera del alcance.
+> Frente a eso proponemos Red Huella, un sistema web que centraliza la adopción responsable en los nueve departamentos de Bolivia. Reúne el catálogo de mascotas y las solicitudes de adopción, los refugios verificados, el directorio de establecimientos con mapas y el muro de mascotas perdidas y encontradas. En la demostración veremos qué puede hacer un visitante, un adoptante, un refugio, un establecimiento y la administración. Un superusuario gestiona los roles. Los pagos, el chat y las integraciones con otras instituciones quedan fuera del alcance.
 
 **En pantalla:**
 
@@ -108,7 +108,7 @@ cada formulario" (documento 08).
 
 ### 3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)
 
-> Para entender la demostración, sigamos el recorrido de Luna, una perrita de un refugio de Tiquipaya. El refugio registra su ficha, y la administración lo verifica antes de que el público pueda verlo. Después, el refugio publica a Luna. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud. El refugio evalúa y responde. Si aprueba a una persona, Luna queda en proceso. Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas. Ahora Yubidsa explicará qué tecnologías permiten coordinar este recorrido.
+> Para entender la demostración, sigamos el recorrido de Luna, una perrita de un refugio de Tiquipaya. El refugio registra su ficha, y la administración lo verifica antes de que el público pueda verlo. Después, el refugio publica a Luna. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud. El refugio evalúa y responde. Si aprueba a una persona, Luna queda en proceso. Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas.
 
 **En pantalla:**
 
@@ -117,7 +117,7 @@ cada formulario" (documento 08).
 
 ### 4 · 02:03 · Arquitectura web y móvil — Yubidsa (diapositiva 4)
 
-> Construimos la interfaz web con React y Vite. Firebase Authentication gestiona las cuentas, y Cloud Firestore guarda los datos. Las reglas de Firestore comprueban los permisos en el servidor; por ejemplo, qué rol puede evaluar una solicitud. Publicamos el sistema con Firebase Hosting. Leaflet y OpenStreetMap dibujan los mapas, y Cloudinary almacena las fotografías. En el celular tenemos dos opciones: el sistema web se instala como aplicación, y para adoptantes hay además una app Android nativa en Kotlin. Ahora Saúl mostrará el sistema publicado como visitante.
+> Construimos la interfaz web con React y Vite. Firebase Authentication gestiona las cuentas, y Cloud Firestore guarda los datos. Las reglas de Firestore comprueban los permisos en el servidor; por ejemplo, qué rol puede evaluar una solicitud. Publicamos el sistema con Firebase Hosting. Leaflet y OpenStreetMap dibujan los mapas, y Cloudinary almacena las fotografías. En el celular tenemos dos opciones: el sistema web se instala como aplicación, y para adoptantes hay además una app Android nativa en Kotlin. Ahora vamos a recorrer el sistema publicado, rol por rol.
 
 **En pantalla:**
 
@@ -193,7 +193,7 @@ cada formulario" (documento 08).
 
 ### 11 · 06:23 · Web móvil y app Android — Yubidsa (celular)
 
-> Ahora sigo yo. Desde el celular se puede usar el sistema web y, cuando el navegador lo ofrece, instalarlo con un acceso en la pantalla de inicio. La app Android nativa es otra opción, hecha para adoptantes: permite explorar el catálogo, consultar los refugios, crear una cuenta y seguir las solicitudes.
+> Desde el celular se puede usar el sistema web y, cuando el navegador lo ofrece, instalarlo con un acceso en la pantalla de inicio. La app Android nativa es otra opción, hecha para adoptantes: permite explorar el catálogo, consultar los refugios, crear una cuenta y seguir las solicitudes.
 
 **En pantalla:**
 
@@ -247,7 +247,7 @@ cada formulario" (documento 08).
 
 ### 15 · 08:58 · Favoritos — Yubidsa (celular, PWA)
 
-> Con una cuenta de adoptante también puedo guardar mascotas para revisarlas más tarde, como Pico y Nieve. En mis favoritos las encuentro juntas, sin repetir la búsqueda. Para pedir una adopción, en cambio, se usa el botón de solicitud. Ahora Saúl entra al panel del refugio para mostrar cómo se publican mascotas y qué pasa con las solicitudes de Ana.
+> Con una cuenta de adoptante también puedo guardar mascotas para revisarlas más tarde, como Pico y Nieve. En mis favoritos las encuentro juntas, sin repetir la búsqueda. Para pedir una adopción, en cambio, se usa el botón de solicitud.
 
 **En pantalla:**
 
@@ -257,7 +257,7 @@ cada formulario" (documento 08).
 
 ### 16 · 09:33 · Panel y ficha del refugio — Saúl (laptop, perfil Refugio)
 
-> Gracias, Yubidsa. Ahora entro como responsable del Refugio Colitas del Valle. Desde el panel abro la ficha del refugio, gestiono las mascotas y reviso las solicitudes recibidas. Empiezo por la ficha, porque es lo que ve el visitante. Para mostrar una actualización, cambio el horario a lunes a sábado de nueve a diecisiete y guardo.
+> Ahora entro como responsable del Refugio Colitas del Valle. Desde el panel abro la ficha del refugio, gestiono las mascotas y reviso las solicitudes recibidas. Empiezo por la ficha, porque es lo que ve el visitante. Para mostrar una actualización, cambio el horario a lunes a sábado de nueve a diecisiete y guardo.
 
 **En pantalla:**
 
@@ -314,7 +314,7 @@ cada formulario" (documento 08).
 
 ### 21 · 12:14 · Rechazar con un motivo — Saúl (laptop, perfil Refugio)
 
-> Ahora la solicitud de Ana por Pimienta. Pulso rechazar con el motivo vacío, y el sistema obliga a explicar la decisión. Escribo que Pimienta necesita adaptarse en un hogar sin otros gatos y rechazo. Así Ana sabe qué criterio influyó en la decisión. Yubidsa nos mostrará cómo recibe Ana estas respuestas.
+> Ahora la solicitud de Ana por Pimienta. Pulso rechazar con el motivo vacío, y el sistema obliga a explicar la decisión. Escribo que Pimienta necesita adaptarse en un hogar sin otros gatos y rechazo. Así Ana sabe qué criterio influyó en la decisión.
 
 **En pantalla:**
 
@@ -326,14 +326,14 @@ cada formulario" (documento 08).
 
 ### 22 · 12:46 · Estados y notificaciones de Ana — Yubidsa (celular, PWA)
 
-> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Luna y el de Pimienta por separado. La solicitud aprobada muestra la observación del refugio, y la rechazada, el motivo. El centro de notificaciones reúne los avisos que el sistema envía cuando cambia un trámite. Después de revisarlos, los marco como leídos. Saúl, ahora puedes mostrar cómo se registra la entrega de Luna.
+> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Luna y el de Pimienta por separado. La solicitud aprobada muestra la observación del refugio, y la rechazada, el motivo. El centro de notificaciones reúne los avisos que el sistema envía cuando cambia un trámite. Después de revisarlos, los marco como leídos.
 
 **En pantalla:**
 
 1. PWA → «Mis solicitudes». ✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
 2. Toca la campana de notificaciones.
-3. «Marcar todas como leídas».
-4. Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).  
+3. «Marcar todas como leídas».  
+   Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).  
    Sigue Saúl.
 
 ### 23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)
@@ -372,7 +372,7 @@ cada formulario" (documento 08).
 
 ### 26 · 15:08 · Reportar datos de un refugio — Yubidsa (celular, PWA)
 
-> También puedo reportar contenido cuando veo información dudosa, como en la ficha del Hogar Huellas del Mamoré. Elijo información falsa o engañosa y explico que el teléfono y la dirección no corresponden. La denuncia llega a la bandeja de la administración. Saúl continuará con el registro de un establecimiento, y después mostrará cómo se revisan estos casos.
+> También puedo reportar contenido cuando veo información dudosa, como en la ficha del Hogar Huellas del Mamoré. Elijo información falsa o engañosa y explico que el teléfono y la dirección no corresponden. La denuncia llega a la bandeja de la administración.
 
 **En pantalla:**
 
@@ -569,7 +569,7 @@ cada formulario" (documento 08).
 
 ### 41 · 23:39 · El superusuario — Saúl (laptop, perfil Admin)
 
-> Por último, el superusuario. En el registro público solo se ofrecen las cuentas de adoptante, refugio y establecimiento: nadie se registra como administrador. La administración verifica, modera y supervisa, y las reglas del servidor impiden que un administrador cambie los roles. Solo el superusuario puede hacerlo. Con eso termina el recorrido. Yubidsa, te cedo la palabra para cerrar.
+> Por último, el superusuario. En el registro público solo se ofrecen las cuentas de adoptante, refugio y establecimiento: nadie se registra como administrador. La administración verifica, modera y supervisa, y las reglas del servidor impiden que un administrador cambie los roles. Solo el superusuario puede hacerlo.
 
 **En pantalla:**
 
@@ -578,7 +578,7 @@ cada formulario" (documento 08).
 
 ### 42 · 24:12 · Cierre — Yubidsa
 
-> Para concluir, vimos cómo un visitante busca una mascota, cómo una persona crea su cuenta y solicita adoptar, y cómo el refugio responde y registra la entrega. También recorrimos el directorio, las alertas comunitarias, la verificación de establecimientos y la moderación. Red Huella reúne esas tareas en un solo sistema, para que el seguimiento quede disponible para todos los que participan. Este fue nuestro proyecto de Sistemas I. En nombre de Saúl y mío, muchas gracias por su atención, ingeniero. Quedamos atentos a sus preguntas.
+> Para concluir, vimos cómo un visitante busca una mascota, cómo una persona crea su cuenta y solicita adoptar, y cómo el refugio responde y registra la entrega. También recorrimos el directorio, las alertas comunitarias, la verificación de establecimientos y la moderación. Red Huella reúne esas tareas en un solo sistema, para que el seguimiento quede disponible para todos los que participan. Este fue nuestro proyecto de Sistemas I. Muchas gracias por su atención, ingeniero. Quedamos atentos a sus preguntas.
 
 **En pantalla:**
 
