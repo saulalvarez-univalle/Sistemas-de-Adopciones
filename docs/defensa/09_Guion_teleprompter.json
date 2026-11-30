@@ -46,7 +46,7 @@
   },
   {
     "title": "3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)",
-    "speech": "Para entender la demostración, sigamos el recorrido de Luna, una perrita de un refugio de Tiquipaya.",
+    "speech": "Para entender la demostración, sigamos el recorrido de Sol, una perrita de un refugio de Tiquipaya.",
     "note": null
   },
   {
@@ -56,17 +56,17 @@
   },
   {
     "title": "3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)",
-    "speech": "Después, el refugio publica a Luna. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud.",
+    "speech": "Después, el refugio publica a Sol. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud.",
     "note": null
   },
   {
     "title": "3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)",
-    "speech": "El refugio evalúa y responde. Si aprueba a una persona, Luna queda en proceso.",
+    "speech": "El refugio evalúa y responde. Si aprueba a una persona, Sol queda en proceso.",
     "note": null
   },
   {
     "title": "3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)",
-    "speech": "Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas.",
+    "speech": "Cuando la adopción se concreta, el refugio registra la entrega. Sol sale del catálogo y el sistema avisa a las demás personas interesadas.",
     "note": "Pasa a la diapositiva 4.\nSigue Yubidsa."
   },
   {
@@ -136,21 +136,21 @@
   },
   {
     "title": "6 · 03:25 · Buscar mascotas — Saúl (laptop, perfil Visitante)",
-    "speech": "Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Luna.",
-    "note": "Abre la ficha de Luna."
+    "speech": "Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Sol.",
+    "note": "Abre la ficha de Sol."
   },
   {
-    "title": "7 · 04:01 · Ficha de Luna — Saúl (laptop, perfil Visitante)",
-    "speech": "En la ficha de Luna reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible.",
+    "title": "7 · 04:01 · Ficha de Sol — Saúl (laptop, perfil Visitante)",
+    "speech": "En la ficha de Sol reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible.",
     "note": "Señala en la ficha: foto, datos, refugio y estado «Disponible»."
   },
   {
-    "title": "7 · 04:01 · Ficha de Luna — Saúl (laptop, perfil Visitante)",
+    "title": "7 · 04:01 · Ficha de Sol — Saúl (laptop, perfil Visitante)",
     "speech": "La ficha da el contexto para decidir si tengo condiciones para cuidar a esta mascota. Cuando hay varias fotos, se recorren en una galería.",
     "note": "Toca «Solicitar adopción». ✓ Se abre el inicio de sesión con el mensaje para adoptantes."
   },
   {
-    "title": "7 · 04:01 · Ficha de Luna — Saúl (laptop, perfil Visitante)",
+    "title": "7 · 04:01 · Ficha de Sol — Saúl (laptop, perfil Visitante)",
     "speech": "Al pulsar solicitar adopción como visitante, el sistema me pide iniciar sesión. Así la ficha de evaluación queda vinculada a la persona que la envía.",
     "note": "En el menú, entra a «Refugios». Filtra por Cochabamba."
   },
@@ -222,26 +222,26 @@
   {
     "title": "12 · 07:06 · Crear una cuenta de adoptante — Yubidsa (celular, app Android)",
     "speech": "La corrijo, acepto los términos y envío. La cuenta queda creada como adoptante. Para el resto del ejemplo entro con Ana.",
-    "note": "Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Luna» → ficha → «Quiero adoptar a Luna»."
+    "note": "Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Sol» → ficha → «Quiero adoptar a Sol»."
   },
   {
-    "title": "13 · 07:45 · Ana solicita adoptar a Luna — Yubidsa (celular, app Android)",
+    "title": "13 · 07:45 · Ana solicita adoptar a Sol — Yubidsa (celular, app Android)",
     "speech": "La ficha pregunta el tipo de vivienda, si hay espacio exterior, si hay otras mascotas, cuántas personas viven en el hogar y qué experiencia tiene la familia.",
     "note": "Tipo de vivienda Casa · Espacio exterior Sí · Otras mascotas No · Personas en el hogar 3 · Experiencia «He tenido mascotas antes».\nEn Motivación escribe primero, para mostrar el error:\nMe gustan los perros\n…y pulsa Enviar."
   },
   {
-    "title": "13 · 07:45 · Ana solicita adoptar a Luna — Yubidsa (celular, app Android)",
+    "title": "13 · 07:45 · Ana solicita adoptar a Sol — Yubidsa (celular, app Android)",
     "speech": "Escribí una motivación muy corta para ver la validación: el sistema pide al menos treinta caracteres.",
-    "note": "Borra y escribe la motivación completa:\nVivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Luna no pasaría el día sola.\nMarca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Luna: Pendiente."
+    "note": "Borra y escribe la motivación completa:\nVivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Sol no pasaría el día sola.\nMarca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Sol: Pendiente."
   },
   {
-    "title": "13 · 07:45 · Ana solicita adoptar a Luna — Yubidsa (celular, app Android)",
+    "title": "13 · 07:45 · Ana solicita adoptar a Sol — Yubidsa (celular, app Android)",
     "speech": "Completo la explicación, acepto el compromiso y envío. En mis solicitudes veo que quedó pendiente.",
-    "note": "Vuelve a la ficha de Luna e intenta solicitarla otra vez."
+    "note": "Vuelve a la ficha de Sol e intenta solicitarla otra vez."
   },
   {
     "title": "14 · 08:23 · Sin solicitudes duplicadas — Yubidsa (celular, app Android y PWA)",
-    "speech": "Si intento solicitar a Luna otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado.",
+    "speech": "Si intento solicitar a Sol otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado.",
     "note": "✓ «Ya tienes una solicitud activa para esta mascota.»\nAbre la PWA (sesión de Ana) → ficha de Pimienta → «Solicitar adopción»."
   },
   {
@@ -311,32 +311,32 @@
   },
   {
     "title": "18 · 10:42 · Editar una mascota — Saúl (laptop, perfil Refugio)",
-    "speech": "Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Luna.",
-    "note": "Entra a «Solicitudes recibidas» → filtra por Luna."
+    "speech": "Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Sol.",
+    "note": "Entra a «Solicitudes recibidas» → filtra por Sol."
   },
   {
     "title": "19 · 11:11 · Leer la ficha de un adoptante — Saúl (laptop, perfil Refugio)",
     "speech": "En solicitudes recibidas, el refugio ve quién solicita cada mascota y en qué estado está el trámite.",
-    "note": "Señala las dos solicitudes por Luna: Ana y Bruno. Abre los datos de evaluación de Ana."
+    "note": "Señala las dos solicitudes por Sol: Ana y Bruno. Abre los datos de evaluación de Ana."
   },
   {
     "title": "19 · 11:11 · Leer la ficha de un adoptante — Saúl (laptop, perfil Refugio)",
-    "speech": "Luna tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación.",
+    "speech": "Sol tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación.",
     "note": null
   },
   {
     "title": "19 · 11:11 · Leer la ficha de un adoptante — Saúl (laptop, perfil Refugio)",
     "speech": "El refugio decide la adopción, porque conoce a la mascota y coordina la entrega con la persona elegida.",
-    "note": "En la solicitud de Ana por Luna, Observaciones:\nGracias por tu solicitud, Ana. Tu ficha cumple con lo que Luna necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.\n→ «Aprobar solicitud»."
+    "note": "En la solicitud de Ana por Sol, Observaciones:\nGracias por tu solicitud, Ana. Tu ficha cumple con lo que Sol necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.\n→ «Aprobar solicitud»."
   },
   {
     "title": "20 · 11:45 · Aprobar la solicitud de Ana — Saúl (laptop, perfil Refugio)",
     "speech": "Escribo una observación para coordinar una visita el sábado y apruebo.",
-    "note": "✓ Ana: Aprobada · Luna: En proceso · Bruno: sigue en espera."
+    "note": "✓ Ana: Aprobada · Sol: En proceso · Bruno: sigue en espera."
   },
   {
     "title": "20 · 11:45 · Aprobar la solicitud de Ana — Saúl (laptop, perfil Refugio)",
-    "speech": "Luna pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas.",
+    "speech": "Sol pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas.",
     "note": null
   },
   {
@@ -356,8 +356,8 @@
   },
   {
     "title": "22 · 12:46 · Estados y notificaciones de Ana — Yubidsa (celular, PWA)",
-    "speech": "Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Luna y el de Pimienta por separado.",
-    "note": "PWA → «Mis solicitudes». ✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo."
+    "speech": "Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Sol y el de Pimienta por separado.",
+    "note": "PWA → «Mis solicitudes». ✓ Sol: Aprobada, con la observación · Pimienta: Rechazada, con el motivo."
   },
   {
     "title": "22 · 12:46 · Estados y notificaciones de Ana — Yubidsa (celular, PWA)",
@@ -370,28 +370,28 @@
     "note": "«Marcar todas como leídas».\nCambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).\nSigue Saúl."
   },
   {
-    "title": "23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)",
-    "speech": "Cuando entrega a Luna, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada.",
-    "note": "Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar."
+    "title": "23 · 13:23 · Registrar la entrega de Sol — Saúl (laptop, perfil Refugio)",
+    "speech": "Cuando entrega a Sol, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada.",
+    "note": "Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar.\nEN LOS ENSAYOS NO: pulsa «La adopción no se concretó» con un motivo. Una adopción concretada no se deshace y Sol se necesita el lunes."
   },
   {
-    "title": "23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)",
-    "speech": "Luna queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso.",
+    "title": "23 · 13:23 · Registrar la entrega de Sol — Saúl (laptop, perfil Refugio)",
+    "speech": "Sol queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso.",
     "note": null
   },
   {
-    "title": "23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)",
-    "speech": "Si la entrega no se concretara, el refugio podría devolver a Luna a disponible, explicando el motivo. Así el historial refleja lo que pasó.",
+    "title": "23 · 13:23 · Registrar la entrega de Sol — Saúl (laptop, perfil Refugio)",
+    "speech": "Si la entrega no se concretara, el refugio podría devolver a Sol a disponible, explicando el motivo. Así el historial refleja lo que pasó.",
     "note": "Cambia la proyección al celular. Yubidsa abre en la PWA «Mis mascotas adoptadas».\nSigue Yubidsa."
   },
   {
     "title": "24 · 13:55 · Historial de adopciones — Yubidsa (celular, PWA y app Android)",
-    "speech": "Desde la cuenta de Ana abro mis mascotas adoptadas. Luna aparece aquí después de que el refugio registró la entrega.",
-    "note": "Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Luna: Concretada · Pimienta: Rechazada."
+    "speech": "Desde la cuenta de Ana abro mis mascotas adoptadas. Sol aparece aquí después de que el refugio registró la entrega.",
+    "note": "Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Sol: Concretada · Pimienta: Rechazada."
   },
   {
     "title": "24 · 13:55 · Historial de adopciones — Yubidsa (celular, PWA y app Android)",
-    "speech": "En la app Android, la misma cuenta muestra a Luna como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.",
+    "speech": "En la app Android, la misma cuenta muestra a Sol como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.",
     "note": "Vuelve a la PWA → «Mascotas perdidas» → «Publicar una alerta»."
   },
   {
@@ -532,11 +532,11 @@
   {
     "title": "34 · 19:44 · Supervisar solicitudes y publicaciones — Saúl (laptop, perfil Admin)",
     "speech": "En solicitudes de adopción reviso los trámites como administrador, filtrando por estado y por refugio.",
-    "note": "Filtra por estado y por refugio. Muestra la de Luna (Concretada) y la de Pimienta (Rechazada)."
+    "note": "Filtra por estado y por refugio. Muestra la de Sol (Concretada) y la de Pimienta (Rechazada)."
   },
   {
     "title": "34 · 19:44 · Supervisar solicitudes y publicaciones — Saúl (laptop, perfil Admin)",
-    "speech": "Aquí están la adopción concretada de Luna y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio.",
+    "speech": "Aquí están la adopción concretada de Sol y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio.",
     "note": "En el panel, entra a «Mascotas» (Supervisión del catálogo) → Tofi → «Retirar publicación» → confirmar."
   },
   {
@@ -566,7 +566,7 @@
   },
   {
     "title": "36 · 20:53 · Reportes y CSV — Saúl (laptop, perfil Admin)",
-    "speech": "El reporte de adopciones concretadas incluye la entrega de Luna que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial.",
+    "speech": "El reporte de adopciones concretadas incluye la entrega de Sol que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial.",
     "note": "«Descargar CSV»."
   },
   {

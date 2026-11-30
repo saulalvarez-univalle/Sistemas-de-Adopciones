@@ -21,7 +21,7 @@ y se pega con ⌘V. En el celular se escribe mirándolo.
 
 Lo que se crea en vivo usa los datos de "06 Datos para pruebas" (Lucía,
 Tofi, Bombón, la Clínica Veterinaria Pata Sana y el Refugio Cola Feliz),
-con sus fotos. Luna, Ana, Bruno, Pimienta, Nieve, Pico y el Hogar Huellas
+con sus fotos. Sol, Ana, Bruno, Pimienta, Nieve, Pico y el Hogar Huellas
 del Mamoré ya existen en el sistema publicado.
 
 
@@ -61,15 +61,15 @@ del Mamoré ya existen en el sistema publicado.
 
 ## 3 · 01:25 · De la publicación a la adopción — Saúl (diapositiva 3)
 
-> Para entender la demostración, sigamos el recorrido de Luna, una perrita de un refugio de Tiquipaya.
+> Para entender la demostración, sigamos el recorrido de Sol, una perrita de un refugio de Tiquipaya.
 
 > El refugio registra su ficha, y la administración lo verifica antes de que el público pueda verlo.
 
-> Después, el refugio publica a Luna. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud.
+> Después, el refugio publica a Sol. Una persona interesada envía una ficha de evaluación y consulta el estado de su solicitud.
 
-> El refugio evalúa y responde. Si aprueba a una persona, Luna queda en proceso.
+> El refugio evalúa y responde. Si aprueba a una persona, Sol queda en proceso.
 
-> Cuando la adopción se concreta, el refugio registra la entrega. Luna sale del catálogo y el sistema avisa a las demás personas interesadas.
+> Cuando la adopción se concreta, el refugio registra la entrega. Sol sale del catálogo y el sistema avisa a las demás personas interesadas.
 
 - 🖱 Pasa a la diapositiva 4.  
   Sigue Yubidsa.
@@ -124,14 +124,14 @@ del Mamoré ya existen en el sistema publicado.
 
 - 🖱 Pulsa «Limpiar filtros». Luego: Especie = Perro → Departamento = Cochabamba → Municipio = Tiquipaya.
 
-> Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Luna.
+> Limpiar filtros vuelve al listado inicial. Ahora busco perros en Tiquipaya, Cochabamba, y abro la ficha de Sol.
 
-- 🖱 Abre la ficha de Luna.
+- 🖱 Abre la ficha de Sol.
 
 
-## 7 · 04:01 · Ficha de Luna — Saúl (laptop, perfil Visitante)
+## 7 · 04:01 · Ficha de Sol — Saúl (laptop, perfil Visitante)
 
-> En la ficha de Luna reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible.
+> En la ficha de Sol reviso su fotografía, especie, edad, sexo, tamaño y raza, el refugio responsable y si está disponible.
 
 - 🖱 Señala en la ficha: foto, datos, refugio y estado «Disponible».
 
@@ -217,10 +217,10 @@ del Mamoré ya existen en el sistema publicado.
 
 > La corrijo, acepto los términos y envío. La cuenta queda creada como adoptante. Para el resto del ejemplo entro con Ana.
 
-- 🖱 Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Luna» → ficha → «Quiero adoptar a Luna».
+- 🖱 Cierra sesión. Inicia sesión como ana@redhuella.test → busca «Sol» → ficha → «Quiero adoptar a Sol».
 
 
-## 13 · 07:45 · Ana solicita adoptar a Luna — Yubidsa (celular, app Android)
+## 13 · 07:45 · Ana solicita adoptar a Sol — Yubidsa (celular, app Android)
 
 > La ficha pregunta el tipo de vivienda, si hay espacio exterior, si hay otras mascotas, cuántas personas viven en el hogar y qué experiencia tiene la familia.
 
@@ -232,17 +232,17 @@ del Mamoré ya existen en el sistema publicado.
 > Escribí una motivación muy corta para ver la validación: el sistema pide al menos treinta caracteres.
 
 - 🖱 Borra y escribe la motivación completa:  
-  Vivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Luna no pasaría el día sola.  
-  Marca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Luna: Pendiente.
+  Vivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Sol no pasaría el día sola.  
+  Marca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Sol: Pendiente.
 
 > Completo la explicación, acepto el compromiso y envío. En mis solicitudes veo que quedó pendiente.
 
-- 🖱 Vuelve a la ficha de Luna e intenta solicitarla otra vez.
+- 🖱 Vuelve a la ficha de Sol e intenta solicitarla otra vez.
 
 
 ## 14 · 08:23 · Sin solicitudes duplicadas — Yubidsa (celular, app Android y PWA)
 
-> Si intento solicitar a Luna otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado.
+> Si intento solicitar a Sol otra vez con la misma cuenta, el sistema detecta que Ana ya tiene una solicitud activa y bloquea el duplicado.
 
 - 🖱 ✓ «Ya tienes una solicitud activa para esta mascota.»  
   Abre la PWA (sesión de Ana) → ficha de Pimienta → «Solicitar adopción».
@@ -321,23 +321,23 @@ del Mamoré ya existen en el sistema publicado.
 
 - 🖱 Señala, SIN pulsarlos, «No disponible» y «Dar de baja».
 
-> Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Luna.
+> Desde aquí también se puede marcar como no disponible o dar de baja una publicación, sin borrar el registro. Ahora veamos quién solicitó a Sol.
 
-- 🖱 Entra a «Solicitudes recibidas» → filtra por Luna.
+- 🖱 Entra a «Solicitudes recibidas» → filtra por Sol.
 
 
 ## 19 · 11:11 · Leer la ficha de un adoptante — Saúl (laptop, perfil Refugio)
 
 > En solicitudes recibidas, el refugio ve quién solicita cada mascota y en qué estado está el trámite.
 
-- 🖱 Señala las dos solicitudes por Luna: Ana y Bruno. Abre los datos de evaluación de Ana.
+- 🖱 Señala las dos solicitudes por Sol: Ana y Bruno. Abre los datos de evaluación de Ana.
 
-> Luna tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación.
+> Sol tiene dos solicitudes, la de Ana y la de Bruno. Al abrir la de Ana veo su vivienda, espacio exterior, otras mascotas, personas en el hogar, experiencia y motivación.
 
 > El refugio decide la adopción, porque conoce a la mascota y coordina la entrega con la persona elegida.
 
-- 🖱 En la solicitud de Ana por Luna, Observaciones:  
-  Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Luna necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.  
+- 🖱 En la solicitud de Ana por Sol, Observaciones:  
+  Gracias por tu solicitud, Ana. Tu ficha cumple con lo que Sol necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.  
   → «Aprobar solicitud».
 
 
@@ -345,9 +345,9 @@ del Mamoré ya existen en el sistema publicado.
 
 > Escribo una observación para coordinar una visita el sábado y apruebo.
 
-- 🖱 ✓ Ana: Aprobada · Luna: En proceso · Bruno: sigue en espera.
+- 🖱 ✓ Ana: Aprobada · Sol: En proceso · Bruno: sigue en espera.
 
-> Luna pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas.
+> Sol pasa a en proceso, y la solicitud de Bruno queda en espera hasta que se resuelva la adopción. Así no se compromete la misma mascota con dos personas.
 
 > Ana recibe un aviso y puede leer la observación desde su cuenta. La aprobación es el paso previo a la entrega.
 
@@ -370,9 +370,9 @@ del Mamoré ya existen en el sistema publicado.
 
 ## 22 · 12:46 · Estados y notificaciones de Ana — Yubidsa (celular, PWA)
 
-> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Luna y el de Pimienta por separado.
+> Vuelvo a la cuenta de Ana. En mis solicitudes veo el estado de Sol y el de Pimienta por separado.
 
-- 🖱 PWA → «Mis solicitudes». ✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
+- 🖱 PWA → «Mis solicitudes». ✓ Sol: Aprobada, con la observación · Pimienta: Rechazada, con el motivo.
 
 > La solicitud aprobada muestra la observación del refugio, y la rechazada, el motivo.
 
@@ -385,15 +385,16 @@ del Mamoré ya existen en el sistema publicado.
   Sigue Saúl.
 
 
-## 23 · 13:23 · Registrar la entrega de Luna — Saúl (laptop, perfil Refugio)
+## 23 · 13:23 · Registrar la entrega de Sol — Saúl (laptop, perfil Refugio)
 
-> Cuando entrega a Luna, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada.
+> Cuando entrega a Sol, el refugio abre las solicitudes aprobadas pendientes de concretar y registra la adopción concretada.
 
-- 🖱 Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar.
+- 🖱 Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar.  
+  EN LOS ENSAYOS NO: pulsa «La adopción no se concretó» con un motivo. Una adopción concretada no se deshace y Sol se necesita el lunes.
 
-> Luna queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso.
+> Sol queda adoptada y sale del catálogo. Las solicitudes de las demás personas, como la de Bruno, se cierran con un aviso.
 
-> Si la entrega no se concretara, el refugio podría devolver a Luna a disponible, explicando el motivo. Así el historial refleja lo que pasó.
+> Si la entrega no se concretara, el refugio podría devolver a Sol a disponible, explicando el motivo. Así el historial refleja lo que pasó.
 
 - 🖱 Cambia la proyección al celular. Yubidsa abre en la PWA «Mis mascotas adoptadas».  
   Sigue Yubidsa.
@@ -401,11 +402,11 @@ del Mamoré ya existen en el sistema publicado.
 
 ## 24 · 13:55 · Historial de adopciones — Yubidsa (celular, PWA y app Android)
 
-> Desde la cuenta de Ana abro mis mascotas adoptadas. Luna aparece aquí después de que el refugio registró la entrega.
+> Desde la cuenta de Ana abro mis mascotas adoptadas. Sol aparece aquí después de que el refugio registró la entrega.
 
-- 🖱 Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Luna: Concretada · Pimienta: Rechazada.
+- 🖱 Abre la app Android (sesión de Ana) → «Mis solicitudes». ✓ Sol: Concretada · Pimienta: Rechazada.
 
-> En la app Android, la misma cuenta muestra a Luna como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.
+> En la app Android, la misma cuenta muestra a Sol como concretada y a Pimienta como rechazada. Así se distingue lo que solo solicité de lo que ya me entregaron.
 
 - 🖱 Vuelve a la PWA → «Mascotas perdidas» → «Publicar una alerta».
 
@@ -570,9 +571,9 @@ del Mamoré ya existen en el sistema publicado.
 
 > En solicitudes de adopción reviso los trámites como administrador, filtrando por estado y por refugio.
 
-- 🖱 Filtra por estado y por refugio. Muestra la de Luna (Concretada) y la de Pimienta (Rechazada).
+- 🖱 Filtra por estado y por refugio. Muestra la de Sol (Concretada) y la de Pimienta (Rechazada).
 
-> Aquí están la adopción concretada de Luna y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio.
+> Aquí están la adopción concretada de Sol y el rechazo de Pimienta. La administración supervisa, pero la evaluación corresponde al refugio.
 
 - 🖱 En el panel, entra a «Mascotas» (Supervisión del catálogo) → Tofi → «Retirar publicación» → confirmar.
 
@@ -604,7 +605,7 @@ del Mamoré ya existen en el sistema publicado.
 
 - 🖱 Desde 01/11/2026 hasta hoy → «Actualizar datos».
 
-> El reporte de adopciones concretadas incluye la entrega de Luna que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial.
+> El reporte de adopciones concretadas incluye la entrega de Sol que acabamos de registrar. También hay reportes de mascotas por estado y de cobertura territorial.
 
 - 🖱 «Descargar CSV».
 
