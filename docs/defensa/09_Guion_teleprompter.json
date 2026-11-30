@@ -1,0 +1,592 @@
+[
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "Buenos días, ingeniero. Somos Saúl Álvarez y Yubidsa Bueno, y presentamos nuestro proyecto de Sistemas I.",
+    "note": "ANTES DE EMPEZAR: diapositiva 1 en pantalla · Chrome con los cuatro perfiles abiertos · celular de Yubidsa listo para proyectar.\nPulsa Escuchar (barra espaciadora). Si el texto no avanza solo, usa las flechas ← →.\n★ = siempre · ○ = se omite si piden acortar (salta con «Índice»).\nEn esta diapositiva NO digas «Red Huella» ni «nuestra solución»: solo el problema."
+  },
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "Partimos de una situación concreta.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "En Bolivia, quien quiere adoptar una mascota encuentra la información repartida en publicaciones de redes sociales.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "Y no tiene forma de saber si quien publica es un refugio real.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "Cuando pregunta por un animal, no puede seguir en qué estado está su pedido.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "Los refugios reciben consultas por muchos canales a la vez y llevan el seguimiento a mano.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 1 · El problema — Saúl (1 min)",
+    "speech": "Y para encontrar una veterinaria cercana, o avisar que se perdió una mascota, se depende otra vez de grupos y publicaciones dispersas.",
+    "note": "Pasa a la diapositiva 2.\nSigue Yubidsa."
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "Frente a eso proponemos Red Huella: un sistema web que centraliza la adopción de mascotas con refugios verificados.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "Su alcance cubre los nueve departamentos del país.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "Incluye el catálogo de mascotas, las solicitudes de adopción con su seguimiento, y un directorio de veterinarias y tiendas en un mapa.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "También el muro de mascotas perdidas y la administración del sistema.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "Quedan fuera del alcance los pagos, el chat en línea y la conexión con sistemas de otras instituciones.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "Los usuarios son cinco: el visitante, el adoptante, el refugio, el establecimiento de servicios y la administración.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 2 · Objetivo, alcance y usuarios — Yubidsa (1 min)",
+    "speech": "Además, un superusuario gestiona los roles.",
+    "note": "Pasa a la diapositiva 3.\nSigue Saúl."
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "El sistema funciona como un ciclo de cuatro pasos.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "Primero, un refugio se registra, pero no aparece en público hasta que la administración lo verifica.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "Segundo, una vez verificado, el refugio publica sus mascotas.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "Tercero, un adoptante elige una mascota y envía su solicitud con una ficha de evaluación.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "Cuarto, el refugio aprueba o rechaza la solicitud, y el rechazo siempre lleva un motivo.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "Cuando entrega al animal, el refugio registra la adopción. La mascota sale del catálogo y quienes también la habían pedido reciben un aviso.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 3 · Cómo funciona — Saúl (1 min)",
+    "speech": "Por encima de todo, la administración puede suspender a un responsable: deja de entrar y su refugio desaparece del público, sin borrar nada.",
+    "note": "Pasa a la diapositiva 4.\nSigue Yubidsa."
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Cada herramienta que usamos cumple una función concreta.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "React con Vite construye la interfaz web.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Firebase Authentication maneja las cuentas y las contraseñas.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Cloud Firestore guarda los datos, y sus reglas de seguridad deciden en el servidor quién puede leer o modificar cada registro.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Firebase Hosting publica el sistema en internet.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Leaflet, con OpenStreetMap, dibuja los mapas.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Y Cloudinary almacena las fotografías.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "En el celular, el mismo sistema web se instala como aplicación. Además, tenemos una app Android nativa para adoptantes, hecha en Kotlin.",
+    "note": null
+  },
+  {
+    "title": "Diapositiva 4 · Tecnologías — Yubidsa (1 min)",
+    "speech": "Ahora vamos a recorrer el sistema publicado, rol por rol. Saúl.",
+    "note": "Saúl: sal de la presentación y muestra Chrome, perfil «Visitante», en la página de Inicio del sistema.\nSigue Saúl."
+  },
+  {
+    "title": "A1 ★ · Inicio — Saúl (laptop, perfil Visitante · 40 s)",
+    "speech": "Así ve el sistema cualquier persona, sin tener una cuenta.",
+    "note": "Baja despacio por la portada hasta las cuatro tarjetas: Adoptar, Refugios, Servicios y Mascotas perdidas."
+  },
+  {
+    "title": "A1 ★ · Inicio — Saúl (laptop, perfil Visitante · 40 s)",
+    "speech": "El inicio explica qué es Red Huella y lleva a sus cuatro secciones: adoptar, refugios, servicios y mascotas perdidas.",
+    "note": "Sigue bajando: «Nosotros» y el pie de página.\nLuego, en el menú, entra a «Adoptar»."
+  },
+  {
+    "title": "A2 ★ · Catálogo — Saúl (laptop, perfil Visitante · 1 min)",
+    "speech": "El catálogo reúne las mascotas de todos los refugios verificados del país, de siete especies distintas.",
+    "note": "Filtro Especie = «Ave doméstica».\n✓ Aparecen Pico y Lima, y el contador «coinciden con tu búsqueda» cambia."
+  },
+  {
+    "title": "A2 ★ · Catálogo — Saúl (laptop, perfil Visitante · 1 min)",
+    "speech": "Si filtro por ave doméstica, aparecen Pico y Lima, y el contador cambia con cada filtro.",
+    "note": "Filtro Especie = «Reptiles»."
+  },
+  {
+    "title": "A2 ★ · Catálogo — Saúl (laptop, perfil Visitante · 1 min)",
+    "speech": "Y no solo hay perros y gatos: también hay reptiles, aves, cobayos y hámsters.",
+    "note": "Pulsa «Limpiar filtros».\nLuego: Departamento = Cochabamba → Municipio = Tiquipaya → Especie = Perro."
+  },
+  {
+    "title": "A2 ★ · Catálogo — Saúl (laptop, perfil Visitante · 1 min)",
+    "speech": "Ahora busco perros en Tiquipaya, Cochabamba, donde está el refugio de nuestra historia.",
+    "note": "Abre la ficha de Luna."
+  },
+  {
+    "title": "A3 ★ · Ficha de una mascota — Saúl (laptop, perfil Visitante · 30 s)",
+    "speech": "La ficha muestra todo lo que el adoptante necesita para decidir.",
+    "note": "Señala en la ficha de Luna: foto, edad, tamaño, sexo, raza, refugio y estado «Disponible»."
+  },
+  {
+    "title": "A3 ★ · Ficha de una mascota — Saúl (laptop, perfil Visitante · 30 s)",
+    "speech": "Su edad, tamaño, sexo y raza, el refugio que la publica y si está disponible.",
+    "note": "Vuelve atrás y abre la ficha de Nieve (coneja, mismo refugio). Pasa sus dos fotos."
+  },
+  {
+    "title": "A3 ★ · Ficha de una mascota — Saúl (laptop, perfil Visitante · 30 s)",
+    "speech": "Cuando una mascota tiene varias fotos, la ficha las muestra en una galería, como con Nieve.",
+    "note": "Vuelve a la ficha de Luna."
+  },
+  {
+    "title": "A4 ★ · Pedir una cuenta para adoptar — Saúl (laptop, perfil Visitante · 15 s)",
+    "speech": "Para adoptar hay que tener una cuenta.",
+    "note": "Toca «Solicitar adopción».\n✓ Se abre el inicio de sesión con el mensaje para adoptantes."
+  },
+  {
+    "title": "A4 ★ · Pedir una cuenta para adoptar — Saúl (laptop, perfil Visitante · 15 s)",
+    "speech": "El sistema pide iniciar sesión y, después, devuelve a la persona a la misma mascota.",
+    "note": "En el menú, entra a «Refugios».\n(Versión núcleo: salta a la transición del bloque A con «Índice».)"
+  },
+  {
+    "title": "A5 · Refugios — Saúl (laptop, perfil Visitante · 40 s)",
+    "speech": "Los refugios que se ven aquí están todos verificados.",
+    "note": "Filtra por Cochabamba. En la tarjeta de Colitas del Valle, señala el teléfono y el horario."
+  },
+  {
+    "title": "A5 · Refugios — Saúl (laptop, perfil Visitante · 40 s)",
+    "speech": "Cada tarjeta tiene sus datos de contacto, su horario, su ubicación y sus mascotas.",
+    "note": "Toca «Ver ubicación» (mapa) y luego «Ver todas» (sus mascotas).\nDespués, en el menú, entra a «Servicios»."
+  },
+  {
+    "title": "A6 · Servicios — Saúl (laptop, perfil Visitante · 40 s)",
+    "speech": "El directorio de servicios muestra en el mapa las veterinarias, tiendas y peluquerías verificadas.",
+    "note": "Filtra por Veterinaria y toca un marcador del mapa."
+  },
+  {
+    "title": "A6 · Servicios — Saúl (laptop, perfil Visitante · 40 s)",
+    "speech": "Cada marcador tiene sus datos, y desde aquí se abre la ruta para llegar.",
+    "note": "Toca «Cómo llegar →» y muestra la ruta.\nVuelve al sistema y entra a «Mascotas perdidas»."
+  },
+  {
+    "title": "A7 ○ · Mascotas perdidas — Saúl (laptop, perfil Visitante · 20 s)",
+    "speech": "Y este es el muro de mascotas perdidas y encontradas, que cualquiera puede consultar.",
+    "note": "Usa los filtros por tipo y por zona."
+  },
+  {
+    "title": "A7 ○ · Mascotas perdidas — Saúl (laptop, perfil Visitante · 20 s)",
+    "speech": "Para publicar una alerta se necesita una cuenta. Eso lo mostrará Yubidsa más adelante.",
+    "note": null
+  },
+  {
+    "title": "Transición A → B — Saúl",
+    "speech": "Ahora, la experiencia del adoptante en el celular. Yubidsa.",
+    "note": "Cambia la proyección al celular de Yubidsa.\nSigue Yubidsa."
+  },
+  {
+    "title": "B1 ★ · El sistema instalado en el celular — Yubidsa (celular, PWA · 30 s)",
+    "speech": "En el celular, el sistema web se instala como una aplicación.",
+    "note": "En la pantalla de inicio del celular, abre el ícono de Red Huella (la PWA)."
+  },
+  {
+    "title": "B1 ★ · El sistema instalado en el celular — Yubidsa (celular, PWA · 30 s)",
+    "speech": "Queda en la pantalla de inicio y se abre a pantalla completa, sin la barra del navegador.",
+    "note": "Sal de la PWA y abre la app Android (sin sesión).\nSi se omite B2: inicia sesión como ana@redhuella.test y salta a B3."
+  },
+  {
+    "title": "B2 ○ · Crear una cuenta en la app Android — Yubidsa (celular, app Android · 1 min)",
+    "speech": "Para el adoptante tenemos además una app Android nativa. Primero, voy a crear una cuenta.",
+    "note": "Toca «Crear cuenta». Muestra los errores, uno por uno:\n• correo: camila@redhuella\n• celular: 1234\n• confirmación de contraseña distinta"
+  },
+  {
+    "title": "B2 ○ · Crear una cuenta en la app Android — Yubidsa (celular, app Android · 1 min)",
+    "speech": "El formulario revisa cada dato: el formato del correo, que el celular sea boliviano y que las contraseñas coincidan.",
+    "note": "Registra a Camila. Nombre completo:\nCamila Rojas Prueba\nCorreo (en ensayos: camila-ensayo1@redhuella.test):\ncamila-defensa@redhuella.test\nCelular:\n74581236\nContraseña de demostración dos veces · marca Términos → Crear cuenta."
+  },
+  {
+    "title": "B2 ○ · Crear una cuenta en la app Android — Yubidsa (celular, app Android · 1 min)",
+    "speech": "La cuenta queda creada con el rol de adoptante y entra directamente a la app.",
+    "note": "Cierra sesión. Inicia sesión como ana@redhuella.test."
+  },
+  {
+    "title": "B3 ★ · Solicitar a Luna — Yubidsa (celular, app Android · 1 min 30 s)",
+    "speech": "Ahora entro con la cuenta de Ana, que quiere adoptar a Luna.",
+    "note": "Busca «Luna» → abre su ficha → «Quiero adoptar a Luna»."
+  },
+  {
+    "title": "B3 ★ · Solicitar a Luna — Yubidsa (celular, app Android · 1 min 30 s)",
+    "speech": "La solicitud lleva una ficha de evaluación: vivienda, espacio, otras mascotas, personas en el hogar y experiencia.",
+    "note": "Llena: Tipo de vivienda Casa · Espacio exterior Sí · Otras mascotas No · Personas en el hogar 3 · Experiencia «He tenido mascotas antes».\nEn Motivación escribe primero, para mostrar el error:\nMe gustan los perros\n…y pulsa Enviar."
+  },
+  {
+    "title": "B3 ★ · Solicitar a Luna — Yubidsa (celular, app Android · 1 min 30 s)",
+    "speech": "Si la motivación es muy corta, la app no deja enviar: pide al menos treinta caracteres.",
+    "note": "Borra y escribe la motivación completa:\nVivo con mi mamá y mi hermano en una casa con patio cerrado en Tiquipaya. Tuvimos una perrita durante doce años y queremos volver a darle un hogar a un perro adulto. Trabajo desde casa, así que Luna no pasaría el día sola.\nMarca el compromiso → Enviar. Abre «Mis solicitudes». ✓ Luna: Pendiente."
+  },
+  {
+    "title": "B3 ★ · Solicitar a Luna — Yubidsa (celular, app Android · 1 min 30 s)",
+    "speech": "La solicitud queda registrada, y Ana la ve como pendiente.",
+    "note": "Vuelve a la ficha de Luna e intenta solicitarla otra vez."
+  },
+  {
+    "title": "B4 ★ · Sin solicitudes repetidas — Yubidsa (celular, app Android · 20 s)",
+    "speech": "Si intento enviar otra solicitud por la misma mascota, el sistema no lo permite.",
+    "note": "✓ Debe salir: «Ya tienes una solicitud activa para esta mascota.»\nDespués, abre la PWA (ya tiene la sesión de Ana) → ficha de Pimienta."
+  },
+  {
+    "title": "B5 · Otra solicitud y favoritos — Yubidsa (celular, PWA · 1 min)",
+    "speech": "Desde la PWA, Ana también solicita a Pimienta, una gata del mismo refugio.",
+    "note": "«Solicitar adopción» → Tipo de vivienda Departamento · Espacio exterior No · Otras mascotas Sí, gatos · Personas en el hogar 2 · Experiencia «Tengo mascotas actualmente».\nMotivación:\nTengo un gato de cinco años y me gustaría que tenga compañía. Vivo en un departamento con las ventanas protegidas con malla y paso las tardes en casa.\nMarca el compromiso → Enviar."
+  },
+  {
+    "title": "B5 · Otra solicitud y favoritos — Yubidsa (celular, PWA · 1 min)",
+    "speech": "Y guarda favoritos, para volver a verlos después.",
+    "note": "Toca ♡ en Pico y en Nieve → abre «Mis favoritos». ✓ Dos favoritos."
+  },
+  {
+    "title": "Transición B → C — Yubidsa",
+    "speech": "Saúl, ahora las solicitudes las recibe el refugio.",
+    "note": "Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Refugio Colitas del Valle».\nSigue Saúl."
+  },
+  {
+    "title": "C1 ★ · Panel del refugio — Saúl (laptop, perfil Refugio · 20 s)",
+    "speech": "Cada rol tiene su propio panel. El refugio administra su ficha, sus mascotas y sus solicitudes.",
+    "note": "En «Mi panel», señala las cuatro tarjetas y abre el menú de usuario.\n(Si se omite C2: entra a «Mis mascotas».)"
+  },
+  {
+    "title": "C2 ○ · Ficha del refugio — Saúl (laptop, perfil Refugio · 40 s)",
+    "speech": "La ficha del refugio es lo que ve el público. Se registra una vez y se puede actualizar.",
+    "note": "Abre «Mi refugio». Recorre el formulario y el mapa.\nHorarios de atención:\nLunes a sábado de 09:00 a 17:00\n→ Guardar."
+  },
+  {
+    "title": "C2 ○ · Ficha del refugio — Saúl (laptop, perfil Refugio · 40 s)",
+    "speech": "El cambio se guarda y se ve de inmediato en la página pública de refugios.",
+    "note": "✓ «La información del refugio se actualizó correctamente.»\nEntra a «Mis mascotas»."
+  },
+  {
+    "title": "C3 ★ · Publicar una mascota — Saúl (laptop, perfil Refugio · 1 min 30 s)",
+    "speech": "Ahora, publicar una mascota. El refugio la registra con sus fotos.",
+    "note": "«Registrar una mascota». Escribe edad 30 e intenta guardar."
+  },
+  {
+    "title": "C3 ★ · Publicar una mascota — Saúl (laptop, perfil Refugio · 1 min 30 s)",
+    "speech": "El formulario valida los datos: la edad tiene que estar entre cero y veinticinco años.",
+    "note": "Registra a Tobi: Nombre Tobi · Especie Perro · Raza Mestizo · Edad 2 · Tamaño Mediano · Sexo Macho.\nDescripción:\nLo encontraron en la plaza de Tiquipaya con una pata lastimada. Ya está recuperado, vacunado y desparasitado. Es juguetón, se lleva bien con niños y aprende rápido.\nFotos: tobi-1.jpg y tobi-2.jpg (escritorio) → Guardar."
+  },
+  {
+    "title": "C3 ★ · Publicar una mascota — Saúl (laptop, perfil Refugio · 1 min 30 s)",
+    "speech": "Tobi ya está registrado, y el sistema calculó solo su categoría de edad: joven.",
+    "note": "Cambia al perfil «Visitante» → Adoptar → busca a Tobi. ✓ Disponible."
+  },
+  {
+    "title": "C3 ★ · Publicar una mascota — Saúl (laptop, perfil Refugio · 1 min 30 s)",
+    "speech": "Y aparece de inmediato en el catálogo público, como disponible.",
+    "note": "Vuelve al perfil «Refugio Colitas del Valle» → «Mis mascotas».\n(Si se omite C4: entra a «Solicitudes recibidas».)"
+  },
+  {
+    "title": "C4 ○ · Editar una mascota — Saúl (laptop, perfil Refugio · 30 s)",
+    "speech": "La mascota se puede editar en cualquier momento.",
+    "note": "«Editar» en Tobi: Edad 3. Agrega al final de la descripción:\nYa sabe pasear con correa.\n→ Guardar. ✓ La categoría pasa a «Adulto»."
+  },
+  {
+    "title": "C4 ○ · Editar una mascota — Saúl (laptop, perfil Refugio · 30 s)",
+    "speech": "Al cambiar la edad, la categoría pasa sola a adulto.",
+    "note": "Señala, SIN pulsarlos, «No disponible» y «Dar de baja»."
+  },
+  {
+    "title": "C4 ○ · Editar una mascota — Saúl (laptop, perfil Refugio · 30 s)",
+    "speech": "También se puede marcar como no disponible o dar de baja, sin borrar el registro.",
+    "note": "Entra a «Solicitudes recibidas»."
+  },
+  {
+    "title": "C5 ★ · Aprobar una solicitud — Saúl (laptop, perfil Refugio · 1 min)",
+    "speech": "Aquí llegan las solicitudes, con la ficha que llenó cada adoptante.",
+    "note": "Filtra por Luna. Señala las dos solicitudes, la de Ana y la de Bruno. Abre los datos de Ana."
+  },
+  {
+    "title": "C5 ★ · Aprobar una solicitud — Saúl (laptop, perfil Refugio · 1 min)",
+    "speech": "El refugio decide, porque es quien conoce al animal. Luna tiene dos interesados: Ana y Bruno.",
+    "note": "Observaciones:\nGracias por tu solicitud, Ana. Tu ficha cumple con lo que Luna necesita. Te esperamos el sábado a las 10:00 en el refugio para conocerla. Trae tu carnet de identidad.\n→ «Aprobar solicitud»."
+  },
+  {
+    "title": "C5 ★ · Aprobar una solicitud — Saúl (laptop, perfil Refugio · 1 min)",
+    "speech": "Apruebo a Ana con una observación. Luna pasa a en proceso, y la solicitud de Bruno queda en espera.",
+    "note": "Busca la solicitud de Ana por Pimienta y pulsa «Rechazar» con el motivo VACÍO."
+  },
+  {
+    "title": "C6 · Rechazar con motivo — Saúl (laptop, perfil Refugio · 30 s)",
+    "speech": "Rechazar exige escribir un motivo, porque ese motivo le llega al adoptante.",
+    "note": "✓ El sistema pide el motivo. Motivo:\nGracias por tu interés en Pimienta. Por ahora buscamos una familia sin otros gatos, porque necesita un periodo de adaptación tranquilo. Te invitamos a revisar a Michi y a otros gatos del catálogo.\n→ «Rechazar»."
+  },
+  {
+    "title": "C6 · Rechazar con motivo — Saúl (laptop, perfil Refugio · 30 s)",
+    "speech": "La solicitud queda rechazada, con su motivo guardado.",
+    "note": null
+  },
+  {
+    "title": "Transición C → D — Saúl",
+    "speech": "Yubidsa, veamos qué le llega a Ana en su celular.",
+    "note": "Cambia la proyección al celular.\nSigue Yubidsa."
+  },
+  {
+    "title": "D1 ★ · La respuesta llega al adoptante — Yubidsa (celular, app Android · 20 s)",
+    "speech": "Ana ve la respuesta al instante, con lo que escribió el refugio.",
+    "note": "App Android → «Mis solicitudes».\n✓ Luna: Aprobada, con la observación · Pimienta: Rechazada, con el motivo."
+  },
+  {
+    "title": "D1 ★ · La respuesta llega al adoptante — Yubidsa (celular, app Android · 20 s)",
+    "speech": "Luna aparece aprobada, con la observación, y Pimienta rechazada, con su motivo.",
+    "note": "Abre la PWA y toca la campana."
+  },
+  {
+    "title": "D2 · Notificaciones — Yubidsa (celular, PWA · 20 s)",
+    "speech": "Y los dos avisos también llegan a la campana de notificaciones.",
+    "note": "Pulsa «Marcar todas como leídas»."
+  },
+  {
+    "title": "D2 · Notificaciones — Yubidsa (celular, PWA · 20 s)",
+    "speech": "Saúl, ahora el refugio entrega a Luna.",
+    "note": "Cambia la proyección a la laptop (perfil Refugio → «Solicitudes recibidas»).\nSigue Saúl."
+  },
+  {
+    "title": "E1 ★ · Adopción concretada — Saúl (laptop, perfil Refugio · 40 s)",
+    "speech": "Cuando entrega a Luna, el refugio registra la adopción.",
+    "note": "Sección «Aprobadas · pendientes de concretar» → «Registrar adopción concretada» → confirmar."
+  },
+  {
+    "title": "E1 ★ · Adopción concretada — Saúl (laptop, perfil Refugio · 40 s)",
+    "speech": "Si la adopción no se concretara, el refugio devolvería a Luna a disponible, con un motivo.",
+    "note": null
+  },
+  {
+    "title": "E1 ★ · Adopción concretada — Saúl (laptop, perfil Refugio · 40 s)",
+    "speech": "Luna pasa a adoptada y sale del catálogo. Y la solicitud de Bruno se cierra con un aviso para él.",
+    "note": null
+  },
+  {
+    "title": "E1 ★ · Adopción concretada — Saúl (laptop, perfil Refugio · 40 s)",
+    "speech": "Yubidsa, sigamos con Ana.",
+    "note": "Cambia la proyección al celular. Yubidsa abre en la PWA «Mis mascotas adoptadas».\nSigue Yubidsa."
+  },
+  {
+    "title": "F1 · Historial de adopciones — Yubidsa (celular, PWA · 20 s)",
+    "speech": "Ana ya tiene a Luna en su historial de adopciones.",
+    "note": "✓ Luna aparece como adoptada.\nEntra a «Mascotas perdidas» → «Publicar una alerta»."
+  },
+  {
+    "title": "F2 · Publicar una alerta — Yubidsa (celular, PWA · 1 min)",
+    "speech": "Si una mascota se pierde, el adoptante publica una alerta con foto y teléfono de contacto.",
+    "note": "Tipo Perdida · Especie Perro · Nombre Rayo.\nDescripción:\nPerro pequeño color canela con manchas blancas y collar oscuro. Es asustadizo: si lo ven, no lo persigan, avisen al número de contacto.\nCochabamba / Tiquipaya. Zona:\nPlaza principal de Tiquipaya, calle Cochabamba\nFecha: la de ayer · Teléfono: 76548213 · Foto rayo-1.jpg de la galería → Publicar."
+  },
+  {
+    "title": "F2 · Publicar una alerta — Yubidsa (celular, PWA · 1 min)",
+    "speech": "La alerta ya aparece en el muro, para que la vea cualquier persona.",
+    "note": "Toca «Marcar como resuelta»."
+  },
+  {
+    "title": "F2 · Publicar una alerta — Yubidsa (celular, PWA · 1 min)",
+    "speech": "Y cuando la mascota vuelve a casa, la alerta se marca como resuelta.",
+    "note": "Entra a «Refugios» → tarjeta del Hogar Huellas del Mamoré → «Reportar contenido»."
+  },
+  {
+    "title": "F3 · Reportar contenido — Yubidsa (celular, PWA · 40 s)",
+    "speech": "Cualquier usuario puede denunciar un contenido sospechoso.",
+    "note": "Motivo: «Información falsa o engañosa». Observación:\nEl teléfono publicado no corresponde al refugio y la dirección no existe. Fui hasta el lugar y no hay ningún refugio.\n→ Enviar. ✓ «Gracias. Tu reporte llegó a la administración y será revisado.»"
+  },
+  {
+    "title": "F3 · Reportar contenido — Yubidsa (celular, PWA · 40 s)",
+    "speech": "La denuncia llega a la administración para que la revise.",
+    "note": null
+  },
+  {
+    "title": "Transición F → G — Yubidsa",
+    "speech": "Saúl, la denuncia ya llegó a la administración.",
+    "note": "Cambia la proyección a la laptop. Saúl abre el perfil de Chrome «Nuevo» → «Crear cuenta».\nSigue Saúl."
+  },
+  {
+    "title": "G1 · Una veterinaria se registra — Saúl (laptop, perfil Nuevo · 1 min 30 s)",
+    "speech": "Antes de la administración, un rol más: una veterinaria se registra para aparecer en el directorio.",
+    "note": "Crear cuenta: tipo «Veterinaria / Tienda / Peluquería» · contraseña de demostración.\nNombre completo:\nMarcelo Vargas Prueba\nCorreo (en ensayos: vet-sacaba-ensayo1@redhuella.test):\nvet-sacaba-defensa@redhuella.test\nTeléfono:\n75392418"
+  },
+  {
+    "title": "G1 · Una veterinaria se registra — Saúl (laptop, perfil Nuevo · 1 min 30 s)",
+    "speech": "Con la cuenta creada, completa los datos de su establecimiento y marca su ubicación en el mapa.",
+    "note": "«Mi establecimiento»: Categoría Veterinaria · Cochabamba / Sacaba · toca el mapa cerca de la plaza de Sacaba.\nNombre:\nVeterinaria Huellitas Sacaba\nDescripción:\nClínica veterinaria de barrio con atención general para perros, gatos y mascotas pequeñas. Atiende desde 2019 y realiza campañas de vacunación en la zona.\nServicios:\nConsultas, vacunación, desparasitación, esterilización, laboratorio\nTeléfono: 75392418 · Emergencias: 76014527\nHorarios:\nLunes a viernes de 9:00 a 19:00, sábados de 9:00 a 13:00\nDirección:\nAv. Villazón km 6, frente a la plaza principal\n→ Guardar."
+  },
+  {
+    "title": "G1 · Una veterinaria se registra — Saúl (laptop, perfil Nuevo · 1 min 30 s)",
+    "speech": "Queda pendiente de verificación. Mientras tanto, no aparece en el directorio público.",
+    "note": "Cambia al perfil de Chrome «Admin» → Panel administrativo."
+  },
+  {
+    "title": "H1 ★ · Panel de administración — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "La administración tiene su propio panel.",
+    "note": "Señala los cuatro indicadores."
+  },
+  {
+    "title": "H1 ★ · Panel de administración — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Cada indicador lleva a los registros que cuenta, y las herramientas están agrupadas por tarea.",
+    "note": "Señala los grupos: Verificación y moderación · Supervisión · Catálogos del sistema.\nToca el indicador «Pendientes de verificar»."
+  },
+  {
+    "title": "H2 ★ · Verificar — Saúl (laptop, perfil Admin · 1 min)",
+    "speech": "Nada aparece en público sin verificación. Esta bandeja junta refugios y establecimientos, del más antiguo al más nuevo.",
+    "note": "Veterinaria Huellitas Sacaba → «Verificar establecimiento»."
+  },
+  {
+    "title": "H2 ★ · Verificar — Saúl (laptop, perfil Admin · 1 min)",
+    "speech": "Verifico la veterinaria que acabamos de registrar.",
+    "note": "Refugio Segunda Huella → «Verificar refugio» (SOLO el lunes; en los ensayos no).\nVuelve con «← Panel administrativo»."
+  },
+  {
+    "title": "H2 ★ · Verificar — Saúl (laptop, perfil Admin · 1 min)",
+    "speech": "Y también el refugio que estaba pendiente. Desde ahora, los dos son visibles para el público.",
+    "note": "Opcional: perfil «Visitante» → Servicios: la veterinaria ya está en el mapa.\nEn «Admin», entra a «Denuncias»."
+  },
+  {
+    "title": "H3 ★ · Atender la denuncia — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Esta es la denuncia que hizo Ana.",
+    "note": "Ábrela. Resolución:\nSe comprobó que el teléfono y la dirección no corresponden. Se suspendió la cuenta responsable hasta que actualice sus datos.\n→ «Marcar como atendida»."
+  },
+  {
+    "title": "H3 ★ · Atender la denuncia — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Se revisa, se registra qué se hizo y se actúa sobre el responsable.",
+    "note": "Menú → «Refugios» (vista pública) → Hogar Huellas del Mamoré → «Gestionar» → «Suspender cuenta…»."
+  },
+  {
+    "title": "H4 ★ · Suspender una cuenta — Saúl (laptop, perfil Admin · 1 min)",
+    "speech": "Suspender no borra nada: la cuenta deja de entrar, y su refugio y sus mascotas desaparecen del público.",
+    "note": "Motivo:\nDatos de contacto y dirección falsos, comprobados a partir de una denuncia.\n→ confirmar. ✓ «Cuenta suspendida, oculto».\nCambia al perfil «Visitante» → Adoptar → busca a Draco."
+  },
+  {
+    "title": "H4 ★ · Suspender una cuenta — Saúl (laptop, perfil Admin · 1 min)",
+    "speech": "Si busco a Draco, una mascota de ese refugio, ya no aparece en el catálogo.",
+    "note": "Vuelve al perfil «Admin» → Gestión de refugios → filtro Visibilidad = «Cuenta suspendida»."
+  },
+  {
+    "title": "H5 ★ · Reactivar — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "El registro sigue localizable, y la cuenta se puede reactivar.",
+    "note": "«Reactivar» → confirmar. ✓ «Cuenta reactivada».\nEntra a «Solicitudes de adopción»."
+  },
+  {
+    "title": "H6 · Supervisar solicitudes — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "La administración supervisa todas las solicitudes, pero no decide: eso le corresponde al refugio.",
+    "note": "Filtra por estado y por refugio. Muestra la de Luna (Concretada) y la de Pimienta (Rechazada)."
+  },
+  {
+    "title": "H6 · Supervisar solicitudes — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Aquí se ve la adopción de Luna, concretada, y la solicitud de Pimienta, rechazada. Es un listado de solo lectura.",
+    "note": "Entra a «Mascotas».\n(Si se omiten H7 y H8: entra a «Reportes».)"
+  },
+  {
+    "title": "H7 ○ · Retirar una publicación — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Si una publicación es indebida, la administración la retira del catálogo.",
+    "note": "Toto → «Retirar publicación» → confirmar. Luego, «Reactivar»."
+  },
+  {
+    "title": "H7 ○ · Retirar una publicación — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Y la puede devolver cuando ya no hay problema.",
+    "note": "Entra a «Especies»."
+  },
+  {
+    "title": "H8 ○ · Especies — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Las especies son un catálogo administrable: se agregan o se deshabilitan sin tocar el código.",
+    "note": "Escribe «Pez» → «Agregar especie». Muestra que aparece al registrar una mascota (perfil Refugio)."
+  },
+  {
+    "title": "H8 ○ · Especies — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Pez ya aparece al registrar una mascota. Ahora la deshabilito.",
+    "note": "En «Admin» → Especies → Pez → «Deshabilitar».\nEntra a «Reportes»."
+  },
+  {
+    "title": "H9 · Reportes — Saúl (laptop, perfil Admin · 30 s)",
+    "speech": "Y los reportes, por rango de fechas, que se descargan en CSV.",
+    "note": "Desde el 1 de noviembre de 2026 hasta hoy → «Actualizar datos» → «Descargar CSV»."
+  },
+  {
+    "title": "H10 ○ · El superusuario — Saúl (laptop, perfil Admin · 20 s)",
+    "speech": "Por último, el superusuario. Es el único que cambia roles: nadie se registra como administrador.",
+    "note": "Solo explicación oral, con el panel en pantalla."
+  },
+  {
+    "title": "H10 ○ · El superusuario — Saúl (laptop, perfil Admin · 20 s)",
+    "speech": "Ese cambio se hace en la consola de Firebase, y las reglas impiden que un administrador lo haga.",
+    "note": "Sigue Yubidsa con el cierre."
+  },
+  {
+    "title": "Cierre — Yubidsa (30 s)",
+    "speech": "Con esto mostramos el sistema completo.",
+    "note": null
+  },
+  {
+    "title": "Cierre — Yubidsa (30 s)",
+    "speech": "El visitante que busca, el adoptante que solicita desde su celular, y el refugio que publica y decide.",
+    "note": null
+  },
+  {
+    "title": "Cierre — Yubidsa (30 s)",
+    "speech": "El establecimiento que se suma al directorio, y la administración que verifica, modera y supervisa sin perder información.",
+    "note": null
+  },
+  {
+    "title": "Cierre — Yubidsa (30 s)",
+    "speech": "Gracias, ingeniero. Quedamos atentos a sus preguntas.",
+    "note": "Pulsa Pausar (barra espaciadora)."
+  }
+]
