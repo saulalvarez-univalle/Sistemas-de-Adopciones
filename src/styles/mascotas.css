@@ -87,7 +87,7 @@
 
     color: var(--color-primary);
 
-    font-size: 30px;
+    font-size: 46px;
 
     line-height: 1;
 }
@@ -95,11 +95,11 @@
 .mascotas-hero-meta span {
     display: block;
 
-    margin-top: 6px;
+    margin-top: 8px;
 
     color: var(--color-text-light);
 
-    font-size: 12px;
+    font-size: 14px;
 
     letter-spacing: 0.4px;
 }
@@ -265,10 +265,40 @@
     gap: 16px;
 }
 
-.mascotas-clear-button {
-    display: inline-block;
+/* Fila final de los filtros: "Limpiar filtros" y, a su lado, cuántas
+   mascotas coinciden. */
+.mascotas-filter-footer {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 12px 20px;
 
     margin-top: 20px;
+}
+
+.mascotas-filter-count {
+    margin: 0;
+
+    color: var(--color-text-light);
+
+    font-size: 14px;
+}
+
+.mascotas-filter-count strong {
+    color: var(--color-primary);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    vertical-align: -2px;
+}
+
+.mascotas-clear-button {
+    display: inline-block;
 
     padding: 11px 22px;
 

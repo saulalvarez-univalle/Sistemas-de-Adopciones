@@ -379,16 +379,6 @@ function Mascotas() {
                             </span>
                         </div>
 
-                        <div>
-                            <strong>
-                                {mascotasFiltradas.length}
-                            </strong>
-
-                            <span>
-                                coinciden con tu búsqueda
-                            </span>
-                        </div>
-
                     </div>
 
                 </div>
@@ -634,13 +624,33 @@ function Mascotas() {
 
                     </div>
 
-                    <button
-                        type="button"
-                        className="mascotas-clear-button"
-                        onClick={limpiarFiltros}
-                    >
-                        Limpiar filtros
-                    </button>
+                    {/* El resultado de los filtros se lee junto a ellos, sin
+                        tener que subir al encabezado (y se anuncia al
+                        cambiar, para lectores de pantalla). */}
+                    <div className="mascotas-filter-footer">
+
+                        <button
+                            type="button"
+                            className="mascotas-clear-button"
+                            onClick={limpiarFiltros}
+                        >
+                            Limpiar filtros
+                        </button>
+
+                        <p
+                            className="mascotas-filter-count"
+                            aria-live="polite"
+                        >
+                            <strong>
+                                {mascotasFiltradas.length}
+                            </strong>
+                            {" "}
+                            {mascotasFiltradas.length === 1
+                                ? "coincide con tu búsqueda"
+                                : "coinciden con tu búsqueda"}
+                        </p>
+
+                    </div>
 
                 </div>
 
