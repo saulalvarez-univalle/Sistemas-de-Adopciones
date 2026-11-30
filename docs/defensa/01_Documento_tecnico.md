@@ -99,6 +99,7 @@ no lo necesita.
 | `npm run dev:emuladores` | La web conectada a los emuladores |
 | `npm run publicar:demo` | Publica en el sistema real las mascotas ficticias de `pruebas/mascotas-demo.json` (pide la contraseña de demostración; `-- --probar` solo comprueba) |
 | `npm run corregir:demo` | Corrige fotos y raza de las mascotas de demostración publicadas según `pruebas/correcciones-demo.json` (entra con la cuenta de administración; `-- --probar` solo muestra los cambios) |
+| `npm run preparar:defensa` | Revisa y deja listos en el sistema publicado los datos que usa el guion de defensa según `pruebas/defensa-plan.json`: mascota principal Disponible, solicitud pendiente de Bruno, Ana sin solicitudes activas, restos de ensayos retirados (`-- --probar` solo informa) |
 
 **Pruebas locales sin datos reales**, en tres terminales:
 

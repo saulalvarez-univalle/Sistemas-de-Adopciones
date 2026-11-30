@@ -1,0 +1,22 @@
+{
+  "descripcion": "Variante de defensa-plan.json con los datos de npm run sembrar, para probar preparar-defensa.mjs en los emuladores.",
+  "cuentas": {
+    "admin": "admin@redhuella.test",
+    "refugio": "refugio@redhuella.test",
+    "ana": "adoptante@redhuella.test",
+    "bruno": "adoptante2@redhuella.test"
+  },
+  "refugio": "Refugio Patitas (prueba)",
+  "mascotaPrincipal": "Luna",
+  "otrasMascotasDeAna": ["Toby", "Michi"],
+  "enCatalogo": ["Rocco", "Nube"],
+  "refugioPendiente": "Hogar Pendiente (prueba)",
+  "refugioQueSeSuspende": "Refugio Colitas (prueba)",
+  "noDebenExistir": {
+    "mascotas": ["Tofi"],
+    "especies": ["Hurón"],
+    "servicios": ["Clínica Veterinaria Pata Sana"],
+    "refugios": ["Refugio Cola Feliz"]
+  },
+  "motivacionBruno": "Vivo en una casa con patio y trabajo en las mañanas. Busco una perrita tranquila que acompañe a mi familia por las tardes."
+}
