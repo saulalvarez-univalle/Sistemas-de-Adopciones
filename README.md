@@ -3,7 +3,8 @@
 Sistema web que reúne la adopción responsable de mascotas en los nueve
 departamentos de Bolivia: catálogo de mascotas de refugios verificados,
 solicitudes de adopción con seguimiento, directorio de refugios y
-establecimientos con mapa, y alertas comunitarias de mascotas perdidas.
+establecimientos con mapa, y alertas comunitarias de mascotas perdidas y
+encontradas.
 
 Proyecto de Sistemas I · Universidad Privada del Valle
 Equipo: Saúl Álvarez Alanes y Yubidsa Gabriela Bueno Cocarico
@@ -15,7 +16,7 @@ Docente: Ing. Christian Max Montaño Salvatierra
 
 ## Ejecutar
 
-Requiere Node.js 20.19 o superior.
+Requiere Node.js 20.19+ (rama 20), 22.13+ (rama 22) o 24 en adelante.
 
 ```bash
 git clone https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones.git
@@ -57,7 +58,7 @@ los comandos: ver el [documento técnico](docs/Documento_tecnico.md).
 ```
 src/pages/       Pantallas
 src/components/  Piezas reutilizables
-src/services/    Acceso a Firebase (única capa que lo usa)
+src/services/    Acceso a Firebase y lógica de negocio
 src/context/     Sesión del usuario
 src/utils/       Funciones sin estado
 src/styles/      Estilos por pantalla

@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { sendPasswordResetEmail } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 
-import { auth } from "../services/firebase";
+import { enviarRecuperacion } from "../services/authService";
 
 function RecuperarPassword() {
     const navigate = useNavigate();
@@ -49,8 +48,7 @@ function RecuperarPassword() {
         setCargando(true);
 
         try {
-            await sendPasswordResetEmail(
-                auth,
+            await enviarRecuperacion(
                 email.trim().toLowerCase()
             );
 
