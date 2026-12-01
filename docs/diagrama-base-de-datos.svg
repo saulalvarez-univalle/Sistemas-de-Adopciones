@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1010" width="1240" height="1010" font-family="Arial, Helvetica, sans-serif" font-size="12.5">
+<title>Red Huella: colecciones de Firestore y sus relaciones</title>
+<defs><style>
+.caja{fill:#fff;stroke:#176b73;stroke-width:1.5}
+.cab{fill:#176b73}
+.cabcat{fill:#60757b}
+.cat{fill:#f6f9f9;stroke:#84959a;stroke-width:1.3}
+.nom{fill:#fff;font-weight:bold;font-size:13.5px}
+.campo{fill:#18343b}
+.pk{fill:#b27a25;font-weight:bold;font-size:10.5px}
+.fk{fill:#176b73;font-weight:bold;font-size:10.5px}
+.rel{stroke:#456a72;stroke-width:1.4;fill:none}
+.copia{stroke-dasharray:6 4}
+.card{fill:#123f4a;font-weight:bold;font-size:12px}
+.etq{fill:#60757b;font-size:11px}
+</style></defs>
+<rect width="1240" height="1010" fill="#fff"/>
+<text x="40" y="34" font-size="17" font-weight="bold" fill="#123f4a">Red Huella: colecciones de Cloud Firestore y relaciones lógicas</text>
+<text x="40" y="56" class="etq">PK = identificador del documento. FK = campo que guarda el identificador de otro documento (Firestore no lo valida; lo validan la aplicación y las reglas).</text>
+<text x="40" y="72" class="etq">1 — N: un documento se relaciona con muchos. Línea punteada: dato copiado (desnormalizado) a propósito.</text>
+<path d="M240,120 L280,120" class="rel"/>
+<text x="244" y="114" class="card">1</text>
+<text x="268" y="114" class="card">N</text>
+<path d="M490,330 L300,330" class="rel"/>
+<text x="372" y="323" class="etq">userId</text>
+<text x="476" y="324" class="card">1</text>
+<text x="304" y="324" class="card">N</text>
+<path d="M750,330 L940,330" class="rel"/>
+<text x="822" y="323" class="etq">userId</text>
+<text x="756" y="324" class="card">1</text>
+<text x="926" y="324" class="card">N</text>
+<path d="M980,164 L980,250" class="rel"/>
+<text x="986" y="232" class="etq">categoria</text>
+<text x="966" y="200" class="card">1</text>
+<text x="966" y="246" class="card">N</text>
+<path d="M150,432 L150,520" class="rel"/>
+<text x="156" y="472" class="etq">albergueId</text>
+<text x="136" y="446" class="card">1</text>
+<text x="136" y="516" class="card">N</text>
+<path d="M300,610 L400,610" class="rel"/>
+<text x="318" y="603" class="etq">mascotaId</text>
+<text x="304" y="604" class="card">1</text>
+<text x="386" y="604" class="card">N</text>
+<path d="M600,432 L600,520" class="rel"/>
+<text x="606" y="466" class="etq">adoptanteUserId</text>
+<text x="586" y="446" class="card">1</text>
+<text x="586" y="516" class="card">N</text>
+<path d="M260,432 L260,454 L450,454 L450,520" class="rel copia"/>
+<text x="330" y="448" class="etq">albergueId (copia)</text>
+<text x="246" y="446" class="card">1</text>
+<text x="436" y="516" class="card">N</text>
+<path d="M750,402 L860,402 L860,470 L1070,470 L1070,520" class="rel"/>
+<text x="1076" y="500" class="etq">userId</text>
+<text x="756" y="396" class="card">1</text>
+<text x="1056" y="516" class="card">N</text>
+<path d="M600,164 L600,222 L330,222 L330,548 L300,548" class="rel"/>
+<text x="336" y="500" class="etq">especieId</text>
+<text x="586" y="178" class="card">1</text>
+<text x="304" y="542" class="card">N</text>
+<path d="M700,164 L700,212 L1220,212 L1220,640 L1200,640" class="rel"/>
+<text x="1150" y="206" class="etq">especieId</text>
+<text x="706" y="178" class="card">1</text>
+<text x="1204" y="634" class="card">N</text>
+<path d="M150,702 L150,800" class="rel"/>
+<text x="156" y="732" class="etq">mascotaId</text>
+<text x="136" y="716" class="card">1</text>
+<text x="136" y="796" class="card">N</text>
+<path d="M490,412 L370,412 L370,870 L300,870" class="rel"/>
+<text x="306" y="864" class="etq">userId</text>
+<text x="476" y="406" class="card">1</text>
+<text x="304" y="884" class="card">N</text>
+<path d="M750,422 L800,422 L800,860 L680,860" class="rel"/>
+<text x="690" y="854" class="etq">userId</text>
+<text x="756" y="416" class="card">1</text>
+<text x="684" y="876" class="card">N</text>
+<path d="M750,382 L880,382 L880,870 L940,870" class="rel"/>
+<text x="830" y="892" class="etq">denuncianteUserId</text>
+<text x="756" y="376" class="card">1</text>
+<text x="926" y="864" class="card">N</text>
+<path d="M300,654 L400,654" class="rel copia"/>
+<text x="304" y="668" class="etq">solicitudAprobadaId</text>
+<text x="386" y="648" class="card">1</text>
+<rect x="40" y="90" width="200" height="74" rx="7" class="cat"/>
+<path d="M47,90 H233 Q240,90 240,97 V114 H40 V97 Q40,90 47,90 Z" class="cabcat"/>
+<text x="50" y="107" class="nom">departamentos</text>
+<text x="50" y="132" class="pk">PK</text>
+<text x="76" y="132" class="campo">id (ej. cochabamba)</text>
+<text x="76" y="150" class="campo">nombre</text>
+<rect x="280" y="90" width="230" height="92" rx="7" class="cat"/>
+<path d="M287,90 H503 Q510,90 510,97 V114 H280 V97 Q280,90 287,90 Z" class="cabcat"/>
+<text x="290" y="107" class="nom">municipios</text>
+<text x="290" y="132" class="pk">PK</text>
+<text x="316" y="132" class="campo">id</text>
+<text x="316" y="150" class="campo">nombre, activo</text>
+<text x="290" y="168" class="fk">FK</text>
+<text x="316" y="168" class="campo">departamentoId</text>
+<rect x="550" y="90" width="200" height="74" rx="7" class="cat"/>
+<path d="M557,90 H743 Q750,90 750,97 V114 H550 V97 Q550,90 557,90 Z" class="cabcat"/>
+<text x="560" y="107" class="nom">especies</text>
+<text x="560" y="132" class="pk">PK</text>
+<text x="586" y="132" class="campo">id</text>
+<text x="586" y="150" class="campo">nombre, activo</text>
+<rect x="790" y="90" width="230" height="74" rx="7" class="cat"/>
+<path d="M797,90 H1013 Q1020,90 1020,97 V114 H790 V97 Q790,90 797,90 Z" class="cabcat"/>
+<text x="800" y="107" class="nom">categorias_servicio</text>
+<text x="800" y="132" class="pk">PK</text>
+<text x="826" y="132" class="campo">id</text>
+<text x="826" y="150" class="campo">nombre, activo</text>
+<rect x="40" y="250" width="260" height="182" rx="7" class="caja"/>
+<path d="M47,250 H293 Q300,250 300,257 V274 H40 V257 Q40,250 47,250 Z" class="cab"/>
+<text x="50" y="267" class="nom">albergues</text>
+<text x="50" y="292" class="pk">PK</text>
+<text x="76" y="292" class="campo">id</text>
+<text x="50" y="310" class="fk">FK</text>
+<text x="76" y="310" class="campo">userId</text>
+<text x="76" y="328" class="campo">nombreRefugio, direccion</text>
+<text x="76" y="346" class="campo">telefonoContacto, horarios</text>
+<text x="76" y="364" class="campo">estadoVerificacion</text>
+<text x="76" y="382" class="campo">activo (copia de la cuenta)</text>
+<text x="50" y="400" class="fk">FK</text>
+<text x="76" y="400" class="campo">departamentoId, municipioId</text>
+<text x="76" y="418" class="campo">latitud, longitud</text>
+<rect x="490" y="250" width="260" height="182" rx="7" class="caja"/>
+<path d="M497,250 H743 Q750,250 750,257 V274 H490 V257 Q490,250 497,250 Z" class="cab"/>
+<text x="500" y="267" class="nom">users</text>
+<text x="500" y="292" class="pk">PK</text>
+<text x="526" y="292" class="campo">uid (de Authentication)</text>
+<text x="526" y="310" class="campo">rol, estadoCuenta</text>
+<text x="526" y="328" class="campo">nombreCompleto, email</text>
+<text x="526" y="346" class="campo">telefono, fotoPerfilUrl</text>
+<text x="500" y="364" class="fk">FK</text>
+<text x="526" y="364" class="campo">departamentoId, municipioId</text>
+<text x="526" y="382" class="campo">motivoSuspension</text>
+<text x="526" y="400" class="campo">ultimaAlertaVista</text>
+<text x="526" y="418" class="campo">fechaRegistro</text>
+<rect x="940" y="250" width="260" height="182" rx="7" class="caja"/>
+<path d="M947,250 H1193 Q1200,250 1200,257 V274 H940 V257 Q940,250 947,250 Z" class="cab"/>
+<text x="950" y="267" class="nom">servicios</text>
+<text x="950" y="292" class="pk">PK</text>
+<text x="976" y="292" class="campo">id</text>
+<text x="950" y="310" class="fk">FK</text>
+<text x="976" y="310" class="campo">userId</text>
+<text x="950" y="328" class="fk">FK</text>
+<text x="976" y="328" class="campo">categoria (por nombre)</text>
+<text x="976" y="346" class="campo">nombreComercio, telefono</text>
+<text x="976" y="364" class="campo">estadoVerificacion</text>
+<text x="976" y="382" class="campo">activo (copia de la cuenta)</text>
+<text x="950" y="400" class="fk">FK</text>
+<text x="976" y="400" class="campo">departamentoId, municipioId</text>
+<text x="976" y="418" class="campo">latitud, longitud</text>
+<rect x="40" y="520" width="260" height="182" rx="7" class="caja"/>
+<path d="M47,520 H293 Q300,520 300,527 V544 H40 V527 Q40,520 47,520 Z" class="cab"/>
+<text x="50" y="537" class="nom">mascotas</text>
+<text x="50" y="562" class="pk">PK</text>
+<text x="76" y="562" class="campo">id</text>
+<text x="50" y="580" class="fk">FK</text>
+<text x="76" y="580" class="campo">albergueId</text>
+<text x="50" y="598" class="fk">FK</text>
+<text x="76" y="598" class="campo">especieId</text>
+<text x="76" y="616" class="campo">nombre, raza, sexo, tamano</text>
+<text x="76" y="634" class="campo">edadAproximada, fotosUrls</text>
+<text x="76" y="652" class="campo">estadoAdopcion, activo</text>
+<text x="50" y="670" class="fk">FK</text>
+<text x="76" y="670" class="campo">solicitudAprobadaId</text>
+<text x="76" y="688" class="campo">departamentoId (copia)</text>
+<rect x="400" y="520" width="280" height="182" rx="7" class="caja"/>
+<path d="M407,520 H673 Q680,520 680,527 V544 H400 V527 Q400,520 407,520 Z" class="cab"/>
+<text x="410" y="537" class="nom">solicitudes_adopcion</text>
+<text x="410" y="562" class="pk">PK</text>
+<text x="436" y="562" class="campo">id</text>
+<text x="410" y="580" class="fk">FK</text>
+<text x="436" y="580" class="campo">adoptanteUserId</text>
+<text x="410" y="598" class="fk">FK</text>
+<text x="436" y="598" class="campo">mascotaId</text>
+<text x="410" y="616" class="fk">FK</text>
+<text x="436" y="616" class="campo">albergueId (copia)</text>
+<text x="436" y="634" class="campo">estado</text>
+<text x="436" y="652" class="campo">datosSolicitante (mapa)</text>
+<text x="436" y="670" class="campo">observacionesAlbergue</text>
+<text x="436" y="688" class="campo">fechaSolicitud</text>
+<rect x="940" y="520" width="260" height="200" rx="7" class="caja"/>
+<path d="M947,520 H1193 Q1200,520 1200,527 V544 H940 V527 Q940,520 947,520 Z" class="cab"/>
+<text x="950" y="537" class="nom">alertas_perdidas</text>
+<text x="950" y="562" class="pk">PK</text>
+<text x="976" y="562" class="campo">id</text>
+<text x="950" y="580" class="fk">FK</text>
+<text x="976" y="580" class="campo">userId</text>
+<text x="950" y="598" class="fk">FK</text>
+<text x="976" y="598" class="campo">especieId</text>
+<text x="976" y="616" class="campo">tipoAlerta, nombreMascota</text>
+<text x="976" y="634" class="campo">zonaExtravio, telefonoContacto</text>
+<text x="976" y="652" class="campo">estadoAlerta, activo</text>
+<text x="976" y="670" class="campo">fechaPublicacion</text>
+<text x="976" y="688" class="campo">fechaConfirmacion</text>
+<text x="976" y="706" class="campo">fechaRecordatorio</text>
+<rect x="40" y="800" width="260" height="110" rx="7" class="caja"/>
+<path d="M47,800 H293 Q300,800 300,807 V824 H40 V807 Q40,800 47,800 Z" class="cab"/>
+<text x="50" y="817" class="nom">favoritos</text>
+<text x="50" y="842" class="pk">PK</text>
+<text x="76" y="842" class="campo">id</text>
+<text x="50" y="860" class="fk">FK</text>
+<text x="76" y="860" class="campo">userId</text>
+<text x="50" y="878" class="fk">FK</text>
+<text x="76" y="878" class="campo">mascotaId</text>
+<text x="76" y="896" class="campo">fechaAgregado</text>
+<rect x="400" y="800" width="280" height="128" rx="7" class="caja"/>
+<path d="M407,800 H673 Q680,800 680,807 V824 H400 V807 Q400,800 407,800 Z" class="cab"/>
+<text x="410" y="817" class="nom">notificaciones</text>
+<text x="410" y="842" class="pk">PK</text>
+<text x="436" y="842" class="campo">id</text>
+<text x="410" y="860" class="fk">FK</text>
+<text x="436" y="860" class="campo">userId</text>
+<text x="436" y="878" class="campo">tipo, titulo, mensaje</text>
+<text x="436" y="896" class="campo">enlace, leido</text>
+<text x="436" y="914" class="campo">fechaCreacion</text>
+<rect x="940" y="800" width="260" height="146" rx="7" class="caja"/>
+<path d="M947,800 H1193 Q1200,800 1200,807 V824 H940 V807 Q940,800 947,800 Z" class="cab"/>
+<text x="950" y="817" class="nom">denuncias</text>
+<text x="950" y="842" class="pk">PK</text>
+<text x="976" y="842" class="campo">id</text>
+<text x="950" y="860" class="fk">FK</text>
+<text x="976" y="860" class="campo">denuncianteUserId</text>
+<text x="950" y="878" class="fk">FK</text>
+<text x="976" y="878" class="campo">contenidoUserId</text>
+<text x="976" y="896" class="campo">tipoContenido</text>
+<text x="976" y="914" class="campo">contenidoReferenciaId</text>
+<text x="976" y="932" class="campo">motivo, estadoDenuncia</text>
+<text x="40" y="952" class="etq">departamentoId y municipioId de users, albergues, servicios, mascotas y alertas_perdidas apuntan a departamentos y municipios (no se dibujan para no recargar el diagrama).</text>
+<text x="40" y="970" class="etq">denuncias.contenidoReferenciaId apunta a una mascota, un albergue, un servicio o una alerta, según tipoContenido. notificaciones.enlace es una ruta interna de la aplicación.</text>
+</svg>
