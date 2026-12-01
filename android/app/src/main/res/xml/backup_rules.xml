@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Cada instalación debe fijar su propia referencia de alertas. -->
+    <exclude domain="sharedpref" path="lost_pet_alerts.xml" />
+</full-backup-content>

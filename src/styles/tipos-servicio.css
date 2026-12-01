@@ -1,0 +1,103 @@
+/* Panel de tipos de servicio (administración) */
+
+.tipos-servicio {
+    margin-bottom: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.tipos-servicio-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    background: none;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tipos-servicio-titulo small {
+    margin-left: 10px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tipos-servicio-cuerpo {
+    padding: 0 18px 18px;
+}
+
+.tipos-servicio-cuerpo ul {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.tipos-servicio-cuerpo li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.tipos-servicio-inactivo {
+    color: var(--color-text-light);
+    text-decoration: line-through;
+}
+
+.tipos-servicio-cuerpo li button {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.tipos-servicio-cuerpo form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.tipos-servicio-cuerpo label {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.tipos-servicio-cuerpo input {
+    flex: 1 1 220px;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+}
+
+.tipos-servicio-cuerpo form button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tipos-servicio-error {
+    color: var(--color-danger);
+}
+
+.tipos-servicio-nota {
+    margin: 12px 0 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}

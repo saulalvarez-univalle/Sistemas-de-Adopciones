@@ -16,13 +16,8 @@ import { crearNotificacion } from "./notificacionService";
 
 
 // RNF-10: los establecimientos se modelan en una sola colección con un
-// campo categoria. Incorporar una categoría nueva es agregar un valor a
-// esta lista; la estructura de datos no cambia.
-export const CATEGORIAS_SERVICIO = [
-    "Veterinaria",
-    "Tienda de mascotas",
-    "Peluquería canina y felina"
-];
+// campo categoria. Los tipos disponibles los administra la administración
+// (categoriaServicioService); la estructura de datos no cambia.
 
 export const ESTADOS_VERIFICACION = [
     "Pendiente_Verificacion",
@@ -32,8 +27,8 @@ export const ESTADOS_VERIFICACION = [
 
 export async function registrarServicio(datos) {
 
-    if (!CATEGORIAS_SERVICIO.includes(datos.categoria)) {
-        throw new Error("La categoría indicada no es válida.");
+    if (!datos.categoria) {
+        throw new Error("Selecciona el tipo de servicio.");
     }
 
     const referencia = collection(db, "servicios");
@@ -101,8 +96,8 @@ export async function obtenerServicioPorId(id) {
 
 export async function actualizarServicio(id, datos) {
 
-    if (!CATEGORIAS_SERVICIO.includes(datos.categoria)) {
-        throw new Error("La categoría indicada no es válida.");
+    if (!datos.categoria) {
+        throw new Error("Selecciona el tipo de servicio.");
     }
 
     const referencia = doc(db, "servicios", id);

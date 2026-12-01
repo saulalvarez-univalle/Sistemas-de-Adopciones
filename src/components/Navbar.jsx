@@ -8,6 +8,11 @@ import MenuUsuario from "./MenuUsuario";
 
 import { contarNoLeidas } from "../services/notificacionService";
 
+import {
+    obtenerAlertasActivas,
+    alertasNuevasPara
+} from "../services/alertaService";
+
 import "../styles/navbar.css";
 import "../styles/notificaciones.css";
 
@@ -44,9 +49,17 @@ function Navbar() {
 
             try {
 
-                setSinLeer(
-                    await contarNoLeidas(usuarioFirebase.uid)
+                // El número suma los avisos sin leer y las alertas
+                // comunitarias publicadas desde la última visita al muro.
+                const avisos = await contarNoLeidas(usuarioFirebase.uid);
+
+                const nuevas = alertasNuevasPara(
+                    await obtenerAlertasActivas(),
+                    usuarioFirebase.uid,
+                    perfil?.ultimaAlertaVista || perfil?.fechaRegistro
                 );
+
+                setSinLeer(avisos + nuevas.length);
 
             } catch (error) {
 
@@ -61,7 +74,7 @@ function Navbar() {
 
         // También al cambiar de página: así el número baja después de leer
         // los avisos en /notificaciones, sin tener que recargar.
-    }, [usuarioFirebase, location.pathname]);
+    }, [usuarioFirebase, perfil?.ultimaAlertaVista, perfil?.fechaRegistro, location.pathname]);
 
     function cerrarMenu() {
         setMenuAbierto(false);

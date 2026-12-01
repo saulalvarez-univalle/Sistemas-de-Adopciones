@@ -31,5 +31,6 @@ dist-ssr
 .firebase
 firebase-debug.log
 
+# Registros de los emuladores de Firebase.
 firestore-debug.log
 ui-debug.log

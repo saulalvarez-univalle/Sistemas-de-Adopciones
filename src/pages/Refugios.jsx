@@ -11,6 +11,7 @@ import BotonDenunciar from "../components/BotonDenunciar";
 
 import "../styles/refugios.css";
 import "../styles/notificaciones.css";
+import VerUbicacion from "../components/VerUbicacion";
 
 function Refugios() {
 
@@ -30,7 +31,6 @@ function Refugios() {
 
     // Mascotas disponibles agrupadas por refugio: { albergueId: [...] }
     const [mascotasPorRefugio, setMascotasPorRefugio] = useState({});
-    const [alberguesFiltrados, setAlberguesFiltrados] = useState([]);
 
     const [departamentoSeleccionado, setDepartamentoSeleccionado] = useState("");
     const [municipioSeleccionado, setMunicipioSeleccionado] = useState("");
@@ -57,16 +57,6 @@ function Refugios() {
 
     }, [perfil, refugioEnfocado]);
 
-    useEffect(() => {
-
-        filtrarAlbergues();
-
-    }, [
-        albergues,
-        departamentoSeleccionado,
-        municipioSeleccionado,
-        refugioEnfocado
-    ]);
 
     async function cargarAlbergues() {
 
@@ -141,18 +131,12 @@ function Refugios() {
             resultado.push(albergue);
         }
 
-        setAlberguesFiltrados(resultado);
+        return resultado;
     }
 
-    function obtenerGoogleMaps(latitud, longitud) {
-
-        return (
-            "https://www.google.com/maps?q=" +
-            latitud +
-            "," +
-            longitud
-        );
-    }
+    // La lista visible se calcula en cada render a partir de los filtros;
+    // no necesita un estado propio.
+    const alberguesFiltrados = filtrarAlbergues();
 
     function limpiarFiltros() {
 
@@ -697,21 +681,12 @@ function Refugios() {
                                                         albergue.latitud &&
                                                         albergue.longitud && (
 
-                                                            <a
-                                                                href={
-                                                                    obtenerGoogleMaps(
-                                                                        albergue.latitud,
-                                                                        albergue.longitud
-                                                                    )
-                                                                }
-                                                                target="_blank"
-                                                                rel="noreferrer"
-                                                            >
-                                                                Ver ubicación
-                                                                <span>
-                                                                    →
-                                                                </span>
-                                                            </a>
+                                                            <VerUbicacion
+                                                                latitud={albergue.latitud}
+                                                                longitud={albergue.longitud}
+                                                                titulo={albergue.nombreRefugio}
+                                                                direccion={albergue.direccion}
+                                                            />
 
                                                         )
                                                     }
