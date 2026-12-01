@@ -5,9 +5,13 @@ import { useAuth } from "../context/AuthContext";
 import {
     registrarServicio,
     obtenerServicioPorUsuario,
-    actualizarServicio,
-    CATEGORIAS_SERVICIO
+    actualizarServicio
 } from "../services/servicioService";
+
+import {
+    CATEGORIAS_BASE,
+    obtenerCategoriasActivas
+} from "../services/categoriaServicioService";
 
 import {
     obtenerDepartamentos,
@@ -31,6 +35,7 @@ function MiServicio() {
     const [servicioId, setServicioId] = useState("");
 
     const [categoria, setCategoria] = useState("");
+    const [categorias, setCategorias] = useState(CATEGORIAS_BASE);
     const [nombreComercio, setNombreComercio] = useState("");
     const [descripcion, setDescripcion] = useState("");
     const [serviciosOfrecidos, setServiciosOfrecidos] = useState("");
@@ -68,6 +73,8 @@ function MiServicio() {
             const listaDepartamentos = await obtenerDepartamentos();
 
             setDepartamentos(listaDepartamentos);
+
+            setCategorias(await obtenerCategoriasActivas());
 
             if (!usuarioFirebase) {
                 return;
@@ -418,7 +425,12 @@ function MiServicio() {
                                     Selecciona una opción
                                 </option>
 
-                                {CATEGORIAS_SERVICIO.map((opcion) => (
+                                {/* Si el tipo del establecimiento se desactivó
+                                    después, se sigue mostrando para no perderlo. */}
+                                {(categoria && !categorias.includes(categoria)
+                                    ? [...categorias, categoria]
+                                    : categorias
+                                ).map((opcion) => (
 
                                     <option
                                         key={opcion}

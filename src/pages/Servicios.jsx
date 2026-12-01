@@ -16,9 +16,13 @@ import { useAuth } from "../context/AuthContext";
 
 import {
     obtenerServiciosVerificados,
-    filtrarServicios,
-    CATEGORIAS_SERVICIO
+    filtrarServicios
 } from "../services/servicioService";
+
+import {
+    CATEGORIAS_BASE,
+    obtenerCategoriasActivas
+} from "../services/categoriaServicioService";
 
 import {
     obtenerDepartamentos,
@@ -33,6 +37,7 @@ import "../styles/servicios.css";
 import "../styles/notificaciones.css";
 import "../styles/refugios.css";
 import "../styles/cargando.css";
+import VerUbicacion from "../components/VerUbicacion";
 
 // HU-22: marcadores categorizados por color. Se dibujan con un divIcon
 // en lugar de una imagen, para no depender de archivos externos.
@@ -42,10 +47,23 @@ const COLORES = {
     "Peluquería canina y felina": "#2e806b"
 };
 
-function crearIcono(categoria) {
+// Los tipos que agregue la administración toman un color de esta paleta.
+const COLORES_EXTRA = ["#7a5aa6", "#c0603c", "#3d6fb4", "#8a8f2e", "#a84f79"];
 
-    const color = COLORES[categoria] || "#60757b";
+function colorDe(categoria, lista) {
 
+    if (COLORES[categoria]) {
+        return COLORES[categoria];
+    }
+
+    const posicion = lista.indexOf(categoria);
+
+    return posicion >= 0
+        ? COLORES_EXTRA[posicion % COLORES_EXTRA.length]
+        : "#60757b";
+}
+
+function crearIcono(color) {
     return L.divIcon({
         className: "servicio-marcador",
         html:
@@ -94,6 +112,7 @@ function Servicios() {
 
     const [texto, setTexto] = useState("");
     const [categoria, setCategoria] = useState("");
+    const [categorias, setCategorias] = useState(CATEGORIAS_BASE);
     const [departamentoId, setDepartamentoId] = useState("");
     const [municipioId, setMunicipioId] = useState("");
 
@@ -114,6 +133,7 @@ function Servicios() {
 
             setServicios(lista);
             setDepartamentos(listaDepartamentos);
+            setCategorias(await obtenerCategoriasActivas());
 
         } catch (error) {
 
@@ -312,7 +332,7 @@ function Servicios() {
                                 Todas
                             </option>
 
-                            {CATEGORIAS_SERVICIO.map((opcion) => (
+                            {categorias.map((opcion) => (
 
                                 <option
                                     key={opcion}
@@ -405,10 +425,10 @@ function Servicios() {
 
                 <div className="directorio-leyenda">
 
-                    {CATEGORIAS_SERVICIO.map((opcion) => (
+                    {categorias.map((opcion) => (
 
                         <span key={opcion}>
-                            <i style={{ background: COLORES[opcion] }}></i>
+                            <i style={{ background: colorDe(opcion, categorias) }}></i>
                             {opcion}
                         </span>
 
@@ -463,7 +483,7 @@ function Servicios() {
                                         servicio.latitud,
                                         servicio.longitud
                                     ]}
-                                    icon={crearIcono(servicio.categoria)}
+                                    icon={crearIcono(colorDe(servicio.categoria, categorias))}
                                 >
 
                                     <Popup>
@@ -640,19 +660,13 @@ function Servicios() {
 
                                 {servicio.latitud && servicio.longitud && (
 
-                                    <a
+                                    <VerUbicacion
+                                        latitud={servicio.latitud}
+                                        longitud={servicio.longitud}
+                                        titulo={servicio.nombreComercio}
+                                        direccion={servicio.direccion}
                                         className="servicio-mapa-link"
-                                        href={
-                                            "https://www.google.com/maps?q=" +
-                                            servicio.latitud +
-                                            "," +
-                                            servicio.longitud
-                                        }
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
-                                        Cómo llegar →
-                                    </a>
+                                    />
                                 )}
 
                                 <div className="servicio-reporte">
