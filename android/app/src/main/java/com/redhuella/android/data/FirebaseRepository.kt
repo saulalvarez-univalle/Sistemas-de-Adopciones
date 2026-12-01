@@ -1,10 +1,13 @@
 package com.redhuella.android.data
 
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
+import com.google.firebase.firestore.Source
 import kotlinx.coroutines.tasks.await
 
 data class UserProfile(
@@ -57,6 +60,22 @@ data class AdoptionRequest(
     val observaciones: String,
     val fechaMillis: Long
 )
+
+data class LostPetAlert(
+    val id: String,
+    val type: String,
+    val petName: String,
+    val description: String,
+    val area: String,
+    val incidentDate: String,
+    val contactPhone: String,
+    val photoUrl: String,
+    val publishedAt: Timestamp?,
+    val userId: String
+) {
+    val title: String
+        get() = if (type == "Encontrada") "Encontraron a $petName" else "Se perdió $petName"
+}
 
 object FirebaseRepository {
     private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
@@ -160,6 +179,42 @@ object FirebaseRepository {
             }
             .sortedBy { it.nombre.lowercase() }
     }
+
+    private fun lostPetAlertsQuery() =
+        db.collection("alertas_perdidas").whereEqualTo("estadoAlerta", "Activa")
+
+    suspend fun loadLostPetAlerts(): List<LostPetAlert> =
+        lostPetAlertsQuery().get(Source.SERVER).await().documents.toLostPetAlerts()
+
+    fun observeLostPetAlerts(
+        onChanged: (List<LostPetAlert>?, Boolean) -> Unit
+    ): ListenerRegistration =
+        // Incluye el paso de caché a servidor aunque los documentos coincidan.
+        lostPetAlertsQuery().addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
+            if (error != null || snapshot == null) {
+                onChanged(null, false)
+            } else {
+                onChanged(snapshot.documents.toLostPetAlerts(), snapshot.metadata.isFromCache)
+            }
+        }
+
+    private fun List<DocumentSnapshot>.toLostPetAlerts(): List<LostPetAlert> =
+        filter { it.get("activo") != false }
+            .map { document ->
+                LostPetAlert(
+                    id = document.id,
+                    type = document.string("tipoAlerta"),
+                    petName = document.string("nombreMascota").ifBlank { "una mascota" },
+                    description = document.string("descripcion"),
+                    area = document.string("zonaExtravio"),
+                    incidentDate = document.string("fechaSuceso"),
+                    contactPhone = document.string("telefonoContacto"),
+                    photoUrl = document.string("fotoUrl"),
+                    publishedAt = document.getTimestamp("fechaPublicacion"),
+                    userId = document.string("userId")
+                )
+            }
+            .sortedByDescending { it.publishedAt }
 
     suspend fun hasActiveAdoptionRequest(uid: String): Boolean {
         return db.collection("solicitudes_adopcion")

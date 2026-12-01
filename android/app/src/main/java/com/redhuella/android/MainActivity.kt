@@ -9,6 +9,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
+import com.google.firebase.firestore.ListenerRegistration
+import com.redhuella.android.data.LostPetAlert
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -33,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Home
@@ -71,6 +74,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,8 +89,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
-import com.google.firebase.FirebaseApp
-import com.google.firebase.FirebaseOptions
 import com.redhuella.android.data.AdoptionRequest
 import com.redhuella.android.data.FirebaseRepository
 import com.redhuella.android.data.Pet
@@ -97,6 +99,8 @@ import com.redhuella.android.ui.HuellaCanvas
 import com.redhuella.android.ui.HuellaGreen
 import com.redhuella.android.ui.HuellaMuted
 import com.redhuella.android.ui.RedHuellaTheme
+import com.redhuella.android.ui.ShelterMap
+import org.osmdroid.util.GeoPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -106,29 +110,71 @@ import java.util.Date
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+    private var alerts by mutableStateOf<List<LostPetAlert>?>(null)
+    private var alertsFailed by mutableStateOf(false)
+    private var openAlerts by mutableStateOf(false)
+    private var alertListener: ListenerRegistration? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (FirebaseApp.getApps(this).isEmpty()) {
-            val options = FirebaseOptions.Builder()
-                .setApiKey("AIzaSyCOsu67-4BO7HbRh2rjeSLUgbiafP6ChYI")
-                .setApplicationId("1:401599702322:web:14f3fa61c5ff03a479e32b")
-                .setProjectId("sistema-de-adopciones-e8cf4")
-                .setGcmSenderId("401599702322")
-                .setStorageBucket("sistema-de-adopciones-e8cf4.firebasestorage.app")
-                .build()
-            FirebaseApp.initializeApp(this, options)
-        }
+        handleAlertIntent(intent)
+        AlertNotifications.schedule(this)
         setContent {
             RedHuellaTheme {
-                RedHuellaApp()
+                RedHuellaApp(
+                    alerts = alerts,
+                    alertsFailed = alertsFailed,
+                    onRetryAlerts = ::startAlertListener,
+                    openAlerts = openAlerts,
+                    onAlertsOpened = { openAlerts = false }
+                )
+                AlertPermissionPrompt()
             }
         }
     }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleAlertIntent(intent)
+    }
+
+    private fun handleAlertIntent(intent: Intent) {
+        if (intent.getBooleanExtra(AlertNotifications.OPEN_ALERTS, false)) {
+            openAlerts = true
+            intent.removeExtra(AlertNotifications.OPEN_ALERTS)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        startAlertListener()
+    }
+
+    override fun onStop() {
+        alertListener?.remove()
+        alertListener = null
+        super.onStop()
+    }
+
+    private fun startAlertListener() {
+        alertListener?.remove()
+        alertsFailed = false
+        alertListener = FirebaseRepository.observeLostPetAlerts { items, fromCache ->
+            if (items == null) {
+                alertsFailed = true
+            } else {
+                alerts = items
+                if (!fromCache) AlertNotifications.process(this, items)
+            }
+        }
+    }
+
 }
 
 private enum class MainTab(val title: String) {
     MASCOTAS("Mascotas"),
     REFUGIOS("Refugios"),
+    ALERTS("Alertas"),
     SOLICITUDES("Solicitudes"),
     PERFIL("Mi cuenta")
 }
@@ -140,12 +186,18 @@ private const val WEB_REGISTRATION_URL =
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RedHuellaApp() {
+private fun RedHuellaApp(
+    alerts: List<LostPetAlert>?,
+    alertsFailed: Boolean,
+    onRetryAlerts: () -> Unit,
+    openAlerts: Boolean,
+    onAlertsOpened: () -> Unit
+) {
     var signedIn by remember { mutableStateOf(FirebaseRepository.currentUid() != null) }
     var profile by remember { mutableStateOf<UserProfile?>(null) }
     var hasActiveRequest by remember { mutableStateOf(false) }
     var checkingActiveRequest by remember { mutableStateOf(false) }
-    var tab by remember { mutableStateOf(MainTab.MASCOTAS) }
+    var tab by rememberSaveable { mutableStateOf(MainTab.MASCOTAS) }
     var authMode by remember { mutableStateOf<AuthMode?>(null) }
     var authMessage by remember { mutableStateOf("") }
     var selectedPet by remember { mutableStateOf<Pet?>(null) }
@@ -153,6 +205,19 @@ private fun RedHuellaApp() {
     var selectedShelterPets by remember { mutableStateOf<List<Pet>>(emptyList()) }
     var requestPet by remember { mutableStateOf<Pet?>(null) }
     val context = LocalContext.current
+
+    LaunchedEffect(openAlerts) {
+        if (openAlerts) {
+            authMode = null
+            authMessage = ""
+            selectedPet = null
+            selectedShelter = null
+            selectedShelterPets = emptyList()
+            requestPet = null
+            tab = MainTab.ALERTS
+            onAlertsOpened()
+        }
+    }
 
     LaunchedEffect(signedIn) {
         if (!signedIn) {
@@ -167,15 +232,19 @@ private fun RedHuellaApp() {
                         } else {
                             FirebaseRepository.signOut()
                             signedIn = false
-                            authMode = AuthMode.LOGIN
-                            authMessage = "La app móvil está disponible solo para cuentas adoptantes activas."
+                            if (tab != MainTab.ALERTS) {
+                                authMode = AuthMode.LOGIN
+                                authMessage = "La app móvil está disponible solo para cuentas adoptantes activas."
+                            }
                         }
                     }
                     .onFailure {
                         FirebaseRepository.signOut()
                         signedIn = false
-                        authMode = AuthMode.LOGIN
-                        authMessage = "No pudimos cargar tu perfil. Vuelve a iniciar sesión."
+                        if (tab != MainTab.ALERTS) {
+                            authMode = AuthMode.LOGIN
+                            authMessage = "No pudimos cargar tu perfil. Vuelve a iniciar sesión."
+                        }
                     }
             }
         }
@@ -290,7 +359,7 @@ private fun RedHuellaApp() {
             },
             bottomBar = {
                 NavigationBar {
-                    val tabs = if (signedIn) MainTab.entries else listOf(MainTab.MASCOTAS, MainTab.REFUGIOS, MainTab.PERFIL)
+                    val tabs = if (signedIn) MainTab.entries else MainTab.entries.filter { it != MainTab.SOLICITUDES }
                     tabs.forEach { item ->
                         NavigationBarItem(
                             selected = tab == item,
@@ -300,6 +369,7 @@ private fun RedHuellaApp() {
                                     imageVector = when (item) {
                                         MainTab.MASCOTAS -> Icons.Filled.Pets
                                         MainTab.REFUGIOS -> Icons.Filled.Store
+                                        MainTab.ALERTS -> Icons.Filled.Notifications
                                         MainTab.SOLICITUDES -> Icons.Filled.Assignment
                                         MainTab.PERFIL -> Icons.Filled.Person
                                     },
@@ -323,6 +393,12 @@ private fun RedHuellaApp() {
                         selectedShelter = shelter
                         selectedShelterPets = shelterPets
                     }
+                )
+                MainTab.ALERTS -> LostPetAlertsScreen(
+                    modifier = Modifier.padding(padding),
+                    alerts = alerts,
+                    failed = alertsFailed,
+                    onRetry = onRetryAlerts
                 )
                 MainTab.SOLICITUDES -> if (profile != null) {
                     MyRequestsScreen(
@@ -605,6 +681,17 @@ private fun ShelterDetailScreen(
     onPetSelected: (Pet) -> Unit
 ) {
     val context = LocalContext.current
+    val location = remember(shelter) {
+        val latitude = shelter.latitud.toDoubleOrNull()
+        val longitude = shelter.longitud.toDoubleOrNull()
+        if (latitude != null && longitude != null &&
+            latitude in -90.0..90.0 && longitude in -180.0..180.0
+        ) GeoPoint(latitude, longitude) else null
+    }
+    var showMap by remember { mutableStateOf(false) }
+    if (showMap && location != null) {
+        ShelterMap(location, shelter.nombre.ifBlank { "Ubicación del refugio" }) { showMap = false }
+    }
     Column(Modifier.fillMaxSize().background(HuellaCanvas)) {
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -661,9 +748,9 @@ private fun ShelterDetailScreen(
                 }
             }
 
-            if (shelter.latitud.isNotBlank() && shelter.longitud.isNotBlank()) {
-                OutlinedButton(onClick = { openShelterMap(context, shelter) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Ver ubicación en el mapa")
+            if (location != null) {
+                OutlinedButton(onClick = { showMap = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Ver ubicación")
                 }
             }
 
@@ -1120,7 +1207,7 @@ private fun StatusPill(status: String) {
     }
 }
 
-private fun openPhoneDialer(context: Context, phone: String) {
+internal fun openPhoneDialer(context: Context, phone: String) {
     val digits = phone.filter(Char::isDigit)
     if (digits.isBlank()) return
     val number = if (phone.trim().startsWith("+")) "+$digits" else digits
@@ -1159,18 +1246,8 @@ private fun openWhatsApp(context: Context, phone: String) {
     }
 }
 
-private fun openShelterMap(context: Context, shelter: Shelter) {
-    val query = Uri.encode("${shelter.latitud},${shelter.longitud}")
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/?api=1&query=$query"))
-    try {
-        context.startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        // Google Maps links can also be opened from a browser.
-    }
-}
-
 @Composable
-private fun RemotePhoto(
+internal fun RemotePhoto(
     url: String?,
     modifier: Modifier = Modifier,
     contentDescription: String = "Fotografía de mascota"
@@ -1199,7 +1276,7 @@ private fun RemotePhoto(
 }
 
 @Composable
-private fun LoadingPanel(message: String) {
+internal fun LoadingPanel(message: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 22.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
         CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
         Spacer(Modifier.width(10.dp))
@@ -1208,14 +1285,14 @@ private fun LoadingPanel(message: String) {
 }
 
 @Composable
-private fun EmptyPanel(message: String) {
+internal fun EmptyPanel(message: String) {
     Surface(shape = RoundedCornerShape(16.dp), color = Color.White, modifier = Modifier.fillMaxWidth()) {
         Text(message, modifier = Modifier.padding(18.dp), color = HuellaMuted)
     }
 }
 
 @Composable
-private fun ErrorPanel(message: String, onRetry: () -> Unit) {
+internal fun ErrorPanel(message: String, onRetry: () -> Unit) {
     Surface(shape = RoundedCornerShape(16.dp), color = Color(0xFFFFEBE9), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             ErrorText(message)
