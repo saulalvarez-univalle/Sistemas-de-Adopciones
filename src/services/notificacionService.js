@@ -15,7 +15,8 @@ export const TIPOS_NOTIFICACION = [
     "Solicitud",
     "Adopcion",
     "Verificacion",
-    "Moderacion"
+    "Moderacion",
+    "Alerta"
 ];
 
 // Las notificaciones se crean desde el cliente que realiza la acción:
@@ -33,6 +34,8 @@ export async function crearNotificacion(datos) {
         titulo: datos.titulo,
         mensaje: datos.mensaje,
         tipo: datos.tipo,
+        // Ruta interna opcional: al abrir la notificación se va ahí.
+        enlace: datos.enlace || "",
         leido: false,
         fechaCreacion: serverTimestamp()
     });

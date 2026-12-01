@@ -1,15 +1,21 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 
 import {
     publicarAlerta,
     obtenerAlertasActivas,
+    obtenerAlertasPorUsuario,
     marcarComoResuelta,
+    confirmarQueSigueActiva,
+    necesitaConfirmacion,
+    avisarAlAutor,
     filtrarAlertas,
     TIPOS_ALERTA
 } from "../services/alertaService";
+
+import { marcarAlertasVistas } from "../services/userService";
 
 import { obtenerEspeciesActivas } from "../services/especieService";
 
@@ -44,9 +50,23 @@ const FORMULARIO_VACIO = {
     fotoUrl: ""
 };
 
+// Qué puede contarle alguien al autor de la alerta, según el caso.
+const MOTIVOS_AVISO = {
+    Perdida: [
+        "Vi a esta mascota",
+        "La tengo conmigo"
+    ],
+    Encontrada: [
+        "Creo que es mi mascota",
+        "Conozco a su familia"
+    ]
+};
+
 function Alertas() {
 
     const navigate = useNavigate();
+
+    const location = useLocation();
 
     const { usuarioFirebase, perfil } = useAuth();
 
@@ -75,6 +95,17 @@ function Alertas() {
     const [subiendoFoto, setSubiendoFoto] = useState(false);
     const [mensaje, setMensaje] = useState("");
 
+    const [misAlertas, setMisAlertas] = useState([]);
+
+    // Formulario para avisar al autor: una alerta a la vez.
+    const [avisoAbierto, setAvisoAbierto] = useState("");
+    const [avisoMotivo, setAvisoMotivo] = useState("");
+    const [avisoTexto, setAvisoTexto] = useState("");
+    const [enviandoAviso, setEnviandoAviso] = useState(false);
+    const [avisoEnviado, setAvisoEnviado] = useState("");
+
+    const uid = usuarioFirebase?.uid || null;
+
 
     const cargarDatos = useCallback(async () => {
 
@@ -86,6 +117,23 @@ function Alertas() {
             setAlertas(await obtenerAlertasActivas());
             setEspecies(await obtenerEspeciesActivas());
             setDepartamentos(await obtenerDepartamentos());
+
+            if (uid) {
+
+                const propias = await obtenerAlertasPorUsuario(uid);
+
+                setMisAlertas(
+                    propias.filter(
+                        (alerta) =>
+                            alerta.estadoAlerta === "Activa" &&
+                            alerta.activo !== false
+                    )
+                );
+
+            } else {
+
+                setMisAlertas([]);
+            }
 
         } catch (error) {
 
@@ -101,7 +149,7 @@ function Alertas() {
             setCargando(false);
         }
 
-    }, []);
+    }, [uid]);
 
 
     useEffect(() => {
@@ -109,6 +157,36 @@ function Alertas() {
         cargarDatos();
 
     }, [cargarDatos]);
+
+
+    // Entrar al muro cuenta como haber visto las alertas nuevas.
+    useEffect(() => {
+
+        if (!uid || !perfil) {
+            return;
+        }
+
+        marcarAlertasVistas(uid).catch((error) =>
+            console.error("Error al marcar las alertas como vistas:", error)
+        );
+
+    // Solo una vez por visita; el perfil cambia al guardar la marca.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [uid, Boolean(perfil)]);
+
+
+    // La notificación de seguimiento lleva directo a "Mis alertas".
+    useEffect(() => {
+
+        if (cargando || !location.search.includes("mias=1")) {
+            return;
+        }
+
+        document
+            .getElementById("mis-alertas")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    }, [cargando, location.search]);
 
 
     useEffect(() => {
@@ -349,6 +427,16 @@ function Alertas() {
 
     async function resolver(alerta) {
 
+        const confirmado = window.confirm(
+            "¿Cerrar la alerta de " +
+            (alerta.nombreMascota || "esta mascota") +
+            "? Dejará de verse en el muro."
+        );
+
+        if (!confirmado) {
+            return;
+        }
+
         setError("");
         setMensaje("");
 
@@ -370,6 +458,102 @@ function Alertas() {
             );
 
             setError("No se pudo cerrar la alerta.");
+        }
+    }
+
+
+    async function seguirBuscando(alerta) {
+
+        setError("");
+        setMensaje("");
+
+        try {
+
+            await confirmarQueSigueActiva(alerta.id);
+
+            setMensaje(
+                "Listo, la alerta de " +
+                (alerta.nombreMascota || "tu mascota") +
+                " sigue publicada. Te volveremos a preguntar en un mes."
+            );
+
+            await cargarDatos();
+
+        } catch (error) {
+
+            console.error("Error al confirmar la alerta:", error);
+
+            setError("No se pudo confirmar la alerta.");
+        }
+    }
+
+
+    function abrirAviso(alerta) {
+
+        if (!usuarioFirebase) {
+
+            navigate("/login", {
+                state: {
+                    volverA: "/alertas",
+                    mensaje: "Inicia sesión para avisar a quien publicó la alerta."
+                }
+            });
+
+            return;
+        }
+
+        setAvisoAbierto(alerta.id);
+        setAvisoMotivo(MOTIVOS_AVISO[alerta.tipoAlerta]?.[0] || "");
+        setAvisoTexto("");
+        setError("");
+        setMensaje("");
+    }
+
+
+    async function enviarAviso(evento, alerta) {
+
+        evento.preventDefault();
+
+        if (enviandoAviso) {
+            return;
+        }
+
+        if (avisoTexto.trim().length < 10) {
+
+            setError("Cuéntale con al menos 10 caracteres dónde o cuándo la viste.");
+
+            return;
+        }
+
+        try {
+
+            setEnviandoAviso(true);
+            setError("");
+
+            await avisarAlAutor(
+                alerta,
+                perfil || {},
+                avisoMotivo,
+                avisoTexto.trim()
+            );
+
+            setAvisoAbierto("");
+            setAvisoEnviado(alerta.id);
+
+            setMensaje(
+                "Le avisamos a quien publicó la alerta. Le llegará con tu " +
+                "nombre y tu teléfono para que pueda contactarte."
+            );
+
+        } catch (error) {
+
+            console.error("Error al enviar el aviso:", error);
+
+            setError("No se pudo enviar el aviso.");
+
+        } finally {
+
+            setEnviandoAviso(false);
         }
     }
 
@@ -989,6 +1173,83 @@ function Alertas() {
                 </div>
 
 
+                {misAlertas.length > 0 && (
+
+                    <section
+                        id="mis-alertas"
+                        className="alertas-mias"
+                    >
+
+                        <h2>
+                            Mis alertas
+                        </h2>
+
+                        <p>
+                            Cuando tu caso se resuelva, ciérralo aquí. Cada mes
+                            te preguntaremos si sigue activo; mientras no lo
+                            cierres, seguirá publicado.
+                        </p>
+
+                        {misAlertas.map((alerta) => (
+
+                            <div
+                                key={alerta.id}
+                                className={
+                                    necesitaConfirmacion(alerta)
+                                        ? "alerta-mia alerta-mia-vencida"
+                                        : "alerta-mia"
+                                }
+                            >
+
+                                <div className="alerta-mia-texto">
+
+                                    <strong>
+                                        {alerta.tipoAlerta === "Perdida"
+                                            ? "Se perdió "
+                                            : "Encontraste a "}
+                                        {alerta.nombreMascota || "una mascota"}
+                                    </strong>
+
+                                    <span>
+                                        {necesitaConfirmacion(alerta)
+                                            ? "Ya pasó un mes. ¿Ya se resolvió?"
+                                            : "Publicada · " + alerta.zonaExtravio}
+                                    </span>
+
+                                </div>
+
+                                <div className="alerta-mia-acciones">
+
+                                    <button
+                                        type="button"
+                                        className="alerta-resolver"
+                                        onClick={() => resolver(alerta)}
+                                    >
+                                        {alerta.tipoAlerta === "Perdida"
+                                            ? "Ya apareció"
+                                            : "Ya volvió con su familia"}
+                                    </button>
+
+                                    {necesitaConfirmacion(alerta) && (
+
+                                        <button
+                                            type="button"
+                                            className="alerta-seguir"
+                                            onClick={() => seguirBuscando(alerta)}
+                                        >
+                                            Todavía la busco
+                                        </button>
+                                    )}
+
+                                </div>
+
+                            </div>
+                        ))}
+
+                    </section>
+                )}
+
+
                 {cargando && (
                     <div className="alertas-empty">
 
@@ -1110,7 +1371,9 @@ function Alertas() {
                                             className="alerta-resolver"
                                             onClick={() => resolver(alerta)}
                                         >
-                                            Marcar como resuelta
+                                            {alerta.tipoAlerta === "Perdida"
+                                                ? "Ya apareció: cerrar alerta"
+                                                : "Ya volvió con su familia: cerrar alerta"}
                                         </button>
                                     )}
 
@@ -1118,6 +1381,26 @@ function Alertas() {
                                         alerta.userId !== usuarioFirebase.uid) && (
 
                                         <div className="alerta-reporte">
+
+                                            {avisoEnviado === alerta.id && (
+                                                <span className="alerta-aviso-ok">
+                                                    Aviso enviado
+                                                </span>
+                                            )}
+
+                                            {avisoAbierto !== alerta.id &&
+                                                avisoEnviado !== alerta.id && (
+
+                                                <button
+                                                    type="button"
+                                                    className="alerta-avisar"
+                                                    onClick={() => abrirAviso(alerta)}
+                                                >
+                                                    {alerta.tipoAlerta === "Perdida"
+                                                        ? "La vi / tengo información"
+                                                        : "Es mía / conozco a su familia"}
+                                                </button>
+                                            )}
 
                                             <BotonDenunciar
                                                 tipoContenido="Alerta"
@@ -1131,6 +1414,76 @@ function Alertas() {
                                             />
 
                                         </div>
+                                    )}
+
+                                    {avisoAbierto === alerta.id && (
+
+                                        <form
+                                            className="alerta-aviso-form"
+                                            onSubmit={(evento) => enviarAviso(evento, alerta)}
+                                        >
+
+                                            <label htmlFor={"motivo-" + alerta.id}>
+                                                ¿Qué quieres contarle?
+                                            </label>
+
+                                            <select
+                                                id={"motivo-" + alerta.id}
+                                                value={avisoMotivo}
+                                                onChange={(evento) =>
+                                                    setAvisoMotivo(evento.target.value)
+                                                }
+                                            >
+                                                {(MOTIVOS_AVISO[alerta.tipoAlerta] || []).map(
+                                                    (motivo) => (
+                                                        <option key={motivo} value={motivo}>
+                                                            {motivo}
+                                                        </option>
+                                                    )
+                                                )}
+                                            </select>
+
+                                            <label htmlFor={"texto-" + alerta.id}>
+                                                Dónde y cuándo
+                                            </label>
+
+                                            <textarea
+                                                id={"texto-" + alerta.id}
+                                                rows={3}
+                                                maxLength={400}
+                                                value={avisoTexto}
+                                                onChange={(evento) =>
+                                                    setAvisoTexto(evento.target.value)
+                                                }
+                                                placeholder="Por ejemplo: la vi hoy a las 8 en la plaza principal, iba con un collar rojo."
+                                            />
+
+                                            <small>
+                                                Le llegará como notificación con tu
+                                                nombre y tu teléfono del perfil.
+                                            </small>
+
+                                            <div className="alerta-aviso-acciones">
+
+                                                <button
+                                                    type="submit"
+                                                    className="alerta-resolver"
+                                                    disabled={enviandoAviso}
+                                                >
+                                                    {enviandoAviso ? "Enviando..." : "Enviar aviso"}
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    className="alerta-seguir"
+                                                    onClick={() => setAvisoAbierto("")}
+                                                >
+                                                    Cancelar
+                                                </button>
+
+                                            </div>
+
+                                        </form>
                                     )}
 
                                 </div>

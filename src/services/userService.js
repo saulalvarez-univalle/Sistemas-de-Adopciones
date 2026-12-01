@@ -2,7 +2,8 @@ import {
     doc,
     getDoc,
     updateDoc,
-    onSnapshot
+    onSnapshot,
+    serverTimestamp
 } from "firebase/firestore";
 
 import { db } from "./firebase";
@@ -58,5 +59,14 @@ export async function actualizarPerfil(
         departamentoId: departamentoId,
         municipioId: municipioId,
         fotoPerfilUrl: fotoPerfilUrl || ""
+    });
+}
+
+// Marca el momento en que el usuario revisó el muro de alertas. Las
+// alertas publicadas después cuentan como nuevas en sus notificaciones.
+export async function marcarAlertasVistas(uid) {
+
+    await updateDoc(doc(db, "users", uid), {
+        ultimaAlertaVista: serverTimestamp()
     });
 }

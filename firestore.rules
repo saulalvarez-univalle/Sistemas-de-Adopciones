@@ -195,7 +195,8 @@ service cloud.firestore {
           "telefono",
           "departamentoId",
           "municipioId",
-          "fotoPerfilUrl"
+          "fotoPerfilUrl",
+          "ultimaAlertaVista"
         ]);
 
       // Un Admin modera cuentas de usuarios comunes: suspender o
@@ -243,6 +244,14 @@ service cloud.firestore {
     // -----------------------------------------------------
 
     match /especies/{especieId} {
+      allow read: if true;
+      allow create, update: if esAdmin();
+      allow delete: if false;
+    }
+
+    // Tipos de establecimiento agregados por la administración (hotel,
+    // guardería, etc.). Mismo criterio que especies.
+    match /categorias_servicio/{categoriaId} {
       allow read: if true;
       allow create, update: if esAdmin();
       allow delete: if false;
@@ -456,12 +465,20 @@ service cloud.firestore {
         request.resource.data.estadoAlerta == "Activa" &&
         request.resource.data.tipoAlerta in ["Perdida", "Encontrada"];
 
+      // El autor la cierra cuando la mascota aparece, o responde al
+      // seguimiento mensual confirmando que todavía busca.
       allow update: if esAdmin() ||
         (
           esDueno(resource.data.userId) &&
           cuentaActiva() &&
           cambios().hasOnly(["estadoAlerta", "fechaResolucion"]) &&
           request.resource.data.estadoAlerta == "Resuelta"
+        ) ||
+        (
+          esDueno(resource.data.userId) &&
+          cuentaActiva() &&
+          resource.data.estadoAlerta == "Activa" &&
+          cambios().hasOnly(["fechaConfirmacion", "fechaRecordatorio"])
         );
 
       allow delete: if false;

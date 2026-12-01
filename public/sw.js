@@ -1,6 +1,6 @@
 // Service worker de Red Huella.
 //
-// Hace dos cosas y ninguna más:
+// Hace tres cosas y ninguna más:
 //
 // 1. Guarda el "cascarón" de la aplicación (el HTML inicial y los iconos)
 //    para que al abrirla desde el ícono instalado aparezca de inmediato,
@@ -8,12 +8,15 @@
 //
 // 2. Guarda una copia de los archivos estáticos que ya se descargaron.
 //
+// 3. Abre la sección correspondiente cuando el usuario toca un aviso de
+//    alerta comunitaria (los avisos los muestra AvisoAlertas.jsx).
+//
 // Lo que NO hace, a propósito: cachear las respuestas de Firestore. Los
 // datos de mascotas, solicitudes y notificaciones tienen que estar al día.
 // Mostrar una mascota como disponible cuando ya fue adoptada sería peor que
 // no mostrar nada.
 
-const VERSION = "red-huella-v2-patita";
+const VERSION = "red-huella-v3-alertas";
 
 const CASCARON = [
     "/",
@@ -113,5 +116,30 @@ self.addEventListener("fetch", (evento) => {
 
             return guardada || desdeLaRed;
         })
+    );
+});
+
+// Al tocar el aviso se reutiliza una pestaña abierta de Red Huella; si no
+// hay ninguna, se abre una nueva en la sección indicada.
+self.addEventListener("notificationclick", (evento) => {
+
+    evento.notification.close();
+
+    const destino = evento.notification.data?.url || "/alertas";
+
+    evento.waitUntil(
+        self.clients.matchAll({ type: "window", includeUncontrolled: true })
+            .then((ventanas) => {
+
+                for (const ventana of ventanas) {
+
+                    if ("focus" in ventana) {
+                        ventana.navigate(destino);
+                        return ventana.focus();
+                    }
+                }
+
+                return self.clients.openWindow(destino);
+            })
     );
 });
