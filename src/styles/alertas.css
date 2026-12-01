@@ -615,6 +615,135 @@
 
 
 /* =========================================================
+   MIS ALERTAS Y AVISO AL AUTOR
+========================================================= */
+
+.alertas-mias {
+    margin-bottom: 28px;
+    padding: 20px 22px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 90px;
+}
+
+.alertas-mias h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--color-text);
+}
+
+.alertas-mias > p {
+    margin: 0 0 14px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.alerta-mia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.alerta-mia-vencida {
+    margin: 0 -12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-warning-light);
+}
+
+.alerta-mia-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.alerta-mia-texto strong {
+    font-size: 15px;
+    color: var(--color-text);
+}
+
+.alerta-mia-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.alerta-mia-acciones .alerta-resolver,
+.alerta-aviso-acciones .alerta-resolver {
+    width: auto;
+    margin-top: 0;
+    padding: 9px 14px;
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.alerta-seguir {
+    padding: 9px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.alerta-avisar {
+    padding: 9px 14px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.alerta-aviso-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+}
+
+.alerta-aviso-form label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.alerta-aviso-form select,
+.alerta-aviso-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font: inherit;
+}
+
+.alerta-aviso-form small {
+    color: var(--color-text-secondary);
+}
+
+.alerta-aviso-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* =========================================================
    TABLET
 ========================================================= */
 
@@ -739,4 +868,13 @@
     border-radius: var(--radius-md);
 
     object-fit: cover;
+}
+
+.alerta-aviso-ok {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-success-light);
+    color: var(--color-success);
+    font-weight: 700;
+    font-size: 14px;
 }

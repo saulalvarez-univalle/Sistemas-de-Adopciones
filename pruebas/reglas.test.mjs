@@ -275,11 +275,39 @@ async function main() {
 
     console.log("\nAlertas y notificaciones");
 
+    await caso("el dueño confirma que todavía busca (seguimiento mensual)", "permitido", () =>
+        updateDoc(doc(adoptante.db, "alertas_perdidas", "ale-perdida"), { fechaConfirmacion: serverTimestamp() }));
+
+    await caso("otra persona extiende el plazo de una alerta ajena", "denegado", () =>
+        updateDoc(doc(adoptante2.db, "alertas_perdidas", "ale-perdida"), { fechaConfirmacion: serverTimestamp() }));
+
+    await caso("el dueño cambia la zona de su alerta con el seguimiento", "denegado", () =>
+        updateDoc(doc(adoptante.db, "alertas_perdidas", "ale-perdida"), { fechaConfirmacion: serverTimestamp(), zonaExtravio: "Otra" }));
+
+    await caso("avisa al autor de una alerta con una notificación", "permitido", () =>
+        addDoc(collection(adoptante2.db, "notificaciones"), {
+            userId: uid.adoptante, tipo: "Alerta", titulo: "Novedades", mensaje: "La vi", enlace: "/alertas?mias=1", leido: false
+        }));
+
+    await caso("registra cuándo vio el muro de alertas", "permitido", () =>
+        updateDoc(doc(adoptante.db, "users", uid.adoptante), { ultimaAlertaVista: serverTimestamp() }));
+
     await caso("el dueño cierra su alerta", "permitido", () =>
         updateDoc(doc(adoptante.db, "alertas_perdidas", "ale-perdida"), { estadoAlerta: "Resuelta" }));
 
     await caso("otra persona cierra una alerta ajena", "denegado", () =>
         updateDoc(doc(adoptante2.db, "alertas_perdidas", "ale-perdida"), { estadoAlerta: "Resuelta" }));
+
+    console.log("\nTipos de servicio");
+
+    await caso("el administrador agrega un tipo de servicio", "permitido", () =>
+        addDoc(collection(admin.db, "categorias_servicio"), { nombre: "Hotel para mascotas", activo: true }));
+
+    await caso("un establecimiento agrega un tipo de servicio", "denegado", () =>
+        addDoc(collection(servicio.db, "categorias_servicio"), { nombre: "Spa", activo: true }));
+
+    await caso("un visitante lee los tipos de servicio", "permitido", () =>
+        getDocs(collection(visitante.db, "categorias_servicio")));
 
     console.log("\nAdministrador: límites");
 

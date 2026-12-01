@@ -1,6 +1,14 @@
 import { useEffect, useState, useCallback } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+
+import {
+    obtenerAlertasActivas,
+    alertasNuevasPara
+} from "../services/alertaService";
+
+import { marcarAlertasVistas } from "../services/userService";
 
 import {
     obtenerNotificaciones,
@@ -20,14 +28,22 @@ const ICONOS = {
     Solicitud: "✉",
     Adopcion: "✓",
     Verificacion: "★",
-    Moderacion: "!"
+    Moderacion: "!",
+    Alerta: "⚑"
 };
 
 function Notificaciones() {
 
-    const { usuarioFirebase } = useAuth();
+    const navigate = useNavigate();
+
+    const { usuarioFirebase, perfil } = useAuth();
 
     const [notificaciones, setNotificaciones] = useState([]);
+    const [alertasNuevas, setAlertasNuevas] = useState([]);
+
+    const [permiso, setPermiso] = useState(
+        "Notification" in window ? Notification.permission : "no-soportado"
+    );
 
     const [busqueda, setBusqueda] = useState("");
     const [filtroTipo, setFiltroTipo] = useState("");
@@ -36,6 +52,9 @@ function Notificaciones() {
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
+
+    // Desde cuándo una alerta comunitaria cuenta como nueva.
+    const alertasDesde = perfil?.ultimaAlertaVista || perfil?.fechaRegistro;
 
     const cargar = useCallback(async () => {
 
@@ -52,6 +71,14 @@ function Notificaciones() {
                 await obtenerNotificaciones(usuarioFirebase.uid)
             );
 
+            setAlertasNuevas(
+                alertasNuevasPara(
+                    await obtenerAlertasActivas(),
+                    usuarioFirebase.uid,
+                    alertasDesde
+                )
+            );
+
         } catch (error) {
 
             console.error(
@@ -66,7 +93,7 @@ function Notificaciones() {
             setCargando(false);
         }
 
-    }, [usuarioFirebase]);
+    }, [usuarioFirebase, alertasDesde]);
 
 
     useEffect(() => {
@@ -97,13 +124,25 @@ function Notificaciones() {
 
     async function leer(notificacion) {
 
+        // Algunas notificaciones llevan a la pantalla donde se resuelven,
+        // por ejemplo el seguimiento mensual de una alerta.
         if (notificacion.leido === true) {
+
+            if (notificacion.enlace) {
+                navigate(notificacion.enlace);
+            }
+
             return;
         }
 
         try {
 
             await marcarComoLeida(notificacion.id);
+
+            if (notificacion.enlace) {
+                navigate(notificacion.enlace);
+                return;
+            }
 
             await cargar();
 
@@ -113,6 +152,29 @@ function Notificaciones() {
                 "Error al marcar la notificación:",
                 error
             );
+        }
+    }
+
+
+    async function activarAvisos() {
+
+        const respuesta = await Notification.requestPermission();
+
+        setPermiso(respuesta);
+    }
+
+
+    async function descartarAlertas() {
+
+        try {
+
+            await marcarAlertasVistas(usuarioFirebase.uid);
+
+            setAlertasNuevas([]);
+
+        } catch (error) {
+
+            console.error("Error al marcar las alertas como vistas:", error);
         }
     }
 
@@ -216,6 +278,75 @@ function Notificaciones() {
                 </header>
 
 
+                {permiso === "default" && (
+
+                    <div className="notif-permiso">
+
+                        <p>
+                            Activa los avisos en este dispositivo para enterarte
+                            al momento cuando alguien publique una mascota
+                            perdida o encontrada.
+                        </p>
+
+                        <button
+                            type="button"
+                            onClick={activarAvisos}
+                        >
+                            Activar avisos
+                        </button>
+
+                    </div>
+                )}
+
+
+                {alertasNuevas.length > 0 && (
+
+                    <section className="notif-alertas">
+
+                        <div className="notif-alertas-cabecera">
+
+                            <h2>
+                                Alertas nuevas de la comunidad ({alertasNuevas.length})
+                            </h2>
+
+                            <button
+                                type="button"
+                                onClick={descartarAlertas}
+                            >
+                                Marcar como vistas
+                            </button>
+
+                        </div>
+
+                        {alertasNuevas.map((alerta) => (
+
+                            <Link
+                                key={alerta.id}
+                                to="/alertas"
+                                className="notif-alerta"
+                            >
+                                <span className="notif-icono notif-icono-alerta">
+                                    ⚑
+                                </span>
+
+                                <span>
+                                    <strong>
+                                        {alerta.tipoAlerta === "Perdida"
+                                            ? "Se perdió "
+                                            : "Encontraron a "}
+                                        {alerta.nombreMascota || "una mascota"}
+                                    </strong>
+                                    {" · "}
+                                    {alerta.zonaExtravio}
+                                </span>
+
+                            </Link>
+                        ))}
+
+                    </section>
+                )}
+
+
                 {notificaciones.length > 0 && (
 
                     <BarraFiltros
@@ -244,7 +375,8 @@ function Notificaciones() {
                                     { valor: "Solicitud", texto: "Solicitudes" },
                                     { valor: "Adopcion", texto: "Adopciones" },
                                     { valor: "Verificacion", texto: "Verificaciones" },
-                                    { valor: "Moderacion", texto: "Moderación" }
+                                    { valor: "Moderacion", texto: "Moderación" },
+                                    { valor: "Alerta", texto: "Alertas" }
                                 ]
                             }
                         ]}
