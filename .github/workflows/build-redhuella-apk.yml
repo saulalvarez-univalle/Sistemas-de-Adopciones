@@ -1,9 +1,13 @@
 name: Build Red Huella APK
 
+# Compila el APK de la app Android cuando cambia la carpeta android/ en main.
 on:
   push:
     branches:
-      - android-apk
+      - main
+    paths:
+      - "android/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
