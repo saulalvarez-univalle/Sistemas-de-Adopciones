@@ -50,6 +50,7 @@ import {
 } from "../services/territorioService";
 
 import Volver from "../components/Volver";
+import VerUbicacion from "../components/VerUbicacion";
 
 
 const iconoMarcador = new L.Icon({
@@ -924,19 +925,14 @@ function GestionAlbergues() {
 
                                                 {ubicacionValida && (
 
-                                                    <a
+                                                    <VerUbicacion
+                                                        latitud={latitud}
+                                                        longitud={longitud}
+                                                        titulo={albergue.nombreRefugio}
+                                                        direccion={albergue.direccion}
+                                                        textoBoton="Ampliar mapa"
                                                         className="shelter-admin-map-link"
-                                                        href={
-                                                            "https://www.google.com/maps/search/?api=1&query=" +
-                                                            latitud +
-                                                            "," +
-                                                            longitud
-                                                        }
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                    >
-                                                        Abrir ubicación en Google Maps ↗
-                                                    </a>
+                                                    />
 
                                                 )}
 
@@ -1006,18 +1002,6 @@ function GestionAlbergues() {
                                                             albergue.activo !== false
                                                             ? "Sí"
                                                             : "No"}
-                                                    </strong>
-                                                </div>
-
-                                                <div>
-                                                    <span>
-                                                        Coordenadas
-                                                    </span>
-                                                    <strong>
-                                                        {ubicacionValida
-                                                            ? latitud.toFixed(5) + ", " +
-                                                              longitud.toFixed(5)
-                                                            : "Sin ubicación"}
                                                     </strong>
                                                 </div>
 

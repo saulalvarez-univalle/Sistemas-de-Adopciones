@@ -1,0 +1,6 @@
+RED HUELLA PARA ANDROID
+
+1. En Android Studio, elige File > Open y abre la carpeta android/ del repositorio.
+2. Configura el JDK de Gradle (17 o el JBR incluido en Android Studio), instala Android SDK 36 y sincroniza el proyecto. La app admite Android 6.0 (API 23) o superior.
+3. Desde android/, con JAVA_HOME apuntando al JDK y el SDK indicado en ANDROID_HOME o en local.properties (sdk.dir=...), ejecuta ./gradlew assembleDebug (en Windows, gradlew.bat assembleDebug).
+4. El APK de depuración queda en app/build/outputs/apk/debug/app-debug.apk.

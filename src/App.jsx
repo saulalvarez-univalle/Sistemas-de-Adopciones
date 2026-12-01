@@ -25,6 +25,8 @@ import CargarDatos from "./pages/admin/CargarDatos";
 
 import Navbar from "./components/Navbar";
 
+import AvisoAlertas from "./components/AvisoAlertas";
+
 import Refugios from "./pages/Refugios";
 
 import Mascotas from "./pages/Mascotas";
@@ -67,6 +69,7 @@ function App() {
     return (
         <BrowserRouter>
         <Navbar />
+        <AvisoAlertas />
             <Routes>
 
                 <Route path="/" element={<Home />} />

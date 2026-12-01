@@ -7,10 +7,13 @@ import {
     where,
     updateDoc,
     doc,
+    onSnapshot,
     serverTimestamp
 } from "firebase/firestore";
 
 import { db } from "./firebase";
+
+import { crearNotificacion } from "./notificacionService";
 
 // HU-18 y HU-19 son el mismo flujo con distinta intención: alguien perdió
 // a su mascota, o alguien encontró una que no es suya. Por eso comparten
@@ -128,7 +131,167 @@ export async function marcarComoResuelta(id) {
     }
 
     await updateDoc(referencia, {
-        estadoAlerta: "Resuelta"
+        estadoAlerta: "Resuelta",
+        fechaResolucion: serverTimestamp()
+    });
+}
+
+// Plazo de seguimiento: pasado un mes desde la publicación (o desde la
+// última vez que el autor confirmó que sigue buscando), el sistema le
+// pregunta si la mascota ya apareció. Si no responde, la alerta sigue
+// publicada; nunca se cierra sola.
+export const DIAS_PARA_CONFIRMAR = 30;
+
+function segundos(valor) {
+    return valor?.seconds || 0;
+}
+
+export function necesitaConfirmacion(alerta, ahora = Date.now()) {
+
+    if (alerta.estadoAlerta !== "Activa") {
+        return false;
+    }
+
+    const referencia =
+        segundos(alerta.fechaConfirmacion) ||
+        segundos(alerta.fechaPublicacion);
+
+    if (!referencia) {
+        return false;
+    }
+
+    const dias = (ahora / 1000 - referencia) / 86400;
+
+    return dias >= DIAS_PARA_CONFIRMAR;
+}
+
+// El autor responde "todavía la busco": el plazo vuelve a empezar.
+export async function confirmarQueSigueActiva(id) {
+
+    await updateDoc(doc(db, "alertas_perdidas", id), {
+        fechaConfirmacion: serverTimestamp()
+    });
+}
+
+// Envía al autor, una sola vez por plazo, la pregunta de seguimiento.
+// Se ejecuta en el navegador del propio autor al iniciar sesión, porque
+// el plan Spark no tiene tareas programadas en el servidor.
+export async function recordarAlertasVencidas(userId) {
+
+    const propias = await obtenerAlertasPorUsuario(userId);
+
+    let enviados = 0;
+
+    for (const alerta of propias) {
+
+        if (!necesitaConfirmacion(alerta)) {
+            continue;
+        }
+
+        const plazo =
+            segundos(alerta.fechaConfirmacion) ||
+            segundos(alerta.fechaPublicacion);
+
+        // Ya se le preguntó dentro de este plazo.
+        if (segundos(alerta.fechaRecordatorio) > plazo) {
+            continue;
+        }
+
+        const nombre = alerta.nombreMascota || "la mascota";
+
+        await crearNotificacion({
+            userId: userId,
+            tipo: "Alerta",
+            titulo:
+                alerta.tipoAlerta === "Perdida"
+                    ? "¿Ya encontraste a " + nombre + "?"
+                    : "¿Ya apareció la familia de " + nombre + "?",
+            mensaje:
+                "Tu alerta lleva más de un mes publicada. Si ya se resolvió, " +
+                "ciérrala en Mascotas perdidas. Si todavía buscas, confirma " +
+                "que sigue activa y la mantendremos publicada.",
+            enlace: "/alertas?mias=1"
+        });
+
+        await updateDoc(doc(db, "alertas_perdidas", alerta.id), {
+            fechaRecordatorio: serverTimestamp()
+        });
+
+        enviados = enviados + 1;
+    }
+
+    return enviados;
+}
+
+// Alertas publicadas por otras personas después de la última visita al
+// muro. Así cada usuario registrado se entera de las alertas nuevas
+// aunque no haya entrado a la sección.
+export function alertasNuevasPara(alertas, userId, desde) {
+
+    const limite = segundos(desde);
+
+    return alertas.filter(
+        (alerta) =>
+            alerta.userId !== userId &&
+            segundos(alerta.fechaPublicacion) > limite
+    );
+}
+
+// Escucha el muro en tiempo real para avisar en el momento en que
+// alguien publica. Devuelve la función que corta la escucha.
+export function escucharAlertasActivas(alCambiar) {
+
+    const consulta = query(
+        collection(db, "alertas_perdidas"),
+        where("estadoAlerta", "==", "Activa")
+    );
+
+    return onSnapshot(
+        consulta,
+        (resultado) => {
+
+            const alertas = [];
+
+            resultado.forEach((documento) => {
+
+                const datos = documento.data();
+
+                if (datos.activo !== false) {
+                    alertas.push({ id: documento.id, ...datos });
+                }
+            });
+
+            alCambiar(alertas);
+        },
+        (error) => console.error("Error al escuchar las alertas:", error)
+    );
+}
+
+// Quien vio a la mascota, o cree que es la suya, avisa al autor de la
+// alerta sin salir del sistema. El aviso llega a sus notificaciones con
+// el nombre y el teléfono de quien escribe.
+export async function avisarAlAutor(alerta, remitente, motivo, mensaje) {
+
+    const nombre = alerta.nombreMascota || "la mascota";
+
+    const partes = [motivo + "."];
+
+    if (mensaje) {
+        partes.push("«" + mensaje + "»");
+    }
+
+    partes.push(
+        "Te escribe " + (remitente.nombreCompleto || "un usuario") +
+        (remitente.telefono ? ", teléfono " + remitente.telefono : "") +
+        "."
+    );
+
+    await crearNotificacion({
+        userId: alerta.userId,
+        tipo: "Alerta",
+        titulo: "Novedades sobre " + nombre,
+        mensaje: partes.join(" "),
+        enlace: "/alertas?mias=1"
     });
 }
 

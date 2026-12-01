@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { validarUrlImagen } from "../services/storageService";
+import { validarUrlImagen } from "../utils/imagenes";
 
 import {
     subirImagen,

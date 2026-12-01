@@ -8,9 +8,15 @@ import { formatearFecha } from "../../utils/fechas";
 
 import {
     obtenerTodosLosServicios,
-    actualizarEstadoServicio,
-    CATEGORIAS_SERVICIO
+    actualizarEstadoServicio
 } from "../../services/servicioService";
+
+import {
+    CATEGORIAS_BASE,
+    obtenerCategoriasServicio
+} from "../../services/categoriaServicioService";
+
+import TiposServicio from "../../components/TiposServicio";
 
 import {
     obtenerDepartamentos,
@@ -37,6 +43,7 @@ import {
 } from "../../utils/estados";
 
 import Volver from "../../components/Volver";
+import VerUbicacion from "../../components/VerUbicacion";
 
 function GestionServicios() {
 
@@ -56,6 +63,7 @@ function GestionServicios() {
 
     const [filtroVisibilidad, setFiltroVisibilidad] = useState("");
     const [filtroCategoria, setFiltroCategoria] = useState("");
+    const [categorias, setCategorias] = useState(CATEGORIAS_BASE);
 
     const [departamentos, setDepartamentos] = useState([]);
     const [municipios, setMunicipios] = useState([]);
@@ -108,6 +116,12 @@ function GestionServicios() {
             setServicios(pendientes);
             setDepartamentos(listaDepartamentos);
 
+            // En el filtro van todos los tipos, también los desactivados,
+            // porque puede haber establecimientos que todavía los usan.
+            setCategorias(
+                (await obtenerCategoriasServicio()).map((tipo) => tipo.nombre)
+            );
+
             let todos = [];
 
             for (const departamento of listaDepartamentos) {
@@ -141,6 +155,16 @@ function GestionServicios() {
         cargarDatos();
 
     }, [cargarDatos]);
+
+
+    // Tras agregar o desactivar un tipo, solo se actualiza el filtro; no
+    // hace falta volver a cargar toda la pantalla.
+    async function recargarCategorias() {
+
+        setCategorias(
+            (await obtenerCategoriasServicio()).map((tipo) => tipo.nombre)
+        );
+    }
 
 
     function nombreTerritorio(lista, id) {
@@ -369,6 +393,11 @@ function GestionServicios() {
                 </header>
 
 
+                {idEnfocado === "" && (
+                    <TiposServicio alCambiar={recargarCategorias} />
+                )}
+
+
                 {idEnfocado !== "" && (
 
                     <div className="admin-enfoque">
@@ -422,7 +451,7 @@ function GestionServicios() {
                             alCambiar: setFiltroCategoria,
                             opciones: [
                                 { valor: "", texto: "Todas las categorías" },
-                                ...CATEGORIAS_SERVICIO.map((categoria) => ({
+                                ...categorias.map((categoria) => ({
                                     valor: categoria,
                                     texto: categoria
                                 }))
@@ -551,19 +580,13 @@ function GestionServicios() {
 
                         {servicio.latitud && servicio.longitud && (
 
-                            <a
+                            <VerUbicacion
+                                latitud={servicio.latitud}
+                                longitud={servicio.longitud}
+                                titulo={servicio.nombreComercio}
+                                direccion={servicio.direccion}
                                 className="servicio-mapa-link"
-                                href={
-                                    "https://www.google.com/maps?q=" +
-                                    servicio.latitud +
-                                    "," +
-                                    servicio.longitud
-                                }
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                Abrir ubicación en Google Maps ↗
-                            </a>
+                            />
                         )}
 
 
@@ -599,15 +622,6 @@ function GestionServicios() {
                                             servicio.activo !== false
                                             ? "Sí"
                                             : "No"}
-                                    </strong>
-                                </div>
-
-                                <div>
-                                    <span>Coordenadas</span>
-                                    <strong>
-                                        {servicio.latitud && servicio.longitud
-                                            ? servicio.latitud + ", " + servicio.longitud
-                                            : "Sin ubicación"}
                                     </strong>
                                 </div>
 
