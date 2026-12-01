@@ -76,6 +76,7 @@ contraseñas no se guardan aquí: las administra Authentication.
 | `estadoVerificacion` | texto | `Pendiente_Verificacion`, `Verificado` o `Rechazado` |
 | `motivoRechazo` | texto | Obligatorio al rechazar o retirar la verificación |
 | `activo` | booleano | Copia del estado de la cuenta responsable (`false` si está suspendida) |
+| `motivoSuspension?`, `fechaSuspension?` | texto, fecha | Copia del motivo y la fecha de la suspensión de la cuenta |
 | `fechaSolicitud` | fecha | Cuándo pidió la verificación |
 
 ### 3.3 `servicios` — establecimientos
@@ -83,14 +84,14 @@ contraseñas no se guardan aquí: las administra Authentication.
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `userId` | texto | **FK** a `users`: la cuenta responsable |
-| `categoria` | texto | Tipo de establecimiento; **FK por nombre** a `categorias_servicio` |
+| `categoria` | texto | Nombre del tipo de establecimiento: uno de los tres tipos por defecto o uno agregado en `categorias_servicio` |
 | `nombreComercio`, `descripcion`, `direccion` | texto | Datos públicos |
 | `serviciosOfrecidos` | lista de texto | Por ejemplo: Consulta general, Vacunas |
 | `horarioAtencion`, `telefono`, `telefonoEmergencias?` | texto | Contacto |
 | `departamentoId`, `municipioId` | texto | **FK** a los catálogos territoriales |
 | `latitud`, `longitud` | número | Ubicación en el mapa |
 | `fotoUrl?` | texto | Foto del local |
-| `estadoVerificacion`, `motivoRechazo`, `activo`, `fechaSolicitud` | — | Igual que en `albergues` |
+| `estadoVerificacion`, `motivoRechazo`, `activo`, `motivoSuspension?`, `fechaSuspension?`, `fechaSolicitud` | — | Igual que en `albergues` |
 
 ### 3.4 `mascotas`
 
@@ -136,9 +137,10 @@ contraseñas no se guardan aquí: las administra Authentication.
 | `telefonoContacto`, `fotoUrl` | texto | Contacto y foto |
 | `estadoAlerta` | texto | `Activa` o `Resuelta` |
 | `activo?` | booleano | Copia del estado de la cuenta del autor |
+| `motivoSuspension?`, `fechaSuspension?` | texto, fecha | Copia de la suspensión de la cuenta del autor |
 | `fechaPublicacion` | fecha | Publicación |
 | `fechaConfirmacion?` | fecha | Última vez que el autor confirmó que sigue buscando |
-| `fechaRecordatorio?` | fecha | Último recordatorio mensual enviado al autor |
+| `fechaRecordatorio?` | fecha | Último aviso de seguimiento enviado al autor |
 | `fechaResolucion?` | fecha | Cierre de la alerta |
 
 ### 3.7 `notificaciones`
@@ -182,9 +184,10 @@ contraseñas no se guardan aquí: las administra Authentication.
 | `departamentos` | `nombre` | Los nueve departamentos. ID legible, por ejemplo `cochabamba` |
 | `municipios` | `nombre`, `departamentoId` (**FK**), `activo` | Municipios de cada departamento |
 | `especies` | `nombre`, `activo` | Perro, Gato, Conejo, etc. La administración agrega o desactiva |
-| `categorias_servicio` | `nombre`, `activo` | Tipos de establecimiento que agrega la administración (por ejemplo, Hotel para mascotas). Veterinaria, Tienda de mascotas y Peluquería existen por defecto |
+| `categorias_servicio` | `nombre`, `activo` | Tipos de establecimiento que agrega la administración (por ejemplo, Hotel para mascotas). Veterinaria, Tienda de mascotas y Peluquería canina y felina vienen definidos en el código; un documento con su nombre y `activo: false` los oculta |
 
-Los datos iniciales de los catálogos están en `datos-semilla/`.
+Los datos iniciales de departamentos, municipios y especies están en
+`datos-semilla/`.
 
 ---
 
@@ -195,7 +198,7 @@ Los datos iniciales de los catálogos están en `datos-semilla/`.
 | Departamento → municipios | 1 a N | `municipios.departamentoId` | Catálogo fijo |
 | Usuario → refugios | 1 a N (en la práctica, 1) | `albergues.userId` | Las reglas exigen que `userId` sea quien crea |
 | Usuario → establecimientos | 1 a N (en la práctica, 1) | `servicios.userId` | Igual que refugios |
-| Tipo de servicio → establecimientos | 1 a N | `servicios.categoria` | La aplicación ofrece solo tipos activos |
+| Tipo de servicio → establecimientos | 1 a N | `servicios.categoria` (por nombre) | La aplicación ofrece solo tipos activos; los tres tipos por defecto no tienen documento |
 | Refugio → mascotas | 1 a N | `mascotas.albergueId` | Las reglas solo dejan publicar en el refugio propio y verificado |
 | Especie → mascotas | 1 a N | `mascotas.especieId` | Lista desplegable de especies activas |
 | Usuario → solicitudes | 1 a N | `solicitudes_adopcion.adoptanteUserId` | Las reglas exigen que sea quien solicita |
@@ -223,19 +226,25 @@ territoriales.
 | Estado de la cuenta (`activo`) | `albergues`, `servicios`, `alertas_perdidas` | El visitante no puede leer `users`; sin esta copia no se sabría si el responsable está suspendido |
 | Ficha del solicitante | `solicitudes_adopcion.datosSolicitante` | La solicitud conserva lo que la persona declaró, aunque después edite su perfil |
 
-El riesgo de copiar un dato es que quede desactualizado. Por eso `activo`
-lo escribe un solo servicio (`moderacionService`), en el mismo lote que
-suspende o reactiva la cuenta.
+El riesgo de copiar un dato es que quede desactualizado. Los refugios y
+establecimientos se crean con `activo: true`, y al suspender o reactivar una
+cuenta `moderacionService` actualiza el perfil y sus registros públicos en
+un mismo lote atómico. La baja de una mascota es otra operación: la hace su
+refugio o la administración.
 
 ---
 
 ## 6. Estados y visibilidad
 
-| Registro | Se ve en público si… |
+| Registro | Aparece en los listados públicos si… |
 |---|---|
 | Refugio o establecimiento | `estadoVerificacion` es `Verificado` y `activo` no es `false` |
 | Mascota | `activo` no es `false`, está Disponible o En proceso, y su refugio es visible |
 | Alerta | `estadoAlerta` es `Activa` y `activo` no es `false` |
+
+La ficha de una mascota abierta por su enlace también se muestra si está
+Adoptada o No disponible, siempre que no esté dada de baja y su refugio sea
+visible.
 
 ### Ciclo de una solicitud
 
@@ -251,15 +260,21 @@ Pendiente ──(el refugio aprueba)──► Aprobada ──(el refugio concret
 - **Concretar**: la mascota pasa a Adoptada y las demás solicitudes
   pendientes sobre ella se rechazan con un aviso.
 
-Cada paso cambia la solicitud y la mascota en una **transacción**: o
-cambian las dos o no cambia ninguna.
+Aprobar, concretar o desistir de una solicitud aprobada cambia la solicitud
+y la mascota en una **transacción**: o cambian las dos o no cambia ninguna.
+Cancelar o rechazar una solicitud pendiente solo cambia la solicitud.
 
 ### Ciclo de una alerta
 
-- Se publica como `Activa` y avisa a los usuarios con sesión abierta.
-- Pasado un mes, el sistema pregunta al autor si la mascota ya apareció.
-  Si responde que todavía busca, se guarda `fechaConfirmacion` y el plazo
-  empieza de nuevo.
+- Se publica como `Activa`. Los usuarios con sesión abierta reciben un
+  aviso; los demás la ven en Notificaciones al volver, porque es posterior
+  a su `ultimaAlertaVista`.
+- Cuando el autor inicia sesión, la aplicación revisa si pasaron 30 días
+  desde la publicación o desde la última confirmación. Si es así y no se le
+  preguntó en ese plazo, le envía una notificación y guarda
+  `fechaRecordatorio`. Si responde que todavía busca, se guarda
+  `fechaConfirmacion` y el plazo empieza de nuevo. Si no responde, la
+  alerta sigue publicada.
 - El autor la cierra (`Resuelta`) cuando se resuelve el caso.
 
 ---
@@ -268,34 +283,43 @@ cambian las dos o no cambia ninguna.
 
 | Colección | Leer | Crear | Modificar |
 |---|---|---|---|
-| `users` | El dueño o la administración | El dueño, solo con un rol común | El dueño, sus datos de contacto; el Admin, la suspensión; el Superusuario, los roles |
-| `albergues`, `servicios` | Público | Su rol, en estado Pendiente | El dueño, sin campos administrativos; la administración |
-| `mascotas` | Público | Refugio verificado y activo, en su refugio | El refugio dueño o la administración |
+| `users` | El dueño o la administración | El dueño, solo con un rol común | El dueño, sus datos de contacto y `ultimaAlertaVista`; el Admin, la suspensión de cuentas comunes; el Superusuario, roles y suspensiones (no puede suspenderse a sí mismo) |
+| `albergues`, `servicios` | Público | Su rol, en estado Pendiente | El dueño, sin campos administrativos (si fue rechazado, al corregirlo vuelve a Pendiente); la administración |
+| `mascotas` | Público | Refugio verificado y activo, en su refugio | El refugio dueño (incluida la baja) o la administración |
 | `solicitudes_adopcion` | El adoptante, el refugio destinatario y la administración | Adoptante activo, sobre una mascota Disponible | Adoptante (cancelar) y refugio (transiciones válidas) |
 | `alertas_perdidas` | Público | Cuenta activa, como autor | El autor (cerrar o confirmar) y la administración |
-| `notificaciones` | El destinatario y la administración | Cuenta activa | El destinatario, solo `leido` |
-| `favoritos` | El dueño | Cuenta activa | No se modifica; el dueño lo quita |
-| `denuncias` | El denunciante y la administración | Cuenta activa | La administración, la resolución |
+| `notificaciones` | El destinatario y la administración | Cuenta activa, con `leido: false` y cualquier destinatario | El destinatario, solo `leido` |
+| `favoritos` | El dueño | Cuenta activa, a su nombre | No se modifica; el dueño lo quita |
+| `denuncias` | El denunciante y la administración | Cuenta activa, a su nombre y en estado Pendiente | La administración, la resolución |
 | Catálogos | Público | La administración | La administración |
 
-Ninguna escritura protegida se acepta desde una cuenta suspendida.
+Ninguna escritura protegida se acepta desde una cuenta suspendida. Que
+cualquier cuenta activa pueda crear una notificación para otro usuario es
+una consecuencia del plan Spark: lo correcto sería crearlas en el servidor
+con Cloud Functions.
 
 ### Borrado lógico
 
 Las reglas no permiten borrar documentos de `users`, `mascotas`,
 `solicitudes_adopcion`, `alertas_perdidas`, `notificaciones`, `denuncias`,
 `especies` ni `categorias_servicio`: se usa `activo: false` o un cambio de
-estado. Así se conserva el historial y ninguna referencia queda apuntando a
-un documento que ya no existe. Refugios y establecimientos solo los podría
-borrar el Superusuario, y la aplicación no ofrece esa opción. Lo único que
-se borra es un favorito, cuando su dueño lo quita de la lista.
+estado, y así se conserva el historial. Las reglas sí permiten que la
+administración borre departamentos y municipios, y que el Superusuario
+borre refugios y establecimientos, pero la aplicación no ofrece esas
+opciones. Lo único que la aplicación borra es un favorito, cuando su dueño
+lo quita de la lista.
 
 ---
 
 ## 8. Consultas
 
-- **Un solo filtro `where` por consulta** y el resto en el navegador. Así
-  no hacen falta índices compuestos; con el volumen actual es suficiente.
+- La mayoría de las consultas usan **un solo filtro `where`** y el resto se
+  filtra en el navegador; con el volumen actual es suficiente. Dos
+  comprobaciones usan dos condiciones: si el adoptante ya pidió esa
+  mascota (`adoptanteUserId` y `mascotaId`) y si el usuario ya denunció ese
+  contenido (`denuncianteUserId` y `contenidoReferenciaId`).
+  `firestore.indexes.json` declara los índices compuestos que se publican
+  con las reglas.
 - Las **listas privadas** se consultan filtrando por su dueño (por ejemplo,
   `where("albergueId", "==", idDelRefugio)`), porque las reglas rechazan
   una consulta que podría devolver documentos ajenos.
@@ -307,8 +331,8 @@ se borra es un favorito, cuando su dueño lo quita de la lista.
 
 ## 9. Ejemplos de documentos
 
-Los ejemplos son ficticios, tomados de los datos de prueba de
-`pruebas/sembrar-emulador.mjs`.
+Extractos de los datos de prueba de `pruebas/sembrar-emulador.mjs`. Los
+UID son ilustrativos y las fechas se muestran como texto.
 
 **`albergues/alb-patitas`**
 
@@ -343,17 +367,20 @@ Los ejemplos son ficticios, tomados de los datos de prueba de
 }
 ```
 
-**`alertas_perdidas/{id}`**
+**`alertas_perdidas/ale-perdida`**
 
 ```json
 {
   "userId": "uid-del-adoptante",
   "tipoAlerta": "Perdida",
-  "nombreMascota": "Rocky",
-  "zonaExtravio": "Plaza 14 de Septiembre",
-  "fechaSuceso": "2026-11-30",
+  "nombreMascota": "Firulais (prueba)",
+  "especieId": "perro",
+  "departamentoId": "cochabamba",
+  "municipioId": "cochabamba",
+  "zonaExtravio": "Zona de prueba",
+  "fechaSuceso": "2026-11-20",
+  "telefonoContacto": "70000003",
   "estadoAlerta": "Activa",
-  "fechaPublicacion": "2026-11-30T14:05:00Z",
-  "fechaConfirmacion": "2026-12-30T09:12:00Z"
+  "fechaPublicacion": "2026-11-20T15:00:00Z"
 }
 ```

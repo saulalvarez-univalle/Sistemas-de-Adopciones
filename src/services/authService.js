@@ -2,7 +2,8 @@ import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     signOut,
-    onAuthStateChanged
+    onAuthStateChanged,
+    sendPasswordResetEmail
 } from "firebase/auth";
 
 import {
@@ -109,4 +110,12 @@ export async function cerrarSesion() {
 
     await signOut(auth);
 
+}
+
+
+// Firebase envía el correo con el enlace para elegir una contraseña nueva.
+// Por seguridad no informa si el correo existe o no.
+export async function enviarRecuperacion(email) {
+
+    await sendPasswordResetEmail(auth, email);
 }
