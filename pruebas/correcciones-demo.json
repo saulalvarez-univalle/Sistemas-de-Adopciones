@@ -1,5 +1,5 @@
 {
-    "descripcion": "Corrección de las 40 mascotas de demostración publicadas. Fotos: cada mascota conserva solo las fotos que muestran al mismo animal (revisadas una por una y contrastadas con una auditoría independiente hecha con Codex; muchas mascotas mezclaban fotos de animales distintos o compartían fotos con otras). Raza: el nombre de la raza solo si se ve claramente; si no, Mestizo o Mestiza, sin detallar cruces. Se aplica con npm run corregir:demo.",
+    "descripcion": "Corrección de las 40 mascotas de demostración publicadas. Fotos: cada mascota conserva solo las fotos que muestran al mismo animal (revisadas una por una; muchas mascotas mezclaban fotos de animales distintos o compartían fotos con otras). Raza: el nombre de la raza solo si se ve claramente; si no, Mestizo o Mestiza, sin detallar cruces. Se aplica con npm run corregir:demo.",
     "mascotas": {
         "demo-mascota-bambú": {
             "nombre": "Bambú",
