@@ -281,10 +281,22 @@ se usa ni se guarda en el código.
    Con el permiso de notificaciones activado, avisa cuando se publica una
    alerta de mascota perdida o encontrada.
 2. **App Android nativa para adoptantes** (Kotlin y Jetpack Compose), en
-   la carpeta `android/`. Usa el mismo Firestore: catálogo, refugios,
-   registro, solicitudes y su seguimiento. No incluye funciones de refugio
-   ni de administración. Para ejecutarla: abrir `android/` en Android Studio
-   y pulsar Run; para generar el APK, `./gradlew assembleDebug`.
+   la carpeta `android/`. Usa el mismo Firestore: catálogo, refugios con su
+   ubicación en un mapa interno, registro, solicitudes y su seguimiento, y
+   la sección de mascotas perdidas. Cuando se publica una alerta nueva, el
+   teléfono muestra una notificación (con la app abierta, al momento; en
+   segundo plano, en una revisión periódica de unos 15 minutos). No incluye
+   funciones de refugio ni de administración.
+
+   Para ejecutarla: abrir la carpeta `android/` en Android Studio (JDK 17 o
+   el incluido, Android SDK 36) y pulsar Run. Para generar el APK:
+
+   ```bash
+   cd android
+   ./gradlew assembleDebug
+   ```
+
+   El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ---
 
