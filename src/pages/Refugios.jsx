@@ -11,6 +11,7 @@ import BotonDenunciar from "../components/BotonDenunciar";
 
 import "../styles/refugios.css";
 import "../styles/notificaciones.css";
+import VerUbicacion from "../components/VerUbicacion";
 
 function Refugios() {
 
@@ -142,16 +143,6 @@ function Refugios() {
         }
 
         setAlberguesFiltrados(resultado);
-    }
-
-    function obtenerGoogleMaps(latitud, longitud) {
-
-        return (
-            "https://www.google.com/maps?q=" +
-            latitud +
-            "," +
-            longitud
-        );
     }
 
     function limpiarFiltros() {
@@ -697,21 +688,12 @@ function Refugios() {
                                                         albergue.latitud &&
                                                         albergue.longitud && (
 
-                                                            <a
-                                                                href={
-                                                                    obtenerGoogleMaps(
-                                                                        albergue.latitud,
-                                                                        albergue.longitud
-                                                                    )
-                                                                }
-                                                                target="_blank"
-                                                                rel="noreferrer"
-                                                            >
-                                                                Ver ubicación
-                                                                <span>
-                                                                    →
-                                                                </span>
-                                                            </a>
+                                                            <VerUbicacion
+                                                                latitud={albergue.latitud}
+                                                                longitud={albergue.longitud}
+                                                                titulo={albergue.nombreRefugio}
+                                                                direccion={albergue.direccion}
+                                                            />
 
                                                         )
                                                     }
