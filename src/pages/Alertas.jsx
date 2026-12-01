@@ -24,7 +24,7 @@ import {
     obtenerMunicipios
 } from "../services/territorioService";
 
-import { validarUrlImagen } from "../services/storageService";
+import { validarUrlImagen } from "../utils/imagenes";
 
 import {
     subirImagen,

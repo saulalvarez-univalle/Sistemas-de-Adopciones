@@ -21,7 +21,7 @@ import { obtenerEspeciesActivas } from "../services/especieService";
 import {
     validarUrlImagen,
     MAXIMO_FOTOS_POR_MASCOTA
-} from "../services/storageService";
+} from "../utils/imagenes";
 
 import {
     subirImagen,

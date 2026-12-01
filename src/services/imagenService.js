@@ -1,4 +1,4 @@
-import { validarImagen } from "./storageService";
+import { validarImagen } from "../utils/imagenes";
 
 // Subida de imágenes a Cloudinary.
 //

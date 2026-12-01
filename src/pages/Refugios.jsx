@@ -31,7 +31,6 @@ function Refugios() {
 
     // Mascotas disponibles agrupadas por refugio: { albergueId: [...] }
     const [mascotasPorRefugio, setMascotasPorRefugio] = useState({});
-    const [alberguesFiltrados, setAlberguesFiltrados] = useState([]);
 
     const [departamentoSeleccionado, setDepartamentoSeleccionado] = useState("");
     const [municipioSeleccionado, setMunicipioSeleccionado] = useState("");
@@ -58,16 +57,6 @@ function Refugios() {
 
     }, [perfil, refugioEnfocado]);
 
-    useEffect(() => {
-
-        filtrarAlbergues();
-
-    }, [
-        albergues,
-        departamentoSeleccionado,
-        municipioSeleccionado,
-        refugioEnfocado
-    ]);
 
     async function cargarAlbergues() {
 
@@ -142,8 +131,12 @@ function Refugios() {
             resultado.push(albergue);
         }
 
-        setAlberguesFiltrados(resultado);
+        return resultado;
     }
+
+    // La lista visible se calcula en cada render a partir de los filtros;
+    // no necesita un estado propio.
+    const alberguesFiltrados = filtrarAlbergues();
 
     function limpiarFiltros() {
 
