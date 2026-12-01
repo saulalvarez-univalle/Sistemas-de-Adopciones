@@ -27,6 +27,7 @@ import "../styles/notificaciones.css";
 import Cargando from "../components/Cargando";
 
 import Volver from "../components/Volver";
+import VerUbicacion from "../components/VerUbicacion";
 
 function DetalleMascota() {
 
@@ -580,19 +581,14 @@ function DetalleMascota() {
 
                         {albergue.latitud && albergue.longitud && (
 
-                            <a
+                            <VerUbicacion
+                                latitud={albergue.latitud}
+                                longitud={albergue.longitud}
+                                titulo={albergue.nombreRefugio}
+                                direccion={albergue.direccion}
+                                textoBoton="Ver ubicación en el mapa"
                                 className="detalle-mapa-link"
-                                href={
-                                    "https://www.google.com/maps?q=" +
-                                    albergue.latitud +
-                                    "," +
-                                    albergue.longitud
-                                }
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                Ver ubicación en el mapa →
-                            </a>
+                            />
                         )}
 
                     </section>
