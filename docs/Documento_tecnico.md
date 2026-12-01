@@ -71,7 +71,7 @@ Sistemas-de-Adopciones/
 ├── public/             Iconos, imágenes, manifest y service worker (PWA)
 ├── android/            App Android nativa para adoptantes (Kotlin)
 ├── datos-semilla/      Departamentos, municipios y catálogo inicial de especies
-├── pruebas/            Pruebas de reglas y datos ficticios para emuladores
+├── pruebas/            Pruebas de las reglas de seguridad con emuladores
 ├── docs/               Documento técnico, base de datos y diagrama
 ├── firestore.rules     Reglas de seguridad de la base de datos
 ├── firestore.indexes.json
@@ -172,14 +172,6 @@ nuevas.
 | `npm run sembrar` | Carga datos ficticios en los emuladores |
 | `npm run probar:reglas` | Pruebas automáticas de las reglas de seguridad |
 | `npm run dev:emuladores` | El sistema conectado a los emuladores |
-| `npm run publicar:demo` | Publica las mascotas de demostración de `pruebas/mascotas-demo.json` |
-| `npm run corregir:demo` | Corrige fotos y razas de las mascotas de demostración |
-| `npm run preparar:defensa` | Revisa y deja listos los datos del recorrido de demostración |
-
-Los tres últimos se conectan por defecto al proyecto real y piden la
-contraseña de la cuenta de demostración. Con `-- --probar` solo informan,
-sin escribir; `publicar:demo` y `preparar:defensa` aceptan
-`-- --emuladores` para trabajar con los emuladores.
 
 ---
 
