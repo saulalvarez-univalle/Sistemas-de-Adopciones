@@ -1,10 +1,13 @@
 package com.redhuella.android.data
 
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
+import com.google.firebase.firestore.Source
 import kotlinx.coroutines.tasks.await
 
 data class UserProfile(
@@ -44,7 +47,10 @@ data class Shelter(
     val telefono: String,
     val horarios: String,
     val departamentoId: String,
-    val municipioId: String
+    val municipioId: String,
+    val logoUrl: String,
+    val latitud: String,
+    val longitud: String
 )
 
 data class AdoptionRequest(
@@ -54,6 +60,22 @@ data class AdoptionRequest(
     val observaciones: String,
     val fechaMillis: Long
 )
+
+data class LostPetAlert(
+    val id: String,
+    val type: String,
+    val petName: String,
+    val description: String,
+    val area: String,
+    val incidentDate: String,
+    val contactPhone: String,
+    val photoUrl: String,
+    val publishedAt: Timestamp?,
+    val userId: String
+) {
+    val title: String
+        get() = if (type == "Encontrada") "Encontraron a $petName" else "Se perdió $petName"
+}
 
 object FirebaseRepository {
     private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
@@ -149,10 +171,56 @@ object FirebaseRepository {
                     telefono = document.string("telefonoContacto"),
                     horarios = document.string("horariosAtencion"),
                     departamentoId = document.string("departamentoId"),
-                    municipioId = document.string("municipioId")
+                    municipioId = document.string("municipioId"),
+                    logoUrl = document.string("logoUrl"),
+                    latitud = document.value("latitud"),
+                    longitud = document.value("longitud")
                 )
             }
             .sortedBy { it.nombre.lowercase() }
+    }
+
+    private fun lostPetAlertsQuery() =
+        db.collection("alertas_perdidas").whereEqualTo("estadoAlerta", "Activa")
+
+    suspend fun loadLostPetAlerts(): List<LostPetAlert> =
+        lostPetAlertsQuery().get(Source.SERVER).await().documents.toLostPetAlerts()
+
+    fun observeLostPetAlerts(
+        onChanged: (List<LostPetAlert>?, Boolean) -> Unit
+    ): ListenerRegistration =
+        // Incluye el paso de caché a servidor aunque los documentos coincidan.
+        lostPetAlertsQuery().addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
+            if (error != null || snapshot == null) {
+                onChanged(null, false)
+            } else {
+                onChanged(snapshot.documents.toLostPetAlerts(), snapshot.metadata.isFromCache)
+            }
+        }
+
+    private fun List<DocumentSnapshot>.toLostPetAlerts(): List<LostPetAlert> =
+        filter { it.get("activo") != false }
+            .map { document ->
+                LostPetAlert(
+                    id = document.id,
+                    type = document.string("tipoAlerta"),
+                    petName = document.string("nombreMascota").ifBlank { "una mascota" },
+                    description = document.string("descripcion"),
+                    area = document.string("zonaExtravio"),
+                    incidentDate = document.string("fechaSuceso"),
+                    contactPhone = document.string("telefonoContacto"),
+                    photoUrl = document.string("fotoUrl"),
+                    publishedAt = document.getTimestamp("fechaPublicacion"),
+                    userId = document.string("userId")
+                )
+            }
+            .sortedByDescending { it.publishedAt }
+
+    suspend fun hasActiveAdoptionRequest(uid: String): Boolean {
+        return db.collection("solicitudes_adopcion")
+            .whereEqualTo("adoptanteUserId", uid)
+            .get().await().documents
+            .any { it.string("estado") in setOf("Pendiente", "Aprobada") }
     }
 
     suspend fun submitAdoptionRequest(
@@ -165,14 +233,9 @@ object FirebaseRepository {
         experiencia: String,
         motivacion: String
     ) {
-        val existing = db.collection("solicitudes_adopcion")
-            .whereEqualTo("adoptanteUserId", profile.uid)
-            .get().await().documents
-        val hasActiveRequest = existing.any { document ->
-            document.string("mascotaId") == pet.id &&
-                document.string("estado") in setOf("Pendiente", "Aprobada")
+        check(!hasActiveAdoptionRequest(profile.uid)) {
+            "Ya tienes una solicitud activa. Espera a que se cierre o cancélala antes de enviar otra."
         }
-        check(!hasActiveRequest) { "Ya tienes una solicitud activa para esta mascota." }
         check(pet.estadoAdopcion == "Disponible") { "Esta mascota ya no está recibiendo solicitudes." }
 
         val applicant = hashMapOf(
