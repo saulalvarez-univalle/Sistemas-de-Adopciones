@@ -50,7 +50,10 @@ data class Shelter(
     val municipioId: String,
     val logoUrl: String,
     val latitud: String,
-    val longitud: String
+    val longitud: String,
+    // Nombres legibles del catálogo territorial; los ID quedan para filtrar.
+    val municipioNombre: String = municipioId,
+    val departamentoNombre: String = departamentoId
 )
 
 data class AdoptionRequest(
@@ -158,6 +161,10 @@ object FirebaseRepository {
     }
 
     suspend fun loadShelters(): List<Shelter> {
+        val municipios = db.collection("municipios").get().await().documents
+            .associate { it.id to it.string("nombre") }
+        val departamentos = db.collection("departamentos").get().await().documents
+            .associate { it.id to it.string("nombre") }
         return db.collection("albergues")
             .whereEqualTo("estadoVerificacion", "Verificado")
             .get().await().documents
@@ -175,7 +182,12 @@ object FirebaseRepository {
                     logoUrl = document.string("logoUrl"),
                     latitud = document.value("latitud"),
                     longitud = document.value("longitud")
-                )
+                ).let {
+                    it.copy(
+                        municipioNombre = municipios[it.municipioId]?.ifBlank { null } ?: it.municipioId,
+                        departamentoNombre = departamentos[it.departamentoId]?.ifBlank { null } ?: it.departamentoId
+                    )
+                }
             }
             .sortedBy { it.nombre.lowercase() }
     }
