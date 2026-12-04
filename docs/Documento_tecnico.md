@@ -12,6 +12,7 @@
 | Repositorio (rama `main`) | https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones |
 | Sistema publicado | https://sistema-de-adopciones-e8cf4.web.app |
 | Proyecto de Firebase | `sistema-de-adopciones-e8cf4` |
+| Manual de usuario (video) | https://drive.google.com/file/d/1RBrogFRtvCSCB8cl051OBwr66nkiD1aP/view?usp=sharing |
 
 ---
 
@@ -48,7 +49,8 @@ los nueve departamentos de Bolivia:
 |---|---|
 | `01 Documento técnico - Red Huella.pdf` | Este documento |
 | `02 Documento de base de datos - Red Huella.pdf` | Colecciones, campos, relaciones y diagrama |
-| `03 Manual de usuario` | Video de uso del sistema por rol |
+| `02 Diagrama de la base de datos - Red Huella.png` | El diagrama en tamaño completo |
+| `03 Manual de usuario - Red Huella.pdf` | Enlace al video de uso del sistema por rol (Google Drive) |
 | `04 Presentación - Red Huella.pptx` y `.pdf` | Diapositivas de la defensa |
 | `05 Red Huella - código fuente.zip` | Copia del repositorio en la versión entregada |
 | `06 Red Huella - app Android.apk` | App Android para instalar en un teléfono |
