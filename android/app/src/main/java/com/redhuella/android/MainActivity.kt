@@ -540,7 +540,7 @@ private fun PetDetailScreen(
                 Text(pet.nombre, style = MaterialTheme.typography.headlineMedium, color = HuellaBlue, fontWeight = FontWeight.Bold)
                 StatusPill(pet.estadoAdopcion)
             }
-            Text(listOf(pet.especieNombre, pet.raza, pet.edadAproximada, pet.tamano, pet.sexo).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted)
+            Text(listOf(pet.especieNombre, pet.raza, edadEnAnios(pet.edadAproximada), pet.tamano, pet.sexo).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted)
             if (pet.descripcion.isNotBlank()) {
                 Text("Sobre ${pet.nombre}", style = MaterialTheme.typography.titleMedium, color = HuellaBlue, fontWeight = FontWeight.Bold)
                 Text(pet.descripcion)
@@ -650,7 +650,7 @@ private fun ShelterCard(
                 Text(shelter.nombre.ifBlank { "Refugio Red Huella" }, style = MaterialTheme.typography.titleLarge, color = HuellaBlue, fontWeight = FontWeight.Bold)
                 StatusPill("Verificado")
                 Text(shelter.descripcion.ifBlank { "Refugio registrado en Red Huella." })
-                val location = listOf(shelter.municipioId, shelter.departamentoId)
+                val location = listOf(shelter.municipioNombre, shelter.departamentoNombre)
                     .filter(String::isNotBlank)
                     .joinToString(", ")
                 if (location.isNotBlank()) Text(location, color = HuellaMuted)
@@ -729,8 +729,8 @@ private fun ShelterDetailScreen(
             HorizontalDivider()
             Text("Información del refugio", style = MaterialTheme.typography.titleMedium, color = HuellaBlue, fontWeight = FontWeight.Bold)
             ShelterInfoLine("Dirección", shelter.direccion.ifBlank { "Dirección no registrada" })
-            ShelterInfoLine("Municipio", shelter.municipioId.ifBlank { "No registrado" })
-            ShelterInfoLine("Departamento", shelter.departamentoId.ifBlank { "No registrado" })
+            ShelterInfoLine("Municipio", shelter.municipioNombre.ifBlank { "No registrado" })
+            ShelterInfoLine("Departamento", shelter.departamentoNombre.ifBlank { "No registrado" })
             ShelterInfoLine("Horario de atención", shelter.horarios.ifBlank { "Horario no registrado" })
             ShelterInfoLine("Teléfono", shelter.telefono.ifBlank { "No disponible" })
 
@@ -789,7 +789,7 @@ private fun PetInShelterRow(pet: Pet, onClick: () -> Unit) {
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(pet.nombre, color = HuellaBlue, fontWeight = FontWeight.SemiBold)
-            Text(listOf(pet.especieId, pet.edadCategoria).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted, fontSize = 12.sp)
+            Text(listOf(pet.especieNombre, pet.edadCategoria).filter(String::isNotBlank).joinToString(" · "), color = HuellaMuted, fontSize = 12.sp)
         }
         StatusPill(pet.estadoAdopcion)
     }
@@ -1316,5 +1316,15 @@ private fun readableError(throwable: Throwable, fallback: String): String {
         raw.contains("password is invalid", ignoreCase = true) || raw.contains("no user record", ignoreCase = true) -> "Correo o contraseña incorrectos."
         raw.isNotBlank() -> raw
         else -> fallback
+    }
+}
+
+// La edad se guarda como número de años; en pantalla se muestra con su unidad.
+private fun edadEnAnios(valor: String): String {
+    val anios = valor.trim().toDoubleOrNull()?.toInt() ?: return valor
+    return when {
+        anios < 1 -> "Menos de 1 año"
+        anios == 1 -> "1 año"
+        else -> "$anios años"
     }
 }

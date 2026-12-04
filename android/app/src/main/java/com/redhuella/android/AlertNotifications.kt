@@ -39,7 +39,9 @@ private const val PERMISSION_EXPLAINED = "permission_explained"
 
 internal object AlertNotifications {
     const val OPEN_ALERTS = "com.redhuella.android.OPEN_ALERTS"
-    private const val CHANNEL_ID = "lost_pet_alerts"
+    // Canal con importancia alta: una mascota perdida es urgente y el aviso
+    // tiene que verse aunque se esté usando otra aplicación.
+    private const val CHANNEL_ID = "alertas_mascotas"
     private const val LAST_SECONDS = "last_seconds"
     private const val LAST_NANOS = "last_nanos"
 
@@ -48,7 +50,7 @@ internal object AlertNotifications {
             val channel = NotificationChannel(
                 CHANNEL_ID,
                 "Mascotas perdidas",
-                NotificationManager.IMPORTANCE_DEFAULT
+                NotificationManager.IMPORTANCE_HIGH
             ).apply { description = "Avisos de mascotas perdidas y encontradas" }
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
@@ -99,6 +101,7 @@ internal object AlertNotifications {
             .setContentText(alert.area.ifBlank { "Zona sin especificar" })
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
         context.getSystemService(NotificationManager::class.java).notify(alert.id, 0, notification)
     }
