@@ -878,3 +878,8 @@
     font-weight: 700;
     font-size: 14px;
 }
+
+/* Alerta abierta desde el aviso de una alerta nueva */
+.alerta-card-destacada {
+    box-shadow: 0 0 0 3px var(--color-primary), var(--shadow-md);
+}
