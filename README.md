@@ -13,6 +13,7 @@ Docente: Ing. Christian Max Montaño Salvatierra
 - Sistema publicado: https://sistema-de-adopciones-e8cf4.web.app
 - Documento técnico: [docs/Documento_tecnico.md](docs/Documento_tecnico.md)
 - Base de datos: [docs/Base_de_datos.md](docs/Base_de_datos.md)
+- Manual de usuario (video): https://drive.google.com/file/d/1RBrogFRtvCSCB8cl051OBwr66nkiD1aP/view?usp=sharing
 
 ## Ejecutar
 
