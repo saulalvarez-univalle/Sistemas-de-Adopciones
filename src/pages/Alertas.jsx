@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -173,6 +173,41 @@ function Alertas() {
     // Solo una vez por visita; el perfil cambia al guardar la marca.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [uid, Boolean(perfil)]);
+
+
+    // "Ver alerta" en el aviso de una alerta nueva trae ?alerta=ID. Si el
+    // muro ya estaba abierto, se vuelve a cargar para que aparezca y se
+    // lleva la vista hasta ella.
+    const alertaDestacada =
+        new URLSearchParams(location.search).get("alerta") || "";
+
+    const primeraCarga = useRef(true);
+
+    useEffect(() => {
+
+        if (primeraCarga.current) {
+            primeraCarga.current = false;
+            return;
+        }
+
+        if (alertaDestacada) {
+            cargarDatos();
+        }
+
+    }, [alertaDestacada, cargarDatos]);
+
+
+    useEffect(() => {
+
+        if (cargando || !alertaDestacada) {
+            return;
+        }
+
+        document
+            .getElementById("alerta-" + alertaDestacada)
+            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    }, [cargando, alertaDestacada, alertas]);
 
 
     // La notificación de seguimiento lleva directo a "Mis alertas".
@@ -1292,10 +1327,14 @@ function Alertas() {
 
                             <article
                                 key={alerta.id}
+                                id={"alerta-" + alerta.id}
                                 className={
-                                    alerta.tipoAlerta === "Perdida"
+                                    (alerta.tipoAlerta === "Perdida"
                                         ? "alerta-card alerta-card-perdida"
-                                        : "alerta-card alerta-card-encontrada"
+                                        : "alerta-card alerta-card-encontrada") +
+                                    (alerta.id === alertaDestacada
+                                        ? " alerta-card-destacada"
+                                        : "")
                                 }
                             >
 

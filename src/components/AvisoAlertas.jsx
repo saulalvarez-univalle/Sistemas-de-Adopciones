@@ -73,7 +73,7 @@ function AvisoAlertas() {
                 body: detalle,
                 icon: alerta.fotoUrl || "/iconos/icono-192.png",
                 tag: "alerta-" + alerta.id,
-                data: { url: "/alertas" }
+                data: { url: "/alertas?alerta=" + alerta.id }
             };
 
             // En Android el navegador solo permite avisos desde el service
@@ -100,7 +100,7 @@ function AvisoAlertas() {
 
                 notificacion.onclick = () => {
                     window.focus();
-                    navigate("/alertas");
+                    navigate("/alertas?alerta=" + alerta.id);
                 };
 
             } catch (error) {
@@ -156,7 +156,7 @@ function AvisoAlertas() {
                 className="aviso-alerta-ver"
                 onClick={() => {
                     setAviso(null);
-                    navigate("/alertas");
+                    navigate("/alertas?alerta=" + aviso.id);
                 }}
             >
                 Ver alerta
